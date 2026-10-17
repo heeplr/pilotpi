@@ -5793,7 +5793,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B17K8N9"
+		(property "Part" "RT0603BRD0717K8L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25288,6 +25288,16 @@
 		(layer "F.SilkS")
 		(uuid "5a793d92-1934-4732-bbc9-f060373f2b4e")
 	)
+	(gr_line
+		(start 100 47)
+		(end 100 97)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+		(uuid "37914bed-263c-4116-a3f8-80eebeda652f")
+	)
 	(gr_arc
 		(start 100 47)
 		(mid 100.87868 44.87868)
@@ -25298,16 +25308,6 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "ccd65f21-b02e-4d31-b8df-11f6ca2d4d24")
-	)
-	(gr_line
-		(start 100 47.009308)
-		(end 100 97.009308)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "Edge.Cuts")
-		(uuid "37914bed-263c-4116-a3f8-80eebeda652f")
 	)
 	(gr_arc
 		(start 103 100)

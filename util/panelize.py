@@ -1,34 +1,42 @@
 #!/usr/bin/env python3
 """Create a two-design, V-scored JLCPCB PCBA panel with KiKit.
 
-This script deliberately prints detailed placement/outline diagnostics.  It is
-intended for two rectangular boards which must be joined side-by-side and
-separated by straight V-cuts.
+This script deliberately prints detailed placement/outline diagnostics. It
+places two boards side-by-side with a zero-gap shared V-cut. KiKit unions the
+board outlines with the assembly rails: coincident straight edges are absorbed
+by the union, curved corner-relief cutouts and internal routed slots remain as
+Edge.Cuts contours, and V-cut centerlines are placed on User.1. The panel is
+saved with arc reconstruction enabled so the routed radii are not left as
+faceted polylines.
 
 Run (inside the Python environment that provides KiCad's pcbnew and KiKit):
-  python3 panelize_jlc.py board-a.kicad_pcb board-b.kicad_pcb panel.kicad_pcb
+  python3 panelize.py board-a.kicad_pcb board-b.kicad_pcb panel.kicad_pcb
 
 Inspect source outlines without generating an output panel:
-  python3 panelize_jlc.py --diagnose-only board-a.kicad_pcb board-b.kicad_pcb
+  python3 panelize.py --diagnose-only board-a.kicad_pcb board-b.kicad_pcb
 
 Coordinate convention:
-- BOARD_A_X_MM / BOARD_A_Y_MM specify the desired top-left of A's actual
-  Edge.Cuts outline in panel coordinates.
-- BOARD_B_X_MM specifies the desired top-left of B's actual Edge.Cuts outline.
-  None means exactly abut B against A (no intentional gap or overlap).
-- BOARD_B_Y_MM specifies B's desired top edge; None means align it to A.
+- BOARD_A_X_MM / BOARD_A_Y_MM specify the desired coordinates of A's long
+  straight left/top Edge.Cuts references in panel coordinates.
+- BOARD_B_X_MM specifies B's left straight-edge coordinate; None means align
+  that edge exactly with A's right straight edge (no intentional gap/overlap).
+- BOARD_B_Y_MM specifies B's top straight-edge coordinate; None means align it
+  exactly with A's top straight edge.
 
 Important:
 - Small numeric outline differences up to ALIGNMENT_TOLERANCE_MM are reported
   and treated as rounding noise. Larger differences fail with detailed data.
-- This does not prove that a board has a truly rectangular outline. Inspect the
-  Edge.Cuts item listing and the resulting Gerbers before ordering.
+- Inspect the resulting Edge.Cuts topology and exported Gerbers before ordering;
+  this script cannot guarantee that JLCPCB will accept every custom panel outline.
 """
 
 import argparse
 import sys
 import traceback
 from pathlib import Path
+
+from shapely.geometry import Point as shapely_point
+from shapely.geometry import box as shapely_box
 
 import pcbnew
 from kikit import panelize
@@ -60,12 +68,14 @@ except ImportError:
 
 # ---------------------------------------------------------------------------
 # Hardcoded placement configuration (all values in mm).
-# These are intended as the actual top-left Edge.Cuts coordinates in the panel.
+# X/Y refer to the long, straight left/top outline reference edges, not the
+# bounding box of rounded corners. This avoids sub-micron bbox noise causing
+# duplicate near-coincident Edge.Cuts at the shared seam.
 # ---------------------------------------------------------------------------
 BOARD_A_X_MM = 10.0
 BOARD_A_Y_MM = 10.0
-BOARD_B_X_MM = None       # None = make B touch the right edge of A exactly
-BOARD_B_Y_MM = 10.0       # None = align B's top edge to A's top edge
+BOARD_B_X_MM = None       # None = align B's left straight edge to A's right edge
+BOARD_B_Y_MM = 10.0       # None = align B's top straight edge to A's top edge
 
 # Smallest difference treated as numerical outline noise (1 um by default).
 # This is NOT a general PCB manufacturing tolerance.
@@ -73,6 +83,10 @@ ALIGNMENT_TOLERANCE_MM = 0.001
 
 # JLCPCB Standard PCBA panel features.
 RAIL_MM = 5.0
+# Rails meet the long straight board edges exactly. Placement is snapped to
+# those actual line segments (not rounded-arc bbox extrema), so no artificial
+# overlap into the original corner arcs is needed.
+RAIL_OVERLAP_MM = 0.0
 MIN_PANEL_DIM_MM = 70.0
 FIDUCIAL_COPPER_MM = 1.0
 FIDUCIAL_MASK_OPENING_MM = 2.0
@@ -124,29 +138,44 @@ def fmt_box(box):
     )
 
 
-def panel_bounds(panel):
-    """Return panel bounds as (min_x, min_y, max_x, max_y) in KiCad IU.
+def bounds_tuple(value, source_name):
+    """Normalize a Shapely geometry or KiKit bounds tuple to four coordinates.
 
-    KiKit versions have returned the Shapely box itself in some releases and
-    its four-value bounds tuple in others. Both forms describe coordinates,
-    not (x, y, width, height).
+    KiKit API return types have varied between releases. Both supported forms
+    are (min_x, min_y, max_x, max_y), expressed in KiCad internal units (IU),
+    rather than (x, y, width, height).
     """
-    value = panel.panelBBox()
     if hasattr(value, "bounds"):
         value = value.bounds
     try:
         bounds = tuple(value)
-    except TypeError as exc:
+    except (TypeError, ValueError) as exc:
         raise PanelizationError(
-            "Unexpected return value from KiKit Panel.panelBBox(): "
-            f"{type(value).__name__}; expected a Shapely box or a 4-value bounds tuple."
+            f"Unexpected return value from {source_name}: {type(value).__name__}; "
+            "expected a Shapely geometry or a 4-value bounds tuple."
         ) from exc
     if len(bounds) != 4:
         raise PanelizationError(
-            "Unexpected return value from KiKit Panel.panelBBox(): "
-            f"expected 4 bounds (min_x, min_y, max_x, max_y), got {bounds!r}."
+            f"Unexpected return value from {source_name}: expected 4 coordinates "
+            f"(min_x, min_y, max_x, max_y), got {bounds!r}."
         )
-    return tuple(float(v) for v in bounds)
+    try:
+        bounds = tuple(float(v) for v in bounds)
+    except (TypeError, ValueError) as exc:
+        raise PanelizationError(
+            f"Non-numeric coordinates returned by {source_name}: {bounds!r}."
+        ) from exc
+    min_x, min_y, max_x, max_y = bounds
+    if not (min_x < max_x and min_y < max_y):
+        raise PanelizationError(
+            f"Invalid bounds returned by {source_name}: {bounds!r}."
+        )
+    return bounds
+
+
+def panel_bounds(panel):
+    """Return panel bounds as (min_x, min_y, max_x, max_y) in KiCad IU."""
+    return bounds_tuple(panel.panelBBox(), "KiKit Panel.panelBBox()")
 
 
 def info(message=""):
@@ -208,6 +237,98 @@ def item_geometry_text(item):
     return "; ".join(fields)
 
 
+def find_straight_outline_references(edges, label):
+    """Return long axis-aligned outer-edge references from the source outline.
+
+    The provided boards have long straight left/right and top/bottom edges,
+    with rounded corners whose computed bounding extrema differ very slightly
+    from the straight-edge coordinates. Select the longest axis-aligned
+    segments so V-cut centerlines and adjacent-board placement use the real
+    straight edges, not arc bounding-box noise.
+    """
+    vertical = []
+    horizontal = []
+    for item in edges:
+        try:
+            x1 = int(item.GetStartX())
+            y1 = int(item.GetStartY())
+            x2 = int(item.GetEndX())
+            y2 = int(item.GetEndY())
+        except Exception:
+            continue
+        if x1 == x2 and y1 != y2:
+            vertical.append((abs(y2 - y1), x1, min(y1, y2), max(y1, y2)))
+        elif y1 == y2 and x1 != x2:
+            horizontal.append((abs(x2 - x1), y1, min(x1, x2), max(x1, x2)))
+
+    if not vertical or not horizontal:
+        raise PanelizationError(
+            f"{label}: cannot identify long straight vertical and horizontal "
+            "Edge.Cuts segments. This panel script requires axis-aligned "
+            "straight V-cut edges with rounded corners represented separately."
+        )
+
+    max_vertical_length = max(item[0] for item in vertical)
+    max_horizontal_length = max(item[0] for item in horizontal)
+    # Only candidates within 1 IU of the longest segment are treated as outer
+    # sides. This excludes shorter capsule-slot segments and text/decoration.
+    vertical_outer = [v for v in vertical if max_vertical_length - v[0] <= 1]
+    horizontal_outer = [h for h in horizontal if max_horizontal_length - h[0] <= 1]
+    result = {
+        "left_x": min(v[1] for v in vertical_outer),
+        "right_x": max(v[1] for v in vertical_outer),
+        "top_y": min(h[1] for h in horizontal_outer),
+        "bottom_y": max(h[1] for h in horizontal_outer),
+        "vertical_length": max_vertical_length,
+        "horizontal_length": max_horizontal_length,
+    }
+    if result["left_x"] >= result["right_x"] or result["top_y"] >= result["bottom_y"]:
+        raise PanelizationError(f"{label}: invalid straight-edge references: {result!r}")
+    return result
+
+
+def destination_anchor(target_left_x_iu, target_top_y_iu, data):
+    """Return KiKit's source-area anchor for target straight-edge coordinates."""
+    source = data["source_area"]
+    refs = data["straight_refs"]
+    # appendBoard translates source geometry by destination - sourceArea.topLeft.
+    return point_iu(
+        int(target_left_x_iu) - (int(refs["left_x"]) - int(source.GetX())),
+        int(target_top_y_iu) - (int(refs["top_y"]) - int(source.GetY())),
+    )
+
+
+def predicted_outline_bbox_origin(target_left_x_iu, target_top_y_iu, data):
+    """Predict placed copied-outline bbox origin from placed straight references."""
+    outline = data["copied_outline"]
+    refs = data["straight_refs"]
+    return (
+        int(target_left_x_iu) + int(outline.GetX()) - int(refs["left_x"]),
+        int(target_top_y_iu) + int(outline.GetY()) - int(refs["top_y"]),
+    )
+
+
+def placed_straight_references(target_left_x_iu, target_top_y_iu, data):
+    """Map a source board's outer straight references to panel coordinates."""
+    refs = data["straight_refs"]
+    return {
+        "left_x": int(target_left_x_iu),
+        "right_x": int(target_left_x_iu) + int(refs["right_x"]) - int(refs["left_x"]),
+        "top_y": int(target_top_y_iu),
+        "bottom_y": int(target_top_y_iu) + int(refs["bottom_y"]) - int(refs["top_y"]),
+    }
+
+
+def print_straight_alignment_report(refs_a, refs_b):
+    info("\n=== Placed-board straight-edge alignment diagnostics ===")
+    info(f"Board A straight references: left X={fmt_mm(refs_a['left_x'])}, right X={fmt_mm(refs_a['right_x'])}, top Y={fmt_mm(refs_a['top_y'])}, bottom Y={fmt_mm(refs_a['bottom_y'])}")
+    info(f"Board B straight references: left X={fmt_mm(refs_b['left_x'])}, right X={fmt_mm(refs_b['right_x'])}, top Y={fmt_mm(refs_b['top_y'])}, bottom Y={fmt_mm(refs_b['bottom_y'])}")
+    info(f"Shared-edge X difference B.left - A.right: {fmt_delta(refs_b['left_x'] - refs_a['right_x'])}")
+    info(f"Top-edge Y difference B.top - A.top: {fmt_delta(refs_b['top_y'] - refs_a['top_y'])}")
+    info(f"Bottom-edge Y difference B.bottom - A.bottom: {fmt_delta(refs_b['bottom_y'] - refs_a['bottom_y'])}")
+    info("=== end straight-edge alignment diagnostics ===\n")
+
+
 def source_outline_info(board, filename, label):
     """Reconstruct the Edge.Cuts bounding box KiKit uses as its source area.
 
@@ -242,12 +363,20 @@ def source_outline_info(board, filename, label):
         )
     copied_outline = findBoundingBox(copied_edges)
 
+    # V-cut placement must follow the actual long straight board edges rather
+    # than the extrema of rounded arcs. The latter can differ from their nominal
+    # tangent bounds by fractions of a micrometre, enough to leave a second
+    # nearly coincident Edge.Cuts line at a shared seam.
+    straight_refs = find_straight_outline_references(copied_edges, label)
+
     return {
         "filename": str(filename),
         "label": label,
         "board": board,
         "source_area": source_area,
         "copied_outline": copied_outline,
+        "copied_edges": copied_edges,
+        "straight_refs": straight_refs,
         "copied_edge_count": len(copied_edges),
         "all_edge_items": list(edge_items_with_locations(board)),
         "thickness_iu": int(board.GetDesignSettings().GetBoardThickness()),
@@ -264,6 +393,10 @@ def print_source_report(data):
     info(f"Footprints: {len(board.GetFootprints())}")
     info(f"KiKit source-area box: {fmt_box(data['source_area'])}")
     info(f"Estimated copied Edge.Cuts box: {fmt_box(data['copied_outline'])}")
+    refs = data["straight_refs"]
+    info("Long straight Edge.Cuts references: "
+         f"left X={fmt_mm(refs['left_x'])}, right X={fmt_mm(refs['right_x'])}, "
+         f"top Y={fmt_mm(refs['top_y'])}, bottom Y={fmt_mm(refs['bottom_y'])}")
     dx = int(data["copied_outline"].GetX()) - int(data["source_area"].GetX())
     dy = int(data["copied_outline"].GetY()) - int(data["source_area"].GetY())
     dr = (
@@ -283,17 +416,6 @@ def print_source_report(data):
     for index, (location, item) in enumerate(data["all_edge_items"]):
         info(f"  [{index:02d}] {location}: {item_geometry_text(item)}")
     info("=== end source-board diagnostics ===")
-
-
-def destination_anchor(target_x_iu, target_y_iu, data):
-    """Convert a desired actual outline top-left into KiKit's source-area anchor."""
-    source = data["source_area"]
-    outline = data["copied_outline"]
-    # appendBoard's translation is destination - sourceArea.topLeft. Compensate
-    # if the selected/copied outline bounds differ from sourceArea's top-left.
-    x = int(target_x_iu) - (int(outline.GetX()) - int(source.GetX()))
-    y = int(target_y_iu) - (int(outline.GetY()) - int(source.GetY()))
-    return point_iu(x, y)
 
 
 def verify_returned_bbox(label, actual, target_x_iu, target_y_iu, expected_source):
@@ -344,6 +466,107 @@ def print_alignment_report(box_a, box_b, intended_x_b_iu, intended_y_b_iu):
     info("=== end placed-board alignment diagnostics ===\n")
 
 
+
+def polygon_component_count(geometry):
+    """Count polygonal components in a Shapely geometry without importing Shapely."""
+    if geometry is None or getattr(geometry, "is_empty", True):
+        return 0
+    geometry_type = getattr(geometry, "geom_type", "")
+    if geometry_type == "Polygon":
+        return 1
+    if geometry_type in ("MultiPolygon", "GeometryCollection"):
+        return sum(polygon_component_count(part) for part in geometry.geoms)
+    return 0
+
+
+def polygon_interior_ring_count(geometry):
+    """Count interior rings, including routed slots and corner-relief cutouts."""
+    if geometry is None or getattr(geometry, "is_empty", True):
+        return 0
+    geometry_type = getattr(geometry, "geom_type", "")
+    if geometry_type == "Polygon":
+        return len(geometry.interiors)
+    if geometry_type in ("MultiPolygon", "GeometryCollection"):
+        return sum(polygon_interior_ring_count(part) for part in geometry.geoms)
+    return 0
+
+
+def remove_edgecuts_coincident_with_vcuts(
+    board, score_xs, score_ys, board_bounds, tolerance_iu=ALIGNMENT_TOLERANCE_IU
+):
+    """Remove residual board-edge lines on or extremely near V-cut centerlines.
+
+    KiKit should normally merge coincident substrate boundaries. This cleanup
+    is deliberately strict about *type and location*: it removes only straight
+    Edge.Cuts segments aligned with one of the requested score axes and
+    overlapping the original board envelope. The outer panel rectangle is
+    outside that envelope by the rails and cannot match.
+    """
+    left_x, right_x, top_y, bottom_y = map(int, board_bounds)
+    min_overlap = int(round(1.0 * IU_PER_MM))
+    score_xs = tuple(int(v) for v in score_xs)
+    score_ys = tuple(int(v) for v in score_ys)
+    to_remove = []
+
+    for edge in list(collectEdges(board, Layer.Edge_Cuts)):
+        try:
+            x1, y1 = int(edge.GetStartX()), int(edge.GetStartY())
+            x2, y2 = int(edge.GetEndX()), int(edge.GetEndY())
+        except Exception:
+            continue
+
+        remove = False
+        if x1 == x2 and min(abs(x1 - x) for x in score_xs) <= tolerance_iu:
+            overlap = min(max(y1, y2), bottom_y) - max(min(y1, y2), top_y)
+            if overlap >= min_overlap:
+                remove = True
+        elif y1 == y2 and min(abs(y1 - y) for y in score_ys) <= tolerance_iu:
+            overlap = min(max(x1, x2), right_x) - max(min(x1, x2), left_x)
+            if overlap >= min_overlap:
+                remove = True
+
+        if remove:
+            to_remove.append(edge)
+
+    for edge in to_remove:
+        try:
+            board.Remove(edge)
+        except Exception as exc:
+            raise PanelizationError(
+                "Found a residual Edge.Cuts segment coincident with a V-cut, "
+                "but KiCad refused to remove it. Refusing to leave duplicate cut geometry."
+            ) from exc
+    return len(to_remove)
+
+
+def postprocess_saved_panel(output_path, score_xs, score_ys, board_bounds):
+    """Ensure board-edge V-cut paths do not remain as CNC paths on Edge.Cuts."""
+    final_board = pcbnew.LoadBoard(str(output_path))
+    removed = remove_edgecuts_coincident_with_vcuts(
+        final_board, score_xs, score_ys, board_bounds
+    )
+    if removed:
+        saver = getattr(pcbnew, "SaveBoard", None)
+        if callable(saver):
+            saver(str(output_path), final_board)
+        else:
+            final_board.Save(str(output_path))
+
+    # Re-load and verify the cleanup actually persisted. This second pass only
+    # inspects the count: use a throwaway board so verification cannot silently
+    # modify the delivered file.
+    verified = pcbnew.LoadBoard(str(output_path))
+    residue = remove_edgecuts_coincident_with_vcuts(
+        verified, score_xs, score_ys, board_bounds
+    )
+    if residue:
+        raise PanelizationError(
+            f"Output still contains {residue} straight Edge.Cuts segment(s) on or "
+            "within tolerance of the V-cut axes."
+        )
+    return removed
+
+
 def parse_args(argv):
     parser = argparse.ArgumentParser(
         description="Build a detailed, customer-panelized V-cut KiCad board for JLCPCB."
@@ -384,7 +607,7 @@ def main(argv=None):
     info("\nKiKit / KiCad panelization diagnostic run")
     info(f"KiCad internal units: 1 IU = 1 nm; {IU_PER_MM} IU per mm")
     info(f"Alignment tolerance: {ALIGNMENT_TOLERANCE_MM:.6f} mm ({ALIGNMENT_TOLERANCE_IU} IU)")
-    info(f"Board A configured target outline top-left: ({BOARD_A_X_MM:.6f}, {BOARD_A_Y_MM:.6f}) mm")
+    info(f"Board A target straight left/top edges: X={BOARD_A_X_MM:.6f} mm, Y={BOARD_A_Y_MM:.6f} mm")
     info(f"Board B configured X: {BOARD_B_X_MM!r}; Y: {BOARD_B_Y_MM!r} mm")
     info(f"Source component/outline copy tolerance: {SOURCE_TOLERANCE_MM:.3f} mm")
 
@@ -441,12 +664,13 @@ def main(argv=None):
         info("Diagnostic-only run complete; no panel file was created.")
         return 0
 
-    # Desired positions refer to actual copied Edge.Cuts bounding boxes. Compensate
-    # for any offset between each source area's top-left and its copied-outline top-left.
+    # Placement coordinates refer to the long straight edge references, not the
+    # bounding boxes of round-corner arcs. That keeps actual board edges exactly
+    # coincident at the V-cut seam despite sub-micron arc-extrema differences.
     target_a_x = int(round(BOARD_A_X_MM * IU_PER_MM))
     target_a_y = int(round(BOARD_A_Y_MM * IU_PER_MM))
     dest_a = destination_anchor(target_a_x, target_a_y, data_a)
-    info(f"BOARD A desired actual outline top-left: ({fmt_mm(target_a_x)}, {fmt_mm(target_a_y)})")
+    info(f"BOARD A target straight left/top references: X={fmt_mm(target_a_x)}, Y={fmt_mm(target_a_y)}")
     info(f"BOARD A KiKit source-area destination anchor: ({fmt_mm(dest_a[0])}, {fmt_mm(dest_a[1])})")
 
     panel = panelize.Panel(str(output_path))
@@ -470,60 +694,54 @@ def main(argv=None):
         origin=panelize.Origin.TopLeft,
         **append_options,
     )
-    verify_returned_bbox("BOARD A", bbox_a, target_a_x, target_a_y, outline_a)
+    a_refs_panel = placed_straight_references(target_a_x, target_a_y, data_a)
+    bbox_a_expected = predicted_outline_bbox_origin(target_a_x, target_a_y, data_a)
+    verify_returned_bbox("BOARD A", bbox_a, bbox_a_expected[0], bbox_a_expected[1], outline_a)
 
-    a_right = int(bbox_a.GetX()) + int(bbox_a.GetWidth())
-    a_top = int(bbox_a.GetY())
     if BOARD_B_X_MM is None:
-        target_b_x = a_right
-        info(f"BOARD B X auto-placement: A.right = {fmt_mm(a_right)}")
+        target_b_x = a_refs_panel["right_x"]
+        info(f"BOARD B X auto-placement: align left straight edge with A.right = {fmt_mm(target_b_x)}")
     else:
         requested_b_x = int(round(BOARD_B_X_MM * IU_PER_MM))
-        x_mismatch = requested_b_x - a_right
-        info(f"BOARD B requested X: {fmt_mm(requested_b_x)}")
-        info(f"BOARD A right edge: {fmt_mm(a_right)}")
+        x_mismatch = requested_b_x - a_refs_panel["right_x"]
+        info(f"BOARD B requested left straight-edge X: {fmt_mm(requested_b_x)}")
+        info(f"BOARD A right straight-edge X: {fmt_mm(a_refs_panel['right_x'])}")
         info(f"BOARD B requested X minus A right edge: {fmt_delta(x_mismatch)}")
         if abs(x_mismatch) > ALIGNMENT_TOLERANCE_IU:
             raise PanelizationError(
-                "BOARD_B_X_MM does not place B flush against A.\n"
+                "BOARD_B_X_MM does not put B's left straight edge flush against A.\n"
                 f"  BOARD_B_X_MM requested: {fmt_mm(requested_b_x)}\n"
-                f"  Required exact value (A right edge): {fmt_mm(a_right)}\n"
+                f"  Required value (A right straight edge): {fmt_mm(a_refs_panel['right_x'])}\n"
                 f"  Difference requested - required: {fmt_delta(x_mismatch)}\n"
                 "Use BOARD_B_X_MM = None for auto-placement, or set it to the required value."
             )
-        target_b_x = a_right
+        target_b_x = a_refs_panel["right_x"]
         if x_mismatch:
-            info(
-                "NOTICE: explicit BOARD_B_X_MM differs only by less than the numeric "
-                f"tolerance; snapping B to A.right ({fmt_mm(target_b_x)})."
-            )
+            info(f"NOTICE: snapping B's left straight edge to A.right ({fmt_mm(target_b_x)}).")
 
     if BOARD_B_Y_MM is None:
-        target_b_y = a_top
-        info(f"BOARD B Y auto-alignment: A.top = {fmt_mm(a_top)}")
+        target_b_y = a_refs_panel["top_y"]
+        info(f"BOARD B Y auto-alignment: A.top straight edge = {fmt_mm(target_b_y)}")
     else:
         requested_b_y = int(round(BOARD_B_Y_MM * IU_PER_MM))
-        y_mismatch = requested_b_y - a_top
-        info(f"BOARD B requested Y: {fmt_mm(requested_b_y)}")
-        info(f"BOARD A top edge: {fmt_mm(a_top)}")
+        y_mismatch = requested_b_y - a_refs_panel["top_y"]
+        info(f"BOARD B requested top straight-edge Y: {fmt_mm(requested_b_y)}")
+        info(f"BOARD A top straight-edge Y: {fmt_mm(a_refs_panel['top_y'])}")
         info(f"BOARD B requested Y minus A top edge: {fmt_delta(y_mismatch)}")
         if abs(y_mismatch) > ALIGNMENT_TOLERANCE_IU:
             raise PanelizationError(
-                "BOARD_B_Y_MM does not align B's top edge with A's top edge.\n"
+                "BOARD_B_Y_MM does not align B's top straight edge with A.\n"
                 f"  BOARD_B_Y_MM requested: {fmt_mm(requested_b_y)}\n"
-                f"  Required aligned value (A top edge): {fmt_mm(a_top)}\n"
+                f"  Required aligned value (A top straight edge): {fmt_mm(a_refs_panel['top_y'])}\n"
                 f"  Difference requested - required: {fmt_delta(y_mismatch)}\n"
                 "Use BOARD_B_Y_MM = None for auto-alignment, or set it to the required value."
             )
-        target_b_y = a_top
+        target_b_y = a_refs_panel["top_y"]
         if y_mismatch:
-            info(
-                "NOTICE: explicit BOARD_B_Y_MM differs only by less than the numeric "
-                f"tolerance; snapping B to A.top ({fmt_mm(target_b_y)})."
-            )
+            info(f"NOTICE: snapping B's top straight edge to A.top ({fmt_mm(target_b_y)}).")
 
     dest_b = destination_anchor(target_b_x, target_b_y, data_b)
-    info(f"BOARD B desired actual outline top-left: ({fmt_mm(target_b_x)}, {fmt_mm(target_b_y)})")
+    info(f"BOARD B target straight left/top references: X={fmt_mm(target_b_x)}, Y={fmt_mm(target_b_y)}")
     info(f"BOARD B KiKit source-area destination anchor: ({fmt_mm(dest_b[0])}, {fmt_mm(dest_b[1])})")
 
     bbox_b = panel.appendBoard(
@@ -533,64 +751,189 @@ def main(argv=None):
         origin=panelize.Origin.TopLeft,
         **append_options,
     )
-    verify_returned_bbox("BOARD B", bbox_b, target_b_x, target_b_y, outline_b)
-    print_alignment_report(bbox_a, bbox_b, target_b_x, target_b_y)
+    b_refs_panel = placed_straight_references(target_b_x, target_b_y, data_b)
+    bbox_b_expected = predicted_outline_bbox_origin(target_b_x, target_b_y, data_b)
+    verify_returned_bbox("BOARD B", bbox_b, bbox_b_expected[0], bbox_b_expected[1], outline_b)
+    print_straight_alignment_report(a_refs_panel, b_refs_panel)
 
-    # Confirm the two physical board outlines touch and their top edges align.
-    actual_gap = int(bbox_b.GetX()) - (int(bbox_a.GetX()) + int(bbox_a.GetWidth()))
-    top_delta = int(bbox_b.GetY()) - int(bbox_a.GetY())
-    placed_height_delta = int(bbox_b.GetHeight()) - int(bbox_a.GetHeight())
+    actual_gap = b_refs_panel["left_x"] - a_refs_panel["right_x"]
+    top_delta = b_refs_panel["top_y"] - a_refs_panel["top_y"]
+    bottom_delta = b_refs_panel["bottom_y"] - a_refs_panel["bottom_y"]
+    placed_height_delta = (
+        (b_refs_panel["bottom_y"] - b_refs_panel["top_y"])
+        - (a_refs_panel["bottom_y"] - a_refs_panel["top_y"])
+    )
     if abs(actual_gap) > ALIGNMENT_TOLERANCE_IU:
         raise PanelizationError(
-            "Post-placement gap/overlap exceeds tolerance: "
-            f"B.left - A.right = {fmt_delta(actual_gap)}. See alignment report above."
+            "Post-placement straight side edges do not meet within tolerance: "
+            f"B.left - A.right = {fmt_delta(actual_gap)}."
         )
     if abs(top_delta) > ALIGNMENT_TOLERANCE_IU:
         raise PanelizationError(
-            "Post-placement top edges are not aligned: "
-            f"B.top - A.top = {fmt_delta(top_delta)}. See alignment report above."
+            "Post-placement straight top edges are not aligned: "
+            f"B.top - A.top = {fmt_delta(top_delta)}."
         )
-    if abs(placed_height_delta) > ALIGNMENT_TOLERANCE_IU:
+    if abs(placed_height_delta) > ALIGNMENT_TOLERANCE_IU or abs(bottom_delta) > ALIGNMENT_TOLERANCE_IU:
         raise PanelizationError(
-            "Post-placement outline heights differ: "
-            f"B.height - A.height = {fmt_delta(placed_height_delta)}. "
-            "Changing X/Y coordinates cannot fix an outline-height mismatch."
+            "Post-placement straight bottom edges/heights differ beyond tolerance: "
+            f"bottom delta={fmt_delta(bottom_delta)}, height delta={fmt_delta(placed_height_delta)}."
         )
 
-    # Use the actual combined board bounds. Sub-micron source-outline differences
-    # within tolerance are described in diagnostics; cut lines span both outlines.
-    left_x = min(int(bbox_a.GetX()), int(bbox_b.GetX()))
-    right_x = max(
-        int(bbox_a.GetX()) + int(bbox_a.GetWidth()),
-        int(bbox_b.GetX()) + int(bbox_b.GetWidth()),
-    )
-    top_y = min(int(bbox_a.GetY()), int(bbox_b.GetY()))
-    bottom_y = max(
-        int(bbox_a.GetY()) + int(bbox_a.GetHeight()),
-        int(bbox_b.GetY()) + int(bbox_b.GetHeight()),
-    )
+    # Source Edge.Cuts items are converted to KiKit substrate geometry by
+    # appendBoard(); they are not duplicated in panel.board.GetDrawings(). The
+    # union of both boards and the rails therefore removes shared/coincident
+    # straight edges naturally. Its internal rings retain the capsule slots and
+    # the routed corner-relief contours, while straight board edges are described
+    # only by the V-cut lines added to User.1 below.
+
+    # Manufacturing score lines and rail inner boundaries follow actual long
+    # straight references. Rounded-corner bbox extrema can differ by fractions
+    # of a micrometre and must not become separate routed edges.
+    left_x = a_refs_panel["left_x"]
+    right_x = b_refs_panel["right_x"]
+    top_y = a_refs_panel["top_y"]
+    bottom_y = a_refs_panel["bottom_y"]
     center_y = (top_y + bottom_y) // 2
-    shared_vcut_x = int(bbox_a.GetX()) + int(bbox_a.GetWidth())
+    shared_vcut_x = a_refs_panel["right_x"]
+    info(f"V-cut/rail straight-edge reference bounds: left={fmt_mm(left_x)}, shared={fmt_mm(shared_vcut_x)}, right={fmt_mm(right_x)}, top={fmt_mm(top_y)}, bottom={fmt_mm(bottom_y)}")
 
     info("\n=== Panel construction ===")
     info(f"Shared vertical V-cut: X={fmt_mm(shared_vcut_x)}")
     info(f"Board-area bounds: left={fmt_mm(left_x)}, right={fmt_mm(right_x)}, top={fmt_mm(top_y)}, bottom={fmt_mm(bottom_y)}")
 
-    # Add process rails. KiKit extends the rails when necessary to meet minHeight
-    # and minWidth. These are still assumptions to verify against the final quote.
-    panel.makeRailsTb(
-        int(round(RAIL_MM * IU_PER_MM)),
-        minHeight=int(round(MIN_PANEL_DIM_MM * IU_PER_MM)),
+    # Add process rails at the actual straight outline references. The earlier
+    # implementation used rounded outline bounding boxes and a 5 um overlap;
+    # that shifted the score/route junctions and still didn't create a full
+    # rectangle. Since both boards are now snapped on their long straight edges,
+    # the rails can meet those edges exactly and preserve the corner arcs without
+    # artificial overlap. Top/bottom extension is sized to achieve >=70 mm height.
+    boards_bbox = panel.boardsBBox()
+    board_min_x, board_min_y, board_max_x, board_max_y = bounds_tuple(
+        boards_bbox, "KiKit Panel.boardsBBox()"
     )
-    panel.makeRailsLr(
-        int(round(RAIL_MM * IU_PER_MM)),
-        minWidth=int(round(MIN_PANEL_DIM_MM * IU_PER_MM)),
+    # Sanity-check that these coordinates are in KiCad IU and describe the
+    # boards placed above. This prevents an API/version mismatch from silently
+    # creating rails in the wrong location or at the wrong scale.
+    expected_dimensions = (right_x - left_x, bottom_y - top_y)
+    returned_dimensions = (board_max_x - board_min_x, board_max_y - board_min_y)
+    for label, actual, expected in zip(
+        ("width", "height"), returned_dimensions, expected_dimensions
+    ):
+        if abs(actual - expected) > 2 * ALIGNMENT_TOLERANCE_IU:
+            raise PanelizationError(
+                "KiKit Panel.boardsBBox() returned unexpected coordinates: "
+                f"{label} is {mm(int(round(actual))):.6f} mm, but placed-board "
+                f"diagnostics predict {mm(int(round(expected))):.6f} mm. "
+                "Check the KiKit version and its boardsBBox() units/return format."
+            )
+    # The union bbox may include sub-micron deviations of rounded arcs. Use the
+    # actual long straight edge references for rails, cuts, and fiducial placement.
+    board_min_x, board_min_y, board_max_x, board_max_y = left_x, top_y, right_x, bottom_y
+
+    rail_iu = int(round(RAIL_MM * IU_PER_MM))
+    overlap_iu = int(round(RAIL_OVERLAP_MM * IU_PER_MM))
+    min_panel_dim_iu = int(round(MIN_PANEL_DIM_MM * IU_PER_MM))
+    board_height_iu = board_max_y - board_min_y
+    vertical_rail_iu = max(
+        rail_iu,
+        (min_panel_dim_iu - board_height_iu + 1) // 2,
     )
 
-    # V-cut lines are intentionally on Edge.Cuts for the customer-panel Gerber.
-    # Do NOT put the explanatory text on Edge.Cuts: that would add text strokes to
-    # the fabrication outline Gerber and may be interpreted as unwanted cut geometry.
-    panel.vCutSettings.layer = Layer.Edge_Cuts
+    # Build a continuous RECTANGULAR rail frame. Each strip spans through the
+    # corner regions: top/bottom rails run from the outside of the left rail to
+    # the outside of the right rail, and side rails span the complete panel
+    # height. The previous version stopped side rails at the board's Y bounds,
+    # leaving all four panel corners missing (a cross-shaped outline) and
+    # causing corner fiducials to sit outside the actual substrate.
+    panel_min_x = board_min_x - rail_iu
+    panel_max_x = board_max_x + rail_iu
+    panel_min_y = board_min_y - vertical_rail_iu
+    panel_max_y = board_max_y + vertical_rail_iu
+    panel.appendSubstrate(shapely_box(
+        panel_min_x, panel_min_y, panel_max_x, board_min_y + overlap_iu,
+    ))
+    panel.appendSubstrate(shapely_box(
+        panel_min_x, board_max_y - overlap_iu, panel_max_x, panel_max_y,
+    ))
+    panel.appendSubstrate(shapely_box(
+        panel_min_x, panel_min_y, board_min_x + overlap_iu, panel_max_y,
+    ))
+    panel.appendSubstrate(shapely_box(
+        board_max_x - overlap_iu, panel_min_y, panel_max_x, panel_max_y,
+    ))
+    info(
+        f"Rectangular rail frame added flush to the straight board edges "
+        f"(artificial overlap={RAIL_OVERLAP_MM:.3f} mm); "
+        f"side rails={RAIL_MM:.3f} mm outside width; "
+        f"top/bottom rails={mm(vertical_rail_iu):.3f} mm outside extension; "
+        f"panel bounds=({mm(panel_min_x):.3f}, {mm(panel_min_y):.3f}).."
+        f"({mm(panel_max_x):.3f}, {mm(panel_max_y):.3f}) mm."
+    )
+
+    # KiKit keeps the merged substrate as Shapely geometry and emits its outer
+    # ring and every interior routed ring as Edge.Cuts. Count polygon components
+    # directly instead of depending on a version-specific isSinglePiece() API.
+    substrate = getattr(panel, "boardSubstrate", None)
+    merged_geometry = getattr(substrate, "substrates", None)
+    if merged_geometry is None or not hasattr(merged_geometry, "geom_type"):
+        raise PanelizationError(
+            "Cannot inspect KiKit's merged boardSubstrate geometry in this "
+            "version; refusing to generate an unverified panel."
+        )
+    component_count = polygon_component_count(merged_geometry)
+    if component_count != 1:
+        parts = getattr(merged_geometry, "geoms", (merged_geometry,))
+        component_descriptions = []
+        for part in parts:
+            if getattr(part, "geom_type", "") not in ("Polygon", "MultiPolygon"):
+                continue
+            bx0, by0, bx1, by1 = part.bounds
+            component_descriptions.append(
+                f"[{mm(int(round(bx0))):.6f}, {mm(int(round(by0))):.6f}].."
+                f"[{mm(int(round(bx1))):.6f}, {mm(int(round(by1))):.6f}] mm"
+            )
+        raise PanelizationError(
+            "Expected one connected panel substrate after adding rails, but "
+            f"found {component_count} polygonal component(s) "
+            f"(geometry type {merged_geometry.geom_type}). Component bounds: "
+            + "; ".join(component_descriptions)
+            + f". Rails were placed flush to the actual straight references (overlap {RAIL_OVERLAP_MM:.3f} mm); inspect the reference-segment diagnostics."
+        )
+    expected_panel_bounds = (panel_min_x, panel_min_y, panel_max_x, panel_max_y)
+    actual_panel_bounds = tuple(int(round(v)) for v in merged_geometry.bounds)
+    if any(abs(a - e) > 2 for a, e in zip(actual_panel_bounds, expected_panel_bounds)):
+        raise PanelizationError(
+            "Merged panel substrate does not match the expected outer rectangle. "
+            f"Expected bounds={tuple(mm(v) for v in expected_panel_bounds)!r} mm; "
+            f"actual bounds={tuple(mm(v) for v in actual_panel_bounds)!r} mm."
+        )
+    corner_probe = int(round(0.1 * IU_PER_MM))
+    corner_points = (
+        (panel_min_x + corner_probe, panel_min_y + corner_probe),
+        (panel_max_x - corner_probe, panel_min_y + corner_probe),
+        (panel_min_x + corner_probe, panel_max_y - corner_probe),
+        (panel_max_x - corner_probe, panel_max_y - corner_probe),
+    )
+    missing_corners = [
+        (mm(x), mm(y)) for x, y in corner_points
+        if not merged_geometry.covers(shapely_point(x, y))
+    ]
+    if missing_corners:
+        raise PanelizationError(
+            "The panel substrate is not rectangular: one or more rail corner "
+            f"probes are outside the merged material: {missing_corners!r} mm."
+        )
+
+    info(
+        f"Merged substrate geometry: {merged_geometry.geom_type}; "
+        f"connected components={component_count}; "
+        f"interior routed contours={polygon_interior_ring_count(merged_geometry)}."
+    )
+
+    # V-cuts are manufacturing annotations, not CNC outline geometry. Put them
+    # on User.1; Edge.Cuts remains the merged panel contour plus its routed
+    # corner-relief and capsule-slot loops. Keep explanatory text on F.SilkS.
+    panel.vCutSettings.layer = Layer.User_1
     panel.vCutSettings.lineWidth = int(round(EDGE_CUT_STROKE_MM * IU_PER_MM))
     panel.vCutSettings.endProlongation = 0
     panel.vCutSettings.textProlongation = 0
@@ -656,14 +999,106 @@ def main(argv=None):
         int(round(FIDUCIAL_MASK_OPENING_MM * IU_PER_MM)),
         paste=False,
     )
-    rail_y = min_y + int(round((RAIL_MM / 2) * IU_PER_MM))
+
+    # KiKit already excludes fiducials from the BOM, but does not set KiCad's
+    # footprint-level "Do not place" (DNP) flag. Set both flags explicitly so
+    # the fiducials remain fabrication features and aren't treated as parts.
+    expected_fiducial_refs = {
+        f"KiKit_FID_{side}_{index}"
+        for side in ("T", "B")
+        for index in range(1, 4)
+    }
+    found_fiducials = {}
+    for footprint in panel.board.GetFootprints():
+        reference = str(footprint.GetReference())
+        if reference not in expected_fiducial_refs:
+            continue
+        if not hasattr(footprint, "SetDNP"):
+            raise PanelizationError(
+                "This pcbnew version does not expose FOOTPRINT.SetDNP(); "
+                "cannot set the requested Do not place flag on panel fiducials."
+            )
+        footprint.SetDNP(True)
+        if hasattr(footprint, "SetExcludedFromBOM"):
+            footprint.SetExcludedFromBOM(True)
+        else:
+            raise PanelizationError(
+                "This pcbnew version does not expose FOOTPRINT.SetExcludedFromBOM(); "
+                "cannot ensure panel fiducials are excluded from the BOM."
+            )
+        found_fiducials[reference] = footprint
+
+    missing_fiducials = sorted(expected_fiducial_refs - set(found_fiducials))
+    if missing_fiducials:
+        raise PanelizationError(
+            "Could not find all expected KiKit corner fiducials after creation; "
+            f"missing references: {missing_fiducials!r}. Refusing to save a panel "
+            "with unverified fiducial DNP flags."
+        )
+    info(
+        f"Fiducial population flags: set Do not place (DNP) and Excluded from BOM "
+        f"on {len(found_fiducials)} fiducial footprints."
+    )
+
+    # Center tooling holes in the actual top rail; it may be wider than 5 mm
+    # because the overall V-cut panel has a 70 mm minimum height.
+    rail_y = (min_y + top_y) // 2
     for x_iu in (
         min_x + int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
         max_x - int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
     ):
         panel.addNPTHole(point_iu(x_iu, rail_y), int(round(TOOLING_HOLE_MM * IU_PER_MM)))
 
-    panel.save()
+    # Reconstruct circular arcs from KiKit's union polygon before writing
+    # Edge.Cuts. Without this option, KiKit leaves the curved reliefs as a series
+    # of short straight chords. Do not silently fall back: preserving the routed
+    # corner geometry is an explicit requirement for this panel.
+    try:
+        panel.save(reconstructArcs=True)
+    except TypeError as exc:
+        if "reconstructArcs" in str(exc) or "keyword" in str(exc):
+            raise PanelizationError(
+                "This KiKit version does not support panel.save(reconstructArcs=True). "
+                "Upgrade KiKit before generating this panel; saving without arc "
+                "reconstruction would approximate the curved cutouts with line segments."
+            ) from exc
+        raise
+
+    removed_duplicate_edges = postprocess_saved_panel(
+        output_path,
+        score_xs=(left_x, shared_vcut_x, right_x),
+        score_ys=(top_y, bottom_y),
+        board_bounds=(left_x, right_x, top_y, bottom_y),
+    )
+    info(f"Post-save Edge.Cuts cleanup: removed {removed_duplicate_edges} residual straight segment(s) on V-cut axes; output was reloaded and checked for remaining duplicates.")
+
+    # Verify the saved file, not just the in-memory KiKit objects. Edge.Cuts
+    # post-processing can save the board again, so ensure the flags survived.
+    saved_board = pcbnew.LoadBoard(str(output_path))
+    saved_fiducials = {
+        str(footprint.GetReference()): footprint
+        for footprint in saved_board.GetFootprints()
+        if str(footprint.GetReference()) in expected_fiducial_refs
+    }
+    missing_saved_fiducials = sorted(expected_fiducial_refs - set(saved_fiducials))
+    if missing_saved_fiducials:
+        raise PanelizationError(
+            "Saved panel is missing expected fiducial footprints: "
+            f"{missing_saved_fiducials!r}."
+        )
+    for reference, footprint in saved_fiducials.items():
+        if not hasattr(footprint, "IsDNP") or not footprint.IsDNP():
+            raise PanelizationError(
+                f"Saved fiducial {reference} does not have KiCad's Do not place flag set."
+            )
+        if not hasattr(footprint, "IsExcludedFromBOM") or not footprint.IsExcludedFromBOM():
+            raise PanelizationError(
+                f"Saved fiducial {reference} is not excluded from the BOM."
+            )
+    info(
+        f"Saved-file verification: all {len(saved_fiducials)} corner fiducials have "
+        "Do not place enabled and are excluded from the BOM."
+    )
 
     final_min_x, final_min_y, final_max_x, final_max_y = panel_bounds(panel)
     final_width = int(round(final_max_x - final_min_x))
@@ -673,8 +1108,14 @@ def main(argv=None):
     info(f"Final panel bounds: X={fmt_mm(int(round(final_min_x)))}..{fmt_mm(int(round(final_max_x)))}, "
          f"Y={fmt_mm(int(round(final_min_y)))}..{fmt_mm(int(round(final_max_y)))}")
     info(f"Final panel dimensions: {mm(final_width):.3f} x {mm(final_height):.3f} mm")
-    info(f"Edge.Cuts V-cut centerlines: vertical X={[round(mm(x), 6) for x in (left_x, shared_vcut_x, right_x)]} mm; "
+    info(f"V-cut centerlines on User.1: vertical X={[round(mm(x), 6) for x in (left_x, shared_vcut_x, right_x)]} mm; "
          f"horizontal Y={[round(mm(y), 6) for y in (top_y, bottom_y)]} mm")
+    info("Edge.Cuts: rectangular outer contour plus routed corner arcs and capsule slots; any straight board-edge segments on V-cut axes are removed and verified after save.")
+    info("User.1: straight V-cut centerlines; export this layer separately and explicitly identify it to JLCPCB.")
+    info(f"Actual rail widths: left={mm(int(round(left_x - final_min_x))):.3f} mm, "
+         f"right={mm(int(round(final_max_x - right_x))):.3f} mm, "
+         f"top={mm(int(round(top_y - final_min_y))):.3f} mm, "
+         f"bottom={mm(int(round(final_max_y - bottom_y))):.3f} mm")
     info("Next: open the panel in KiCad, inspect Edge.Cuts and F.SilkS, refill zones if needed, run DRC, and inspect Gerber/drill outputs.")
     info("Check JLCPCB panel/PCBA requirements and quote before ordering; this file is not a guarantee of manufacturability.")
     return 0

@@ -2184,7 +2184,7 @@
 				)
 			)
 		)
-		(property "Footprint" "pilotpi:L_6.6x7.5_H4"
+		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL6060-XXX"
 			(at 194.31 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2195,7 +2195,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/en-us/products/power/high-voltage-inductors/xgl/xgl6060/xgl6060-332/"
 			(at 194.31 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2217,7 +2217,7 @@
 				)
 			)
 		)
-		(property "Part" "MHCI06040-3R3M-R8"
+		(property "Part" "XGL6060-332MEC"
 			(at 194.31 83.82 0)
 			(hide yes)
 			(show_name no)

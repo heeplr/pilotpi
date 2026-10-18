@@ -2549,7 +2549,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3361,7 +3361,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4829,7 +4829,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5648,7 +5648,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5810,7 +5810,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11014,7 +11014,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11599,7 +11599,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15587,7 +15587,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.isentek.com/en/dlf.php?file=../ISENTEK/(201703-09)IST8310%20Datasheet%20v1.2_brief-105.09.20.pdf"
+		(property "Datasheet" "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20503,7 +20503,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20665,7 +20665,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

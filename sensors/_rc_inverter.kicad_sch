@@ -1908,7 +1908,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 125.73 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2176,7 +2176,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 107.95 76.2 0)
 			(hide yes)
 			(show_name no)

@@ -1959,7 +1959,7 @@
 				)
 			)
 		)
-		(property "Part" "C25744"
+		(property "Part" "0402WGF1002TCE"
 			(at 120.65 111.76 0)
 			(hide yes)
 			(show_name no)

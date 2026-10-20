@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Create a two-design, V-scored JLCPCB PCBA panel with KiKit.
+"""Create a two-design, V-scored PCBA panel with KiKit.
 
 This script deliberately prints detailed placement/outline diagnostics. It
-places two boards side-by-side with a zero-gap shared V-cut. KiKit unions the
-board outlines with the assembly rails: coincident straight edges are absorbed
-by the union, curved corner-relief cutouts and internal routed slots remain as
-Edge.Cuts contours, and V-cut centerlines are placed on User.1. The panel is
-saved with arc reconstruction enabled so the routed radii are not left as
-faceted polylines.
+places two boards side-by-side with a zero-gap shared V-cut. With RAIL_MM != 0,
+KiKit unions the outlines with assembly rails; with RAIL_MM == 0, it uses only
+the board union and adds just the shared vertical V-cut. Curved corner-relief
+cutouts and internal routed slots remain as Edge.Cuts contours, and V-cut
+centerlines are placed on User.1. The panel is saved with arc reconstruction
+enabled so routed radii are not left as faceted polylines.
 
 Run (inside the Python environment that provides KiCad's pcbnew and KiKit):
   python3 panelize.py board-a.kicad_pcb board-b.kicad_pcb panel.kicad_pcb
@@ -26,8 +26,7 @@ Coordinate convention:
 Important:
 - Small numeric outline differences up to ALIGNMENT_TOLERANCE_MM are reported
   and treated as rounding noise. Larger differences fail with detailed data.
-- Inspect the resulting Edge.Cuts topology and exported Gerbers before ordering;
-  this script cannot guarantee that JLCPCB will accept every custom panel outline.
+- Inspect the resulting Edge.Cuts topology and exported Gerbers before ordering
 """
 
 import argparse
@@ -81,8 +80,9 @@ BOARD_B_Y_MM = 10.0       # None = align B's top straight edge to A's top edge
 # This is NOT a general PCB manufacturing tolerance.
 ALIGNMENT_TOLERANCE_MM = 0.001
 
-# JLCPCB Standard PCBA panel features.
-RAIL_MM = 5.0
+# Set RAIL_MM = 0.0 to omit the rail
+# frame and rail-only fiducials/tooling holes, retaining only the shared V-cut.
+RAIL_MM = 0.0
 # Rails meet the long straight board edges exactly. Placement is snapped to
 # those actual line segments (not rounded-arc bbox extrema), so no artificial
 # overlap into the original corner arcs is needed.
@@ -516,11 +516,11 @@ def remove_edgecuts_coincident_with_vcuts(
             continue
 
         remove = False
-        if x1 == x2 and min(abs(x1 - x) for x in score_xs) <= tolerance_iu:
+        if x1 == x2 and score_xs and min(abs(x1 - x) for x in score_xs) <= tolerance_iu:
             overlap = min(max(y1, y2), bottom_y) - max(min(y1, y2), top_y)
             if overlap >= min_overlap:
                 remove = True
-        elif y1 == y2 and min(abs(y1 - y) for y in score_ys) <= tolerance_iu:
+        elif y1 == y2 and score_ys and min(abs(y1 - y) for y in score_ys) <= tolerance_iu:
             overlap = min(max(x1, x2), right_x) - max(min(x1, x2), left_x)
             if overlap >= min_overlap:
                 remove = True
@@ -569,7 +569,7 @@ def postprocess_saved_panel(output_path, score_xs, score_ys, board_bounds):
 
 def parse_args(argv):
     parser = argparse.ArgumentParser(
-        description="Build a detailed, customer-panelized V-cut KiCad board for JLCPCB."
+        description="Build a detailed, customer-panelized V-cut KiCad board for PCBA."
     )
     parser.add_argument(
         "--diagnose-only", action="store_true",
@@ -684,7 +684,13 @@ def main(argv=None):
         tolerance=int(round(SOURCE_TOLERANCE_MM * IU_PER_MM)),
         inheritDrc=False,
         refRenamer=lambda n, original: f"B{n}_{original}",
-        bakeRef=True,
+        # Do not bake original reference fields into new board-level F.SilkS
+        # text. KiKit's bakeRef path copies the reference text into a new
+        # PCB_TEXT without preserving the field's visibility flag, so hidden
+        # source references become visible in the panel. The footprint refs
+        # themselves are still renamed by refRenamer and retain their hidden
+        # state when bakeRef is disabled.
+        bakeRef=False,
     )
 
     bbox_a = panel.appendBoard(
@@ -811,6 +817,13 @@ def main(argv=None):
     board_min_x, board_min_y, board_max_x, board_max_y = bounds_tuple(
         boards_bbox, "KiKit Panel.boardsBBox()"
     )
+    # Preserve KiKit's true placed-outline bounds before snapping the working
+    # references to the long straight edges. In no-rail mode the merged outer
+    # contour follows rounded-corner extrema, which can differ from those
+    # straight references by a fraction of a micrometre.
+    boards_bbox_bounds = tuple(
+        int(round(v)) for v in (board_min_x, board_min_y, board_max_x, board_max_y)
+    )
     # Sanity-check that these coordinates are in KiCad IU and describe the
     # boards placed above. This prevents an API/version mismatch from silently
     # creating rails in the wrong location or at the wrong scale.
@@ -834,41 +847,53 @@ def main(argv=None):
     overlap_iu = int(round(RAIL_OVERLAP_MM * IU_PER_MM))
     min_panel_dim_iu = int(round(MIN_PANEL_DIM_MM * IU_PER_MM))
     board_height_iu = board_max_y - board_min_y
-    vertical_rail_iu = max(
-        rail_iu,
-        (min_panel_dim_iu - board_height_iu + 1) // 2,
-    )
 
-    # Build a continuous RECTANGULAR rail frame. Each strip spans through the
-    # corner regions: top/bottom rails run from the outside of the left rail to
-    # the outside of the right rail, and side rails span the complete panel
-    # height. The previous version stopped side rails at the board's Y bounds,
-    # leaving all four panel corners missing (a cross-shaped outline) and
-    # causing corner fiducials to sit outside the actual substrate.
-    panel_min_x = board_min_x - rail_iu
-    panel_max_x = board_max_x + rail_iu
-    panel_min_y = board_min_y - vertical_rail_iu
-    panel_max_y = board_max_y + vertical_rail_iu
-    panel.appendSubstrate(shapely_box(
-        panel_min_x, panel_min_y, panel_max_x, board_min_y + overlap_iu,
-    ))
-    panel.appendSubstrate(shapely_box(
-        panel_min_x, board_max_y - overlap_iu, panel_max_x, panel_max_y,
-    ))
-    panel.appendSubstrate(shapely_box(
-        panel_min_x, panel_min_y, board_min_x + overlap_iu, panel_max_y,
-    ))
-    panel.appendSubstrate(shapely_box(
-        board_max_x - overlap_iu, panel_min_y, panel_max_x, panel_max_y,
-    ))
-    info(
-        f"Rectangular rail frame added flush to the straight board edges "
-        f"(artificial overlap={RAIL_OVERLAP_MM:.3f} mm); "
-        f"side rails={RAIL_MM:.3f} mm outside width; "
-        f"top/bottom rails={mm(vertical_rail_iu):.3f} mm outside extension; "
-        f"panel bounds=({mm(panel_min_x):.3f}, {mm(panel_min_y):.3f}).."
-        f"({mm(panel_max_x):.3f}, {mm(panel_max_y):.3f}) mm."
-    )
+    if RAIL_MM != 0:
+        vertical_rail_iu = max(
+            rail_iu,
+            (min_panel_dim_iu - board_height_iu + 1) // 2,
+        )
+
+        # Build a continuous RECTANGULAR rail frame. Each strip spans through
+        # the corner regions: top/bottom rails run from the outside of the left
+        # rail to the outside of the right rail, and side rails span the entire
+        # panel height. This preserves the established nonzero-rail behavior.
+        panel_min_x = board_min_x - rail_iu
+        panel_max_x = board_max_x + rail_iu
+        panel_min_y = board_min_y - vertical_rail_iu
+        panel_max_y = board_max_y + vertical_rail_iu
+        panel.appendSubstrate(shapely_box(
+            panel_min_x, panel_min_y, panel_max_x, board_min_y + overlap_iu,
+        ))
+        panel.appendSubstrate(shapely_box(
+            panel_min_x, board_max_y - overlap_iu, panel_max_x, panel_max_y,
+        ))
+        panel.appendSubstrate(shapely_box(
+            panel_min_x, panel_min_y, board_min_x + overlap_iu, panel_max_y,
+        ))
+        panel.appendSubstrate(shapely_box(
+            board_max_x - overlap_iu, panel_min_y, panel_max_x, panel_max_y,
+        ))
+        info(
+            f"Rectangular rail frame added flush to the straight board edges "
+            f"(artificial overlap={RAIL_OVERLAP_MM:.3f} mm); "
+            f"side rails={RAIL_MM:.3f} mm outside width; "
+            f"top/bottom rails={mm(vertical_rail_iu):.3f} mm outside extension; "
+            f"panel bounds=({mm(panel_min_x):.3f}, {mm(panel_min_y):.3f}).."
+            f"({mm(panel_max_x):.3f}, {mm(panel_max_y):.3f}) mm."
+        )
+    else:
+        # No rails: retain only the union of the two source-board substrates.
+        # Their straight shared edge must coincide and disappear in the union;
+        # no rectangular frame is added. This is deliberately not expanded or
+        # buffered, so the generated outer CNC contour stays on the actual
+        # source-board outlines.
+        vertical_rail_iu = 0
+        panel_min_x, panel_min_y, panel_max_x, panel_max_y = boards_bbox_bounds
+        info(
+            "RAIL_MM=0: no rails, tooling holes, panel fiducials, or rail labels "
+            "will be added; the source-board outlines are merged directly."
+        )
 
     # KiKit keeps the merged substrate as Shapely geometry and emits its outer
     # ring and every interior routed ring as Edge.Cuts. Count polygon components
@@ -892,37 +917,67 @@ def main(argv=None):
                 f"[{mm(int(round(bx0))):.6f}, {mm(int(round(by0))):.6f}].."
                 f"[{mm(int(round(bx1))):.6f}, {mm(int(round(by1))):.6f}] mm"
             )
+        if RAIL_MM == 0:
+            diagnosis = (
+                "With RAIL_MM=0, the two board substrates must share an exactly "
+                "coincident straight edge so their union is one polygon. Check "
+                "the placed straight-edge references and source Edge.Cuts."
+            )
+        else:
+            diagnosis = (
+                f"Rails were placed flush to the actual straight references "
+                f"(overlap {RAIL_OVERLAP_MM:.3f} mm); inspect the reference-segment diagnostics."
+            )
         raise PanelizationError(
-            "Expected one connected panel substrate after adding rails, but "
-            f"found {component_count} polygonal component(s) "
+            "Expected one connected panel substrate, but found "
+            f"{component_count} polygonal component(s) "
             f"(geometry type {merged_geometry.geom_type}). Component bounds: "
-            + "; ".join(component_descriptions)
-            + f". Rails were placed flush to the actual straight references (overlap {RAIL_OVERLAP_MM:.3f} mm); inspect the reference-segment diagnostics."
+            + "; ".join(component_descriptions) + ". " + diagnosis
         )
+
     expected_panel_bounds = (panel_min_x, panel_min_y, panel_max_x, panel_max_y)
     actual_panel_bounds = tuple(int(round(v)) for v in merged_geometry.bounds)
-    if any(abs(a - e) > 2 for a, e in zip(actual_panel_bounds, expected_panel_bounds)):
+    # The outer rail rectangle has exact, explicitly-added coordinates. Without
+    # rails, use the original board-union bbox and allow the configured tiny
+    # source-outline tolerance for independently reconstructed rounded arcs.
+    bounds_tolerance_iu = (
+        2 if RAIL_MM != 0 else 2 * ALIGNMENT_TOLERANCE_IU
+    )
+    if any(
+        abs(a - e) > bounds_tolerance_iu
+        for a, e in zip(actual_panel_bounds, expected_panel_bounds)
+    ):
         raise PanelizationError(
-            "Merged panel substrate does not match the expected outer rectangle. "
+            "Merged substrate geometry does not match the expected panel bounds. "
             f"Expected bounds={tuple(mm(v) for v in expected_panel_bounds)!r} mm; "
             f"actual bounds={tuple(mm(v) for v in actual_panel_bounds)!r} mm."
         )
-    corner_probe = int(round(0.1 * IU_PER_MM))
-    corner_points = (
-        (panel_min_x + corner_probe, panel_min_y + corner_probe),
-        (panel_max_x - corner_probe, panel_min_y + corner_probe),
-        (panel_min_x + corner_probe, panel_max_y - corner_probe),
-        (panel_max_x - corner_probe, panel_max_y - corner_probe),
-    )
-    missing_corners = [
-        (mm(x), mm(y)) for x, y in corner_points
-        if not merged_geometry.covers(shapely_point(x, y))
-    ]
-    if missing_corners:
-        raise PanelizationError(
-            "The panel substrate is not rectangular: one or more rail corner "
-            f"probes are outside the merged material: {missing_corners!r} mm."
+
+    if RAIL_MM != 0:
+        corner_probe = int(round(0.1 * IU_PER_MM))
+        corner_points = (
+            (panel_min_x + corner_probe, panel_min_y + corner_probe),
+            (panel_max_x - corner_probe, panel_min_y + corner_probe),
+            (panel_min_x + corner_probe, panel_max_y - corner_probe),
+            (panel_max_x - corner_probe, panel_max_y - corner_probe),
         )
+        missing_corners = [
+            (mm(x), mm(y)) for x, y in corner_points
+            if not merged_geometry.covers(shapely_point(x, y))
+        ]
+        if missing_corners:
+            raise PanelizationError(
+                "The panel substrate is not rectangular: one or more rail corner "
+                f"probes are outside the merged material: {missing_corners!r} mm."
+            )
+    else:
+        # Without rails the union outline is expected to have rounded outer
+        # corners; do not apply the rectangular rail-corner probes.
+        if getattr(merged_geometry, "geom_type", "") != "Polygon":
+            raise PanelizationError(
+                "The no-rail panel substrate should be a single Polygon, but got "
+                f"{merged_geometry.geom_type}."
+            )
 
     info(
         f"Merged substrate geometry: {merged_geometry.geom_type}; "
@@ -940,114 +995,134 @@ def main(argv=None):
     panel.vCutSettings.textTemplate = ""
     panel.vCutSettings.textOffset = 0
 
-    # Vertical V-cuts at the two outside board edges and the shared board edge;
-    # horizontal V-cuts along the top and bottom edge of the board area. KiKit
-    # extends these cuts to the full outer panel bounding box, including rails.
-    for x_iu in (left_x, shared_vcut_x, right_x):
-        panel.addVCutV(int(x_iu))
-    for y_iu in (top_y, bottom_y):
-        panel.addVCutH(int(y_iu))
-
-    # Put human-readable score labels on F.SilkS, never Edge.Cuts.
-    min_x, min_y, max_x, max_y = panel_bounds(panel)
-    min_x, min_y, max_x, max_y = map(lambda v: int(round(v)), (min_x, min_y, max_x, max_y))
-    left_rail_x = (min_x + left_x) // 2
-    right_rail_x = (right_x + max_x) // 2
-    top_rail_y = (min_y + top_y) // 2
-    bottom_rail_y = (bottom_y + max_y) // 2
     label_size = int(round(0.8 * IU_PER_MM))
     label_thickness = int(round(0.12 * IU_PER_MM))
-    label_layer = Layer.F_SilkS
+    label_layer = Layer.User_1
 
-    panel.addText(
-        "V-CUT", point_iu(left_rail_x, center_y),
-        orientation=pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T),
-        width=label_size, height=label_size, thickness=label_thickness,
-        layer=label_layer,
-    )
-    panel.addText(
-        "V-CUT", point_iu(right_rail_x, center_y),
-        orientation=pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T),
-        width=label_size, height=label_size, thickness=label_thickness,
-        layer=label_layer,
-    )
-    divider_label_x = shared_vcut_x - int(round(4.0 * IU_PER_MM))
-    if divider_label_x < left_x + int(round(5.0 * IU_PER_MM)):
-        divider_label_x = shared_vcut_x + int(round(4.0 * IU_PER_MM))
-    panel.addText(
-        "V-CUT", point_iu(divider_label_x, top_rail_y),
-        width=label_size, height=label_size, thickness=label_thickness,
-        layer=label_layer,
-    )
-    panel.addText(
-        "V-CUT", point_iu((left_x + shared_vcut_x) // 2, top_rail_y),
-        width=label_size, height=label_size, thickness=label_thickness,
-        layer=label_layer,
-    )
-    panel.addText(
-        "V-CUT", point_iu((shared_vcut_x + right_x) // 2, bottom_rail_y),
-        width=label_size, height=label_size, thickness=label_thickness,
-        layer=label_layer,
-    )
+    # Use exactly one shared vertical V-cut in no-rail mode. The outer board
+    # edges remain routed as part of the union outline, not V-scored. With rails,
+    # retain the existing five-score arrangement and its assembly features.
+    if RAIL_MM != 0:
+        score_xs = (left_x, shared_vcut_x, right_x)
+        score_ys = (top_y, bottom_y)
+        for x_iu in score_xs:
+            panel.addVCutV(int(x_iu))
+        for y_iu in score_ys:
+            panel.addVCutH(int(y_iu))
 
-    # Three global fiducials and two NPTH tooling holes.
-    panel.addCornerFiducials(
-        3,
-        int(round(FIDUCIAL_EDGE_OFFSET_MM * IU_PER_MM)),
-        int(round(FIDUCIAL_EDGE_OFFSET_MM * IU_PER_MM)),
-        int(round(FIDUCIAL_COPPER_MM * IU_PER_MM)),
-        int(round(FIDUCIAL_MASK_OPENING_MM * IU_PER_MM)),
-        paste=False,
-    )
-
-    # KiKit already excludes fiducials from the BOM, but does not set KiCad's
-    # footprint-level "Do not place" (DNP) flag. Set both flags explicitly so
-    # the fiducials remain fabrication features and aren't treated as parts.
-    expected_fiducial_refs = {
-        f"KiKit_FID_{side}_{index}"
-        for side in ("T", "B")
-        for index in range(1, 4)
-    }
-    found_fiducials = {}
-    for footprint in panel.board.GetFootprints():
-        reference = str(footprint.GetReference())
-        if reference not in expected_fiducial_refs:
-            continue
-        if not hasattr(footprint, "SetDNP"):
-            raise PanelizationError(
-                "This pcbnew version does not expose FOOTPRINT.SetDNP(); "
-                "cannot set the requested Do not place flag on panel fiducials."
-            )
-        footprint.SetDNP(True)
-        if hasattr(footprint, "SetExcludedFromBOM"):
-            footprint.SetExcludedFromBOM(True)
-        else:
-            raise PanelizationError(
-                "This pcbnew version does not expose FOOTPRINT.SetExcludedFromBOM(); "
-                "cannot ensure panel fiducials are excluded from the BOM."
-            )
-        found_fiducials[reference] = footprint
-
-    missing_fiducials = sorted(expected_fiducial_refs - set(found_fiducials))
-    if missing_fiducials:
-        raise PanelizationError(
-            "Could not find all expected KiKit corner fiducials after creation; "
-            f"missing references: {missing_fiducials!r}. Refusing to save a panel "
-            "with unverified fiducial DNP flags."
+        # Rail labels belong only in the assembly rails, never on the board area.
+        min_x, min_y, max_x, max_y = panel_bounds(panel)
+        min_x, min_y, max_x, max_y = map(
+            lambda v: int(round(v)), (min_x, min_y, max_x, max_y)
         )
-    info(
-        f"Fiducial population flags: set Do not place (DNP) and Excluded from BOM "
-        f"on {len(found_fiducials)} fiducial footprints."
-    )
+        left_rail_x = (min_x + left_x) // 2
+        right_rail_x = (right_x + max_x) // 2
+        top_rail_y = (min_y + top_y) // 2
+        bottom_rail_y = (bottom_y + max_y) // 2
 
-    # Center tooling holes in the actual top rail; it may be wider than 5 mm
-    # because the overall V-cut panel has a 70 mm minimum height.
-    rail_y = (min_y + top_y) // 2
-    for x_iu in (
-        min_x + int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
-        max_x - int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
-    ):
-        panel.addNPTHole(point_iu(x_iu, rail_y), int(round(TOOLING_HOLE_MM * IU_PER_MM)))
+        panel.addText(
+            "V-CUT", point_iu(left_rail_x, center_y),
+            orientation=pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+        panel.addText(
+            "V-CUT", point_iu(right_rail_x, center_y),
+            orientation=pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+        divider_label_x = shared_vcut_x - int(round(4.0 * IU_PER_MM))
+        if divider_label_x < left_x + int(round(5.0 * IU_PER_MM)):
+            divider_label_x = shared_vcut_x + int(round(4.0 * IU_PER_MM))
+        panel.addText(
+            "V-CUT", point_iu(divider_label_x, top_rail_y),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+        panel.addText(
+            "V-CUT", point_iu((left_x + shared_vcut_x) // 2, top_rail_y),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+        panel.addText(
+            "V-CUT", point_iu((shared_vcut_x + right_x) // 2, bottom_rail_y),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+
+        # Three global fiducials and two NPTH tooling holes, all within rails.
+        panel.addCornerFiducials(
+            3,
+            int(round(FIDUCIAL_EDGE_OFFSET_MM * IU_PER_MM)),
+            int(round(FIDUCIAL_EDGE_OFFSET_MM * IU_PER_MM)),
+            int(round(FIDUCIAL_COPPER_MM * IU_PER_MM)),
+            int(round(FIDUCIAL_MASK_OPENING_MM * IU_PER_MM)),
+            paste=False,
+        )
+
+        # Set DNP and Excluded from BOM on all panel-generated fiducials.
+        expected_fiducial_refs = {
+            f"KiKit_FID_{side}_{index}"
+            for side in ("T", "B")
+            for index in range(1, 4)
+        }
+        found_fiducials = {}
+        for footprint in panel.board.GetFootprints():
+            reference = str(footprint.GetReference())
+            if reference not in expected_fiducial_refs:
+                continue
+            if not hasattr(footprint, "SetDNP"):
+                raise PanelizationError(
+                    "This pcbnew version does not expose FOOTPRINT.SetDNP(); "
+                    "cannot set the requested Do not place flag on panel fiducials."
+                )
+            footprint.SetDNP(True)
+            if not hasattr(footprint, "SetExcludedFromBOM"):
+                raise PanelizationError(
+                    "This pcbnew version does not expose FOOTPRINT.SetExcludedFromBOM(); "
+                    "cannot ensure panel fiducials are excluded from the BOM."
+                )
+            footprint.SetExcludedFromBOM(True)
+            found_fiducials[reference] = footprint
+
+        missing_fiducials = sorted(expected_fiducial_refs - set(found_fiducials))
+        if missing_fiducials:
+            raise PanelizationError(
+                "Could not find all expected KiKit corner fiducials after creation; "
+                f"missing references: {missing_fiducials!r}. Refusing to save a panel "
+                "with unverified fiducial DNP flags."
+            )
+        info(
+            f"Fiducial population flags: set Do not place (DNP) and Excluded from BOM "
+            f"on {len(found_fiducials)} fiducial footprints."
+        )
+
+        # Center tooling holes in the actual top rail.
+        rail_y = (min_y + top_y) // 2
+        for x_iu in (
+            min_x + int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
+            max_x - int(round(TOOLING_HOLE_FROM_LEFT_RIGHT_MM * IU_PER_MM)),
+        ):
+            panel.addNPTHole(
+                point_iu(x_iu, rail_y), int(round(TOOLING_HOLE_MM * IU_PER_MM))
+            )
+    else:
+        score_xs = (shared_vcut_x,)
+        score_ys = ()
+        panel.addVCutV(int(shared_vcut_x))
+        label_layer = Layer.User_1
+        panel.addText(
+            "V-CUT", point_iu(shared_vcut_x, top_y - label_size*1.15),
+            orientation=pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T),
+            width=label_size, height=label_size, thickness=label_thickness,
+            layer=label_layer,
+        )
+        expected_fiducial_refs = set()
+        info(
+            f"No-rail score layout: exactly one vertical V-cut at "
+            f"X={fmt_mm(shared_vcut_x)}; no outside-edge or horizontal V-cuts."
+        )
 
     # Reconstruct circular arcs from KiKit's union polygon before writing
     # Edge.Cuts. Without this option, KiKit leaves the curved reliefs as a series
@@ -1066,8 +1141,8 @@ def main(argv=None):
 
     removed_duplicate_edges = postprocess_saved_panel(
         output_path,
-        score_xs=(left_x, shared_vcut_x, right_x),
-        score_ys=(top_y, bottom_y),
+        score_xs=score_xs,
+        score_ys=score_ys,
         board_bounds=(left_x, right_x, top_y, bottom_y),
     )
     info(f"Post-save Edge.Cuts cleanup: removed {removed_duplicate_edges} residual straight segment(s) on V-cut axes; output was reloaded and checked for remaining duplicates.")
@@ -1095,10 +1170,13 @@ def main(argv=None):
             raise PanelizationError(
                 f"Saved fiducial {reference} is not excluded from the BOM."
             )
-    info(
-        f"Saved-file verification: all {len(saved_fiducials)} corner fiducials have "
-        "Do not place enabled and are excluded from the BOM."
-    )
+    if expected_fiducial_refs:
+        info(
+            f"Saved-file verification: all {len(saved_fiducials)} corner fiducials have "
+            "Do not place enabled and are excluded from the BOM."
+        )
+    else:
+        info("Saved-file verification: no panel-generated fiducials expected in no-rail mode.")
 
     final_min_x, final_min_y, final_max_x, final_max_y = panel_bounds(panel)
     final_width = int(round(final_max_x - final_min_x))
@@ -1108,16 +1186,18 @@ def main(argv=None):
     info(f"Final panel bounds: X={fmt_mm(int(round(final_min_x)))}..{fmt_mm(int(round(final_max_x)))}, "
          f"Y={fmt_mm(int(round(final_min_y)))}..{fmt_mm(int(round(final_max_y)))}")
     info(f"Final panel dimensions: {mm(final_width):.3f} x {mm(final_height):.3f} mm")
-    info(f"V-cut centerlines on User.1: vertical X={[round(mm(x), 6) for x in (left_x, shared_vcut_x, right_x)]} mm; "
-         f"horizontal Y={[round(mm(y), 6) for y in (top_y, bottom_y)]} mm")
-    info("Edge.Cuts: rectangular outer contour plus routed corner arcs and capsule slots; any straight board-edge segments on V-cut axes are removed and verified after save.")
-    info("User.1: straight V-cut centerlines; export this layer separately and explicitly identify it to JLCPCB.")
-    info(f"Actual rail widths: left={mm(int(round(left_x - final_min_x))):.3f} mm, "
-         f"right={mm(int(round(final_max_x - right_x))):.3f} mm, "
-         f"top={mm(int(round(top_y - final_min_y))):.3f} mm, "
-         f"bottom={mm(int(round(final_max_y - bottom_y))):.3f} mm")
+    info(f"V-cut centerlines on User.1: vertical X={[round(mm(x), 6) for x in score_xs]} mm; "
+         f"horizontal Y={[round(mm(y), 6) for y in score_ys]} mm")
+    if RAIL_MM != 0:
+        info("Edge.Cuts: rectangular outer rail contour plus routed corner arcs and capsule slots; residual straight board-edge segments on score axes are removed and verified after save.")
+        info(f"Actual rail widths: left={mm(int(round(left_x - final_min_x))):.3f} mm, "
+             f"right={mm(int(round(final_max_x - right_x))):.3f} mm, "
+             f"top={mm(int(round(top_y - final_min_y))):.3f} mm, "
+             f"bottom={mm(int(round(final_max_y - bottom_y))):.3f} mm")
+    else:
+        info("Edge.Cuts: merged outer contour of both connected boards, with existing routed corner arcs/capsule slots preserved; shared internal edge removed.")
     info("Next: open the panel in KiCad, inspect Edge.Cuts and F.SilkS, refill zones if needed, run DRC, and inspect Gerber/drill outputs.")
-    info("Check JLCPCB panel/PCBA requirements and quote before ordering; this file is not a guarantee of manufacturability.")
+    info("Check panel/PCBA requirements and quote before ordering; this file is not a guarantee of manufacturability.")
     return 0
 
 

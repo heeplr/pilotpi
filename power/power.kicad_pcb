@@ -4999,8 +4999,8 @@
 			(layer "F.Fab")
 			(uuid "4bb42f19-3b45-444b-8f70-13c11529c23c")
 		)
-		(fp_text user "A1"
-			(at 1.411602 -0.630178 0)
+		(fp_text user "."
+			(at 0.771602 -1.250178 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "bc04739f-9885-4bc0-b171-3d8ab24d75ce")

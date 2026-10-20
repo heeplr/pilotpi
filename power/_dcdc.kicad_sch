@@ -2581,7 +2581,7 @@
 				)
 			)
 		)
-		(property "Part" "CC0603KRX7R9BB104 "
+		(property "Part" "CC0603KRX7R9BB104"
 			(at 54.61 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3291,7 +3291,7 @@
 				)
 			)
 		)
-		(property "Part" "ERA-2AEB5232X"
+		(property "Part" "RT0402BRD0752K3L"
 			(at 119.38 118.11 0)
 			(hide yes)
 			(show_name no)

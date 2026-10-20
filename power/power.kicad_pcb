@@ -9676,7 +9676,7 @@
 				)
 			)
 		)
-		(property "Part" "CC0603KRX7R9BB104 "
+		(property "Part" "CC0603KRX7R9BB104"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14199,7 +14199,7 @@
 				)
 			)
 		)
-		(property "Part" "ERA-2AEB5232X"
+		(property "Part" "RT0402BRD0752K3L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

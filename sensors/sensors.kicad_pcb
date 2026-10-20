@@ -20395,7 +20395,7 @@
 				)
 			)
 		)
-		(property "Part" "Y322516MDBCX"
+		(property "Part" "X322516MLB4SI"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -3378,6 +3378,18 @@
 		(at 167.5 72.350001)
 		(descr "Through hole angled pin header, 2x16, 2.54mm pitch, 6mm pin length, double rows")
 		(tags "Through hole angled pin header THT 2x16 2.54mm double row")
+		(property "Reference" "J8"
+			(at 8.183011 -2.270001 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "ef83048c-03ee-4bec-bd64-e40ac59e68c1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "PWM_OUT"
 			(at 5.655 40.37 0)
 			(layer "F.Fab")
@@ -3412,27 +3424,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
+		(property "Part" "2011-3X08G00RB"
 			(at 0 0 0)
-			(layer "F.SilkS")
+			(unlocked yes)
+			(layer "F.Fab")
 			(hide yes)
 			(uuid "0320cf10-9c80-4442-a21d-6f0524b2c514")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Reference" "J8"
-			(at 8.183011 -2.270001 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "ef83048c-03ee-4bec-bd64-e40ac59e68c1")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.5 1)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -3440,7 +3441,15 @@
 		(path "/268e37f8-6f19-4e83-a9be-5a7f5aced6a3")
 		(sheetname "/")
 		(sheetfile "power.kicad_sch")
-		(attr through_hole)
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
+					"16" "17" "18" "19" "20" "21" "22" "23" "24"
+				)
+			)
+		)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.27 -1.27)
@@ -11874,6 +11883,18 @@
 		(at 167.5 52)
 		(descr "Through hole angled pin header, 2x16, 2.54mm pitch, 6mm pin length, double rows")
 		(tags "Through hole angled pin header THT 2x16 2.54mm double row")
+		(property "Reference" "J2"
+			(at 8.183011 -2.270001 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "d97ece5a-e4c4-4b91-93d7-3a3b007a908b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Value" "PWM_OUT"
 			(at 5.655 40.37 0)
 			(layer "F.Fab")
@@ -11908,27 +11929,16 @@
 				)
 			)
 		)
-		(property "KiLib_Generator" "connector/pin_header_socket"
+		(property "Part" "2011-3X08G00RB"
 			(at 0 0 0)
-			(layer "F.SilkS")
+			(unlocked yes)
+			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b65bc6b-43a0-4a63-bf30-a0c91fced278")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Reference" "J2"
-			(at 8.183011 -2.270001 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d97ece5a-e4c4-4b91-93d7-3a3b007a908b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.5 1)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -11936,7 +11946,15 @@
 		(path "/6e37cb01-c161-4f3b-80b5-d3e2f5aded3c")
 		(sheetname "/")
 		(sheetfile "power.kicad_sch")
-		(attr through_hole)
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15"
+					"16" "17" "18" "19" "20" "21" "22" "23" "24"
+				)
+			)
+		)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.27 -1.27)
@@ -27353,14 +27371,6 @@
 		(uuid "008baad6-021f-4a97-946d-e3f8526523b6")
 	)
 	(segment
-		(start 107.497677 55.329935)
-		(end 107.625065 55.329935)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "03b52274-359f-422d-b7a5-3b55fb2aedef")
-	)
-	(segment
 		(start 106.41 52.04)
 		(end 107.47 50.98)
 		(width 0.5)
@@ -27383,14 +27393,6 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "25d4e304-4731-48ba-afd9-0e96802ca19d")
-	)
-	(segment
-		(start 131.175806 53.099052)
-		(end 130.879822 53.099052)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "272d85c3-a0a4-40ce-a550-2125852b7663")
 	)
 	(segment
 		(start 131.279822 55.998398)
@@ -27487,14 +27489,6 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "cbc934f7-95dd-4f32-b169-0599e1b036c4")
-	)
-	(segment
-		(start 112.58 50.29)
-		(end 112.58 50.18)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "da76eb31-b652-46df-bbaf-65288f0f182d")
 	)
 	(segment
 		(start 131.169337 89.764115)

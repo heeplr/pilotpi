@@ -18870,7 +18870,7 @@
 				)
 			)
 		)
-		(property "Part" "GRM21BZ71A226ME15L"
+		(property "Part" "CL21A226MAQNNNE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23289,7 +23289,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3301TCE"
+		(property "Part" "0402WGF330JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

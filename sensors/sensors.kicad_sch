@@ -10442,7 +10442,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3301TCE"
+		(property "Part" "0402WGF330JTCE"
 			(at 167.64 140.97 0)
 			(hide yes)
 			(show_name no)

@@ -467,6 +467,56 @@ def print_alignment_report(box_a, box_b, intended_x_b_iu, intended_y_b_iu):
 
 
 
+def preserve_original_silkscreen_reference_labels(board):
+    """Keep BOM-unique footprint refs but print their original refs on silk.
+
+    KiKit's refRenamer prefixes actual footprint references (e.g. B0_R1 and
+    B1_R1), which keeps the combined panel's BOM/placement identifiers unique.
+    KiCad does not provide a separate display string for a footprint's reference
+    field, so for a visible reference field on F.SilkS or B.SilkS we hide that
+    field and create an ordinary board-level PCB_TEXT at the same position with
+    the unprefixed label. SetAttributes() copies the source text formatting and
+    position; setting the layer explicitly keeps it on the same silkscreen side.
+
+    Hidden fields and fields on non-silkscreen layers are left alone.
+    """
+    silk_layers = {Layer.F_SilkS, Layer.B_SilkS}
+    replacements = []
+
+    for footprint in list(board.GetFootprints()):
+        actual_reference = str(footprint.GetReference())
+        if actual_reference.startswith("B0_") or actual_reference.startswith("B1_"):
+            displayed_reference = actual_reference[3:]
+        else:
+            # Leave panel-generated footprints and any unrelated references alone.
+            continue
+
+        reference_field = footprint.Reference()
+        if not reference_field.IsVisible() or reference_field.GetLayer() not in silk_layers:
+            continue
+
+        # Use a free PCB_TEXT object so its printed contents are independent of
+        # the footprint's unique reference used by BOM and placement exports.
+        silk_text = pcbnew.PCB_TEXT(board)
+        if not hasattr(silk_text, "SetAttributes"):
+            raise PanelizationError(
+                "This pcbnew version does not expose EDA_TEXT.SetAttributes(); "
+                "cannot safely preserve the original reference text properties."
+            )
+        silk_text.SetAttributes(reference_field, True)
+        silk_text.SetText(displayed_reference)
+        silk_text.SetLayer(reference_field.GetLayer())
+        silk_text.SetVisible(True)
+
+        # Add the replacement before hiding the footprint field; if adding fails,
+        # the source field remains visible rather than losing its printed label.
+        board.Add(silk_text)
+        reference_field.SetVisible(False)
+        replacements.append((actual_reference, displayed_reference))
+
+    return replacements
+
+
 def polygon_component_count(geometry):
     """Count polygonal components in a Shapely geometry without importing Shapely."""
     if geometry is None or getattr(geometry, "is_empty", True):
@@ -761,6 +811,16 @@ def main(argv=None):
     bbox_b_expected = predicted_outline_bbox_origin(target_b_x, target_b_y, data_b)
     verify_returned_bbox("BOARD B", bbox_b, bbox_b_expected[0], bbox_b_expected[1], outline_b)
     print_straight_alignment_report(a_refs_panel, b_refs_panel)
+
+    # Keep references unique for BOM/placement exports but preserve the original
+    # strings and formatting printed on silkscreen. The actual footprint fields
+    # remain prefixed (B0_/B1_) but are hidden only when visible on a silk layer.
+    silk_reference_replacements = preserve_original_silkscreen_reference_labels(panel.board)
+    info(
+        f"Silkscreen reference labels: restored {len(silk_reference_replacements)} "
+        "visible F.SilkS/B.SilkS labels to their original unprefixed strings; "
+        "unique B0_/B1_ footprint references are retained for BOM and placement data."
+    )
 
     actual_gap = b_refs_panel["left_x"] - a_refs_panel["right_x"]
     top_delta = b_refs_panel["top_y"] - a_refs_panel["top_y"]

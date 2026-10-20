@@ -12231,14 +12231,15 @@
 				)
 			)
 		)
-		(property "Value" "200Ω (1001) ±1%"
-			(at 315.722 56.134 0)
+		(property "Value" "200Ω ±1%"
+			(at 307.34 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

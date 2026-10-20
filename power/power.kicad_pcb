@@ -1903,7 +1903,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ (1001) ±1%"
+		(property "Value" "10KΩ ±1%"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3011,7 +3011,7 @@
 				)
 			)
 		)
-		(property "Value" "75KΩ (1001) ±1%"
+		(property "Value" "75KΩ ±1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "c6db4d14-3882-4ed6-9ede-23641f343c12")
@@ -3196,7 +3196,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3uH 16A 6.5mΩ ±20%"
+		(property "Value" "3.3uH 13A 12.3mΩ ±20%"
 			(at 0 4.33 90)
 			(layer "F.Fab")
 			(uuid "4d96ff26-0687-436e-b095-c4106edb2a86")
@@ -14326,7 +14326,7 @@
 				)
 			)
 		)
-		(property "Value" "200Ω (1001) ±1%"
+		(property "Value" "200Ω ±1%"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)

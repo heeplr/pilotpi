@@ -1984,7 +1984,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "75KΩ (1001) ±1%"
+		(property "Value" "75KΩ ±1%"
 			(at 218.44 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2174,7 +2174,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3uH 16A 6.5mΩ ±20%"
+		(property "Value" "3.3uH 13A 12.3mΩ ±20%"
 			(at 194.31 81.28 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2445,7 +2445,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10KΩ (1001) ±1%"
+		(property "Value" "10KΩ ±1%"
 			(at 198.12 120.6499 0)
 			(show_name no)
 			(do_not_autoplace no)

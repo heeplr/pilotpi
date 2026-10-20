@@ -1968,7 +1968,7 @@
 				)
 			)
 		)
-		(property "Part" "Shikues 78L06"
+		(property "Part" "78L06-150"
 			(at 69.85 88.9 0)
 			(hide yes)
 			(show_name no)

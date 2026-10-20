@@ -14977,7 +14977,7 @@
 				)
 			)
 		)
-		(property "Part" "Shikues 78L06"
+		(property "Part" "78L06-150"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

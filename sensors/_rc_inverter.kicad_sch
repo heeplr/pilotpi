@@ -1701,7 +1701,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5"
 			(at 147.32 93.98 0)
 			(hide yes)
 			(show_name no)

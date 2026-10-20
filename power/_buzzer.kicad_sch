@@ -1409,7 +1409,7 @@
 				)
 			)
 		)
-		(property "Part" "HC9042-42Ω"
+		(property "Part" "YX-KC9042"
 			(at 158.75 85.09 0)
 			(hide yes)
 			(show_name no)

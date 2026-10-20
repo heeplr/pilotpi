@@ -3241,7 +3241,7 @@
 				)
 			)
 		)
-		(property "Part" "XGL6060-332MEC"
+		(property "Part" "APS0660M3R3F"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6443,7 +6443,7 @@
 				)
 			)
 		)
-		(property "Part" "HC9042-42Ω"
+		(property "Part" "YX-KC9042"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

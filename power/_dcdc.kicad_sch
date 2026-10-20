@@ -2217,7 +2217,7 @@
 				)
 			)
 		)
-		(property "Part" "XGL6060-332MEC"
+		(property "Part" "APS0660M3R3F"
 			(at 194.31 83.82 0)
 			(hide yes)
 			(show_name no)

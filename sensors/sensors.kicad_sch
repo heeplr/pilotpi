@@ -4549,12 +4549,6 @@
 		(uuid "9ca6845b-e703-4cc7-9b60-5ca51dc7b10e")
 	)
 	(junction
-		(at 41.91 212.09)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b7aa7eaa-3046-4391-8669-73b5b5c49f42")
-	)
-	(junction
 		(at 76.2 72.39)
 		(diameter 1.016)
 		(color 0 0 0 0)
@@ -4834,7 +4828,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 214.63) (xy 39.37 214.63)
+			(xy 45.72 214.63) (xy 39.37 214.63)
 		)
 		(stroke
 			(width 0)
@@ -4954,7 +4948,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 212.09) (xy 41.91 214.63)
+			(xy 45.72 209.55) (xy 45.72 214.63)
 		)
 		(stroke
 			(width 0)
@@ -5071,16 +5065,6 @@
 			(type solid)
 		)
 		(uuid "252c2642-5979-4a84-8d39-11da2e3821fe")
-	)
-	(wire
-		(pts
-			(xy 41.91 209.55) (xy 41.91 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "25f9f3e2-db1a-4a9f-9fcb-4459ad54331e")
 	)
 	(wire
 		(pts
@@ -5324,16 +5308,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 212.09) (xy 41.91 212.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4d1dc22e-568b-4f62-ab90-e03fbbb62743")
-	)
-	(wire
-		(pts
 			(xy 29.21 123.19) (xy 36.83 123.19)
 		)
 		(stroke
@@ -5354,7 +5328,7 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 217.17) (xy 41.91 217.17)
+			(xy 39.37 217.17) (xy 46.99 217.17)
 		)
 		(stroke
 			(width 0)
@@ -5922,6 +5896,16 @@
 		)
 		(uuid "9038bbc0-e2dc-42d4-8071-f65af4d8d2d9")
 	)
+	(wire
+		(pts
+			(xy 40.64 212.09) (xy 40.64 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95b9cb08-285b-432b-a743-ef074de2a15d")
+	)
 	(bus
 		(pts
 			(xy 39.37 125.73) (xy 39.37 158.75)
@@ -5981,6 +5965,16 @@
 			(type default)
 		)
 		(uuid "9dd5ceee-a669-495a-8f6e-0e4eac5df3c1")
+	)
+	(wire
+		(pts
+			(xy 39.37 212.09) (xy 40.64 212.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a172767d-b7a0-4893-b43c-3d6bdf05b275")
 	)
 	(wire
 		(pts
@@ -7403,7 +7397,7 @@
 		(uuid "c2b61cc8-d798-4894-944c-712828ad63f1")
 	)
 	(label "RCIN"
-		(at 41.91 217.17 0)
+		(at 46.99 217.17 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -9133,6 +9127,81 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3.3V")
+		(at 40.64 209.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8b02a649-d50c-489f-b384-481474594e3b")
+		(property "Reference" "#PWR0104"
+			(at 40.64 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 41.0083 205.2256 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 40.64 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 40.64 209.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "47d01ad9-6f16-486b-8d2c-dcbb8e9a35b1")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+					(reference "#PWR0104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 165.1 96.52 0)
 		(mirror y)
@@ -10470,7 +10539,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 41.91 209.55 0)
+		(at 45.72 209.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10480,7 +10549,7 @@
 		(dnp no)
 		(uuid "d03bc3de-1508-4c40-91ff-3b9356c8e8e8")
 		(property "Reference" "#PWR070"
-			(at 41.91 213.36 0)
+			(at 45.72 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10491,7 +10560,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 42.2783 205.2256 0)
+			(at 46.0883 205.2256 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10501,7 +10570,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 209.55 0)
+			(at 45.72 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10511,7 +10580,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 209.55 0)
+			(at 45.72 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10521,7 +10590,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 41.91 209.55 0)
+			(at 45.72 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

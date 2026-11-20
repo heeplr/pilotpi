@@ -5939,16 +5939,6 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 33.02) (xy 250.19 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2c413e3d-9933-481e-a4c9-8e5bb9fc283f")
-	)
-	(wire
-		(pts
 			(xy 213.36 185.42) (xy 218.44 185.42)
 		)
 		(stroke
@@ -6066,16 +6056,6 @@
 			(type solid)
 		)
 		(uuid "3b2261b8-cc6a-4f24-9a9d-8411b13f362c")
-	)
-	(wire
-		(pts
-			(xy 241.3 49.53) (xy 241.3 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c0e6991-0e89-44e8-b9ea-897dc4049f9a")
 	)
 	(wire
 		(pts
@@ -6979,16 +6959,6 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 33.02) (xy 241.3 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fad4d54-c9a0-4338-864d-5ad4dbc9f9c2")
-	)
-	(wire
-		(pts
 			(xy 386.08 143.51) (xy 388.62 143.51)
 		)
 		(stroke
@@ -7276,16 +7246,6 @@
 			(type solid)
 		)
 		(uuid "bc7a73bf-d271-462c-8196-ea5c7867515d")
-	)
-	(wire
-		(pts
-			(xy 250.19 49.53) (xy 250.19 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd98ab6d-2b02-49d2-9281-aecbbd5bd02c")
 	)
 	(wire
 		(pts
@@ -7927,6 +7887,16 @@
 		)
 		(uuid "107ccac0-b71b-4f0d-8b3c-f026dc42050d")
 	)
+	(label "GPIO0{slash}SDA0"
+		(at 304.8 187.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "10d0b0fb-59fe-4e16-95fa-5cdd1ac756e8")
+	)
 	(label "BATT_VDIV"
 		(at 143.51 85.09 0)
 		(effects
@@ -7936,16 +7906,6 @@
 			(justify left bottom)
 		)
 		(uuid "1f890621-3c05-4da5-9999-29ce379f1a88")
-	)
-	(label "GPIO3{slash}SCL1"
-		(at 250.19 53.34 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "236bca6d-ef9d-4e16-a8a3-2c4741b83822")
 	)
 	(label "GPIO0{slash}SDA0"
 		(at 217.17 53.34 270)
@@ -7986,16 +7946,6 @@
 			(justify left bottom)
 		)
 		(uuid "29d046c2-f681-4254-89b3-1ec3aa495433")
-	)
-	(label "GPIO2{slash}SDA1"
-		(at 304.8 187.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2b68f706-7901-4d3f-850b-7fc3067652ad")
 	)
 	(label "PWM14"
 		(at 382.27 31.75 0)
@@ -8307,16 +8257,6 @@
 		)
 		(uuid "831c710c-4564-4e13-951a-b3746ba43c78")
 	)
-	(label "GPIO2{slash}SDA1"
-		(at 241.3 53.34 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "83790356-4e15-4a95-8fe1-01b6a5684b21")
-	)
 	(label "VREF"
 		(at 243.84 185.42 0)
 		(effects
@@ -8386,16 +8326,6 @@
 			(justify left bottom)
 		)
 		(uuid "9316d4cc-792f-4eb9-8a8b-1201587737ed")
-	)
-	(label "GPIO3{slash}SCL1"
-		(at 304.8 184.15 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "978c8acd-5c17-4d46-bfa5-000643dcedf2")
 	)
 	(label "PWM5"
 		(at 382.27 110.49 0)
@@ -8726,6 +8656,16 @@
 			(justify right bottom)
 		)
 		(uuid "efaa5c72-7f45-431a-bb41-4eb0ed004ed0")
+	)
+	(label "GPIO1{slash}SCL0"
+		(at 304.8 184.15 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f157cfec-8726-4a20-8a51-3d4bd2957c89")
 	)
 	(label "GPIO11{slash}SPI0.SCLK"
 		(at 31.75 64.77 0)
@@ -9331,81 +9271,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 250.19 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0dab3bff-25ac-422c-94dc-e38fb3d9d7e9")
-		(property "Reference" "#PWR063"
-			(at 250.19 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 250.5583 28.6956 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 250.19 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 250.19 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 250.19 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f888f91c-b2fb-434b-ae41-13abcbaf009c")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -10223,81 +10088,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3.3V")
-		(at 241.3 33.02 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "478bea1d-54b2-419f-a738-99a144f35383")
-		(property "Reference" "#PWR061"
-			(at 241.3 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 241.6683 28.6956 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 241.3 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 33.02 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 241.3 33.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "55b01bfe-842b-489b-b8b8-a585543190dd")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -11255,96 +11045,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 241.3 45.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7e4bdbc3-410a-4b52-84b5-cadb430d517f")
-		(property "Reference" "R35"
-			(at 238.76 45.72 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3KΩ ±1%"
-			(at 244.094 42.164 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 239.522 45.72 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "0402WGF3301TCE"
-			(at 241.3 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "a2a07500-e07b-4cf1-b2ab-bcf8e40ac68c")
-		)
-		(pin "1"
-			(uuid "c22b6cb5-c0e8-4e0e-a30b-3543927cfb01")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x01")
 		(at 133.35 95.25 180)
 		(unit 1)
@@ -11503,96 +11203,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "#FLG01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 250.19 45.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "85f6487f-14c7-482d-af9b-b72e92cda37a")
-		(property "Reference" "R36"
-			(at 247.65 45.72 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3KΩ ±1%"
-			(at 252.984 42.164 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 248.412 45.72 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 250.19 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 250.19 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "0402WGF3301TCE"
-			(at 250.19 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "f3073228-9f96-45d3-aaf5-f7617eac8cba")
-		)
-		(pin "1"
-			(uuid "5b34da1e-8e1d-4281-9ff4-3b90b65e4a19")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "R36")
 					(unit 1)
 				)
 			)

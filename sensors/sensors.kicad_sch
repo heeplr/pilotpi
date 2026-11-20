@@ -4597,6 +4597,10 @@
 		(uuid "83170dfc-6b24-4708-81ee-dd71d3f39eec")
 	)
 	(no_connect
+		(at 167.64 160.02)
+		(uuid "85facb15-6116-41af-9502-bdbdee1a5f90")
+	)
+	(no_connect
 		(at 73.66 74.93)
 		(uuid "92f08225-8692-4cc9-88f4-f679f9007a34")
 	)
@@ -4965,16 +4969,6 @@
 			(type default)
 		)
 		(uuid "1361cfcf-2481-4c46-817c-545027159cf6")
-	)
-	(wire
-		(pts
-			(xy 167.64 130.81) (xy 171.45 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14c72487-8950-44f1-a649-53530d1459d0")
 	)
 	(wire
 		(pts
@@ -5578,16 +5572,6 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 130.81) (xy 167.64 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "686e84b9-8464-4601-9d7e-14375c568e91")
-	)
-	(wire
-		(pts
 			(xy 48.26 261.62) (xy 48.26 257.81)
 		)
 		(stroke
@@ -5635,16 +5619,6 @@
 			(type default)
 		)
 		(uuid "6da7334f-d59f-490c-8fb1-e498e88adc3a")
-	)
-	(wire
-		(pts
-			(xy 167.64 144.78) (xy 167.64 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e5b00f5-b98a-4d6f-b7d9-9da0b2e47233")
 	)
 	(wire
 		(pts
@@ -10448,96 +10422,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 167.64 140.97 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ce37bab4-86b8-4fd4-92e7-51363da94341")
-		(property "Reference" "R48"
-			(at 165.1 140.97 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33Ω ±1%"
-			(at 170.434 137.414 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 165.862 140.97 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 167.64 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "0402WGF330JTCE"
-			(at 167.64 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "4ad44c51-9348-4299-954d-2ad3787d38ae")
-		)
-		(pin "1"
-			(uuid "6f15ffe6-0e5c-43a3-95a2-79ba5b0ff5d7")
-		)
-		(instances
-			(project "sensors"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "R48")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 45.72 209.55 0)
 		(unit 1)
@@ -11682,16 +11566,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-		(pin "EXTCLK" input
-			(at 171.45 130.81 180)
-			(uuid "97d40d77-eb6c-4925-a750-2f87f72ec05d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 		(pin "TXA" output

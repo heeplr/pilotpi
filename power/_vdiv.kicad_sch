@@ -368,7 +368,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7KΩ (4701) ±1%"
+		(property "Value" "15KΩ ±1%"
 			(at 143.51 83.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -412,7 +412,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF4701TCE"
+		(property "Part" "0402WGF1502TCE"
 			(at 140.97 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -547,7 +547,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1KΩ (1001) ±1%"
+		(property "Value" "2KΩ  ±1%"
 			(at 143.51 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -591,7 +591,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1001TCE"
+		(property "Part" "0402WGF2001TCE"
 			(at 140.97 97.79 0)
 			(hide yes)
 			(show_name no)

@@ -2745,7 +2745,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100nF (105) 10% 50V"
+		(property "Value" "100nF 10% 50V"
 			(at 57.658 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2928,7 +2928,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10uF 10% 35V"
+		(property "Value" "22uF 10% 35V"
 			(at 44.45 107.188 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2939,7 +2939,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_2220_5750Metric"
 			(at 49.2252 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -2972,7 +2972,7 @@
 				)
 			)
 		)
-		(property "Part" "GRM21BR61H106KE43L"
+		(property "Part" "FS55X226K500EHG"
 			(at 48.26 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -4490,7 +4490,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10uF 10% 35V"
+		(property "Value" "22uF 10% 35V"
 			(at 36.83 107.188 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4501,7 +4501,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_2220_5750Metric"
 			(at 41.6052 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4534,7 +4534,7 @@
 				)
 			)
 		)
-		(property "Part" "GRM21BR61H106KE43L"
+		(property "Part" "FS55X226K500EHG"
 			(at 40.64 104.14 0)
 			(hide yes)
 			(show_name no)

@@ -5242,12 +5242,20 @@
 		(uuid "3e249f30-3e24-4625-b7bc-d2a9f83afa44")
 	)
 	(no_connect
+		(at 60.96 39.37)
+		(uuid "42ed3687-9752-4379-8c54-942464aec44a")
+	)
+	(no_connect
 		(at 73.66 85.09)
 		(uuid "5918680b-c492-4d3f-8cb5-362aa653fa9d")
 	)
 	(no_connect
 		(at 60.96 64.77)
 		(uuid "5d7bf777-43be-4f26-81ed-2e27c2aacc5d")
+	)
+	(no_connect
+		(at 60.96 41.91)
+		(uuid "716594af-adc6-4334-b50b-c258e095b82d")
 	)
 	(no_connect
 		(at 60.96 80.01)

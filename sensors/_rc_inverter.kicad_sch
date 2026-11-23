@@ -1369,7 +1369,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "JP_INVERT_TX"
+		(property "Value" "JP_INVERT_RX"
 			(at 105.41 97.7899 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -16193,7 +16193,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_INVERT_TX"
+		(property "Value" "JP_INVERT_RX"
 			(at 0 1.9 0)
 			(layer "F.Fab")
 			(uuid "13104134-5640-4c28-9320-9cda2d9d77bd")

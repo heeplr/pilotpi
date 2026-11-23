@@ -5481,7 +5481,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
+		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 200.66 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -5492,7 +5492,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.abracon.com/Oscillators/ASV.pdf"
+		(property "Datasheet" ""
 			(at 220.98 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -5503,7 +5503,7 @@
 				)
 			)
 		)
-		(property "Description" "3.3V CMOS SMD Crystal Clock Oscillator, Abracon"
+		(property "Description" "3.3V CMOS SMD Crystal Clock Oscillator"
 			(at 218.44 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -5514,7 +5514,7 @@
 				)
 			)
 		)
-		(property "Part" "Y322525MNCCZ"
+		(property "Part" "OT2EL4C4JI-111OLP-24.576M"
 			(at 218.44 92.71 0)
 			(hide yes)
 			(show_name no)

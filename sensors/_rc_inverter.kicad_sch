@@ -1865,7 +1865,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "100KΩ ±1%"
 			(at 130.048 112.014 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1908,7 +1908,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "0402WGF1003TCE"
 			(at 125.73 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2133,7 +2133,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "1KΩ ±1%"
 			(at 102.87 76.2 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2176,7 +2176,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "0402WGF1001TCE"
 			(at 107.95 76.2 0)
 			(hide yes)
 			(show_name no)

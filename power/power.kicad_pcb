@@ -20150,6 +20150,18 @@
 		(uuid "4487ae58-e680-46b6-a6c9-71f98588f062")
 	)
 	(gr_rect
+		(start 169.26 47.6)
+		(end 170.79 94.55)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(net "/VCC_PWM")
+		(uuid "0f9e2964-cf66-44c6-83a7-8f1164bdf0b8")
+	)
+	(gr_rect
 		(start 100.56 77.64)
 		(end 106.77 84.37)
 		(stroke
@@ -30522,30 +30534,6 @@
 		(layer "F.Cu")
 		(net "/PWM0")
 		(uuid "5e0879b1-1cd3-4865-9b7b-b2b1311561de")
-	)
-	(segment
-		(start 170.028011 52)
-		(end 170.028011 90.1)
-		(width 0.9)
-		(layer "F.Cu")
-		(net "/VCC_PWM")
-		(uuid "0b16c9cf-563f-47e7-82aa-0c7996ea8516")
-	)
-	(segment
-		(start 170.028011 90.130001)
-		(end 170.028011 93.80206)
-		(width 0.9)
-		(layer "F.Cu")
-		(net "/VCC_PWM")
-		(uuid "d1847611-e23f-46bd-a38e-d96ec271a57c")
-	)
-	(segment
-		(start 170.028011 52)
-		(end 170.028011 48.332007)
-		(width 0.9)
-		(layer "F.Cu")
-		(net "/VCC_PWM")
-		(uuid "d4b6323c-204a-4056-b73a-4c9e9d3ab690")
 	)
 	(segment
 		(start 149.415 56.3)

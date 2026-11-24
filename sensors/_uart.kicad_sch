@@ -1657,13 +1657,13 @@
 		(uuid "1fb05acf-c572-4d1b-9c54-63de03979313")
 	)
 	(junction
-		(at 185.42 119.38)
+		(at 198.12 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "59c541bf-c398-4335-b7da-eb006ced809e")
 	)
 	(junction
-		(at 185.42 109.22)
+		(at 198.12 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "63f6c08d-288f-4cb1-87b8-ebd586e08a21")
@@ -1792,7 +1792,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 111.76) (xy 173.99 111.76)
+			(xy 167.64 111.76) (xy 185.42 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1882,7 +1882,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 104.14) (xy 173.99 104.14)
+			(xy 167.64 104.14) (xy 185.42 104.14)
 		)
 		(stroke
 			(width 0)
@@ -2032,7 +2032,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 119.38) (xy 190.5 119.38)
+			(xy 198.12 119.38) (xy 203.2 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2062,7 +2062,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 109.22) (xy 199.39 107.95)
+			(xy 212.09 109.22) (xy 212.09 107.95)
 		)
 		(stroke
 			(width 0)
@@ -2072,7 +2072,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 106.68) (xy 185.42 109.22)
+			(xy 198.12 106.68) (xy 198.12 109.22)
 		)
 		(stroke
 			(width 0)
@@ -2092,7 +2092,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 106.68) (xy 185.42 106.68)
+			(xy 200.66 106.68) (xy 198.12 106.68)
 		)
 		(stroke
 			(width 0)
@@ -2112,7 +2112,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 109.22) (xy 185.42 109.22)
+			(xy 167.64 109.22) (xy 198.12 109.22)
 		)
 		(stroke
 			(width 0)
@@ -2142,7 +2142,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 119.38) (xy 199.39 118.11)
+			(xy 212.09 119.38) (xy 212.09 118.11)
 		)
 		(stroke
 			(width 0)
@@ -2162,7 +2162,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 119.38) (xy 199.39 119.38)
+			(xy 210.82 119.38) (xy 212.09 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2172,7 +2172,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 109.22) (xy 190.5 109.22)
+			(xy 198.12 109.22) (xy 203.2 109.22)
 		)
 		(stroke
 			(width 0)
@@ -2212,7 +2212,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 116.84) (xy 185.42 116.84)
+			(xy 200.66 116.84) (xy 198.12 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2232,7 +2232,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 116.84) (xy 173.99 116.84)
+			(xy 167.64 116.84) (xy 172.72 116.84)
 		)
 		(stroke
 			(width 0)
@@ -2242,7 +2242,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 114.3) (xy 173.99 114.3)
+			(xy 167.64 114.3) (xy 185.42 114.3)
 		)
 		(stroke
 			(width 0)
@@ -2252,7 +2252,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 119.38) (xy 185.42 119.38)
+			(xy 167.64 119.38) (xy 198.12 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2302,7 +2302,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 106.68) (xy 173.99 106.68)
+			(xy 167.64 106.68) (xy 172.72 106.68)
 		)
 		(stroke
 			(width 0)
@@ -2332,7 +2332,7 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 109.22) (xy 199.39 109.22)
+			(xy 210.82 109.22) (xy 212.09 109.22)
 		)
 		(stroke
 			(width 0)
@@ -2412,6 +2412,16 @@
 	)
 	(wire
 		(pts
+			(xy 180.34 106.68) (xy 185.42 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1e54055-c52b-4a55-9f39-5037166f14cf")
+	)
+	(wire
+		(pts
 			(xy 125.73 91.44) (xy 133.35 91.44)
 		)
 		(stroke
@@ -2462,7 +2472,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 101.6) (xy 173.99 101.6)
+			(xy 167.64 101.6) (xy 185.42 101.6)
 		)
 		(stroke
 			(width 0)
@@ -2552,6 +2562,16 @@
 	)
 	(wire
 		(pts
+			(xy 180.34 116.84) (xy 185.42 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eecede84-9593-4ddc-a419-5fcdfd847cfe")
+	)
+	(wire
+		(pts
 			(xy 123.19 152.4) (xy 129.54 152.4)
 		)
 		(stroke
@@ -2562,7 +2582,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 116.84) (xy 185.42 119.38)
+			(xy 198.12 116.84) (xy 198.12 119.38)
 		)
 		(stroke
 			(width 0)
@@ -2642,7 +2662,7 @@
 	)
 	(hierarchical_label "RXB"
 		(shape input)
-		(at 173.99 114.3 0)
+		(at 185.42 114.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2664,7 +2684,7 @@
 	)
 	(hierarchical_label "CTSB"
 		(shape input)
-		(at 187.96 116.84 0)
+		(at 200.66 116.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2675,7 +2695,7 @@
 	)
 	(hierarchical_label "RTSA"
 		(shape output)
-		(at 173.99 106.68 0)
+		(at 185.42 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2708,7 +2728,7 @@
 	)
 	(hierarchical_label "RTSB"
 		(shape output)
-		(at 173.99 116.84 0)
+		(at 185.42 116.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2730,7 +2750,7 @@
 	)
 	(hierarchical_label "RXA"
 		(shape input)
-		(at 173.99 104.14 0)
+		(at 185.42 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2752,7 +2772,7 @@
 	)
 	(hierarchical_label "TXA"
 		(shape output)
-		(at 173.99 101.6 0)
+		(at 185.42 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2763,7 +2783,7 @@
 	)
 	(hierarchical_label "TXB"
 		(shape output)
-		(at 173.99 111.76 0)
+		(at 185.42 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2774,7 +2794,7 @@
 	)
 	(hierarchical_label "CTSA"
 		(shape input)
-		(at 187.96 106.68 0)
+		(at 200.66 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2877,7 +2897,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 194.31 109.22 270)
+		(at 207.01 109.22 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2887,7 +2907,7 @@
 		(dnp no)
 		(uuid "0c5c66fb-2ba0-4683-9cbb-a4ba8ad4fe0e")
 		(property "Reference" "R4"
-			(at 194.31 112.014 90)
+			(at 207.01 112.014 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2897,7 +2917,7 @@
 			)
 		)
 		(property "Value" "10KΩ ±1%"
-			(at 205.74 112.014 90)
+			(at 218.44 112.014 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2907,7 +2927,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 194.31 107.442 90)
+			(at 207.01 107.442 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2918,7 +2938,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 109.22 0)
+			(at 207.01 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2929,7 +2949,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 194.31 109.22 0)
+			(at 207.01 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2940,7 +2960,7 @@
 			)
 		)
 		(property "Part" "0402WGF1002TCE"
-			(at 194.31 109.22 0)
+			(at 207.01 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4260,7 +4280,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 199.39 118.11 0)
+		(at 212.09 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4270,7 +4290,7 @@
 		(dnp no)
 		(uuid "8ca7ad91-ae37-4747-a1eb-1e8779c4fd24")
 		(property "Reference" "#PWR026"
-			(at 199.39 121.92 0)
+			(at 212.09 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4281,7 +4301,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 199.7583 113.7856 0)
+			(at 212.4583 113.7856 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4291,7 +4311,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 118.11 0)
+			(at 212.09 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4301,7 +4321,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 118.11 0)
+			(at 212.09 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4311,7 +4331,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 199.39 118.11 0)
+			(at 212.09 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4873,6 +4893,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 176.53 116.84 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b0ac8215-8f2e-4b2d-ac51-a8b58d424a13")
+		(property "Reference" "R58"
+			(at 176.53 110.49 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1KΩ ±1%"
+			(at 176.53 113.03 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 176.53 118.618 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 176.53 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "0402WGF1001TCE"
+			(at 176.53 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "920a798a-ceff-423a-88fd-34bc8e89d794")
+		)
+		(pin "1"
+			(uuid "9f542c82-a725-4e51-9cf4-435717fdfc79")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b"
+					(reference "R58")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:LED")
 		(at 345.44 96.52 90)
 		(unit 1)
@@ -5069,7 +5180,7 @@
 	)
 	(symbol
 		(lib_id "power:+3.3V")
-		(at 199.39 107.95 0)
+		(at 212.09 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5079,7 +5190,7 @@
 		(dnp no)
 		(uuid "caf99825-19b5-48bd-8b11-edcd5ce5a2c7")
 		(property "Reference" "#PWR030"
-			(at 199.39 111.76 0)
+			(at 212.09 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5090,7 +5201,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 199.7583 103.6256 0)
+			(at 212.4583 103.6256 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5100,7 +5211,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 107.95 0)
+			(at 212.09 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5110,7 +5221,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 107.95 0)
+			(at 212.09 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5120,7 +5231,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
-			(at 199.39 107.95 0)
+			(at 212.09 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5810,7 +5921,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 194.31 119.38 90)
+		(at 176.53 106.68 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5818,9 +5929,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fdad5d31-fee6-46a4-a817-53a0b8ba1856")
-		(property "Reference" "R5"
-			(at 194.31 122.174 90)
+		(fields_autoplaced yes)
+		(uuid "faf752f3-d577-4f95-938e-76bb98a4cb70")
+		(property "Reference" "R57"
+			(at 176.53 100.33 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5829,8 +5941,8 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
-			(at 205.994 122.174 90)
+		(property "Value" "1KΩ ±1%"
+			(at 176.53 102.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5840,7 +5952,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 194.31 121.158 90)
+			(at 176.53 108.458 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5851,7 +5963,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 194.31 119.38 0)
+			(at 176.53 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5862,7 +5974,97 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 194.31 119.38 0)
+			(at 176.53 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "0402WGF1001TCE"
+			(at 176.53 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "db02e544-15c0-4ec3-ac90-ebb75592e871")
+		)
+		(pin "1"
+			(uuid "8c5e7f77-60bd-43dc-845d-d13b0f650b73")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b"
+					(reference "R57")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 207.01 119.38 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fdad5d31-fee6-46a4-a817-53a0b8ba1856")
+		(property "Reference" "R5"
+			(at 207.01 122.174 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10KΩ ±1%"
+			(at 218.694 122.174 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 207.01 121.158 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 207.01 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 207.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5873,7 +6075,7 @@
 			)
 		)
 		(property "Part" "0402WGF1002TCE"
-			(at 194.31 119.38 0)
+			(at 207.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

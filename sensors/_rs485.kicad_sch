@@ -1409,7 +1409,7 @@
 		(at 134.62 87.63)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6371077e-74e2-4a4f-ad2e-27474882673d")
+		(uuid "4163ee92-df6f-4915-887a-8fdf412bdb2f")
 	)
 	(junction
 		(at 199.39 72.39)
@@ -1521,7 +1521,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 87.63) (xy 134.62 87.63)
+			(xy 111.76 87.63) (xy 134.62 87.63)
 		)
 		(stroke
 			(width 0)
@@ -1588,6 +1588,16 @@
 			(type default)
 		)
 		(uuid "963c5e68-1181-48c7-b407-061e5e6f4fd3")
+	)
+	(wire
+		(pts
+			(xy 124.46 83.82) (xy 127 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a42fdfcd-9bc2-4171-98ca-6f3f3dc52017")
 	)
 	(wire
 		(pts
@@ -1671,7 +1681,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 93.98) (xy 139.7 93.98)
+			(xy 111.76 93.98) (xy 139.7 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1721,7 +1731,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 83.82) (xy 127 83.82)
+			(xy 111.76 83.82) (xy 114.3 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1742,7 +1752,7 @@
 	)
 	(hierarchical_label "RO"
 		(shape output)
-		(at 124.46 83.82 180)
+		(at 111.76 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1753,7 +1763,7 @@
 	)
 	(hierarchical_label "RTS"
 		(shape input)
-		(at 124.46 87.63 180)
+		(at 111.76 87.63 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1764,7 +1774,7 @@
 	)
 	(hierarchical_label "DI"
 		(shape input)
-		(at 124.46 93.98 180)
+		(at 111.76 93.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2263,6 +2273,97 @@
 		)
 	)
 	(symbol
+		(lib_id "Jumper:Jumper_2_Open")
+		(at 119.38 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4e2554a4-4cfb-4305-be48-7f1359115ed6")
+		(property "Reference" "JP6"
+			(at 119.38 77.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RS485_RX"
+			(at 119.38 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 119.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 119.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" ""
+			(at 119.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c12695ea-9209-44ee-98ee-ec2f33d7bacc")
+		)
+		(pin "2"
+			(uuid "76023199-5341-4c1c-b351-8088d77c9510")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1f34d345-dfef-4499-b9fc-3fc6a0420831"
+					(reference "JP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Interface_UART:SP3485EN")
 		(at 149.86 88.9 0)
 		(unit 1)
@@ -2489,7 +2590,7 @@
 				)
 			)
 		)
-		(property "Value" "150Ω ±1%"
+		(property "Value" "1k"
 			(at 130.81 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2499,7 +2600,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 130.81 85.598 90)
 			(hide yes)
 			(show_name no)
@@ -2532,7 +2633,7 @@
 				)
 			)
 		)
-		(property "Part" "0603WAF1500T5E"
+		(property "Part" "0402WGF1001TCE"
 			(at 130.81 83.82 0)
 			(hide yes)
 			(show_name no)

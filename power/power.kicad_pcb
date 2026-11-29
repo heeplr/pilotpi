@@ -26495,7 +26495,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "PWM15"
+	(gr_text "PWM16"
 		(at 167.9 49.63 90)
 		(layer "F.SilkS")
 		(uuid "073b0df7-fe2e-4333-9386-9b91cffb62f5")
@@ -26508,7 +26508,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "PWM0"
+	(gr_text "PWM1"
 		(at 167.965861 96.39 90)
 		(layer "F.SilkS")
 		(uuid "1dd37dc3-d250-421f-ad35-bbae49cd5eb2")

@@ -2203,7 +2203,7 @@
 		)
 		(uuid "fff40a95-0a67-44c4-8336-036bc1ba6e24")
 	)
-	(label "PWM7"
+	(label "PWM9"
 		(at 74.93 95.25 0)
 		(effects
 			(font
@@ -2213,7 +2213,7 @@
 		)
 		(uuid "1b8805e4-7ff7-44a2-b38a-5890c94440e2")
 	)
-	(label "PWM3"
+	(label "PWM13"
 		(at 74.93 105.41 0)
 		(effects
 			(font
@@ -2223,7 +2223,7 @@
 		)
 		(uuid "38bb5867-ee61-4522-b384-e00666f328dc")
 	)
-	(label "PWM5"
+	(label "PWM11"
 		(at 74.93 100.33 0)
 		(effects
 			(font
@@ -2233,7 +2233,7 @@
 		)
 		(uuid "394e61a6-a4de-472d-ba1d-487bf32f70aa")
 	)
-	(label "PWM10"
+	(label "PWM6"
 		(at 74.93 87.63 0)
 		(effects
 			(font
@@ -2243,7 +2243,7 @@
 		)
 		(uuid "414c7765-9fc7-45c7-977d-1ac0402f32e4")
 	)
-	(label "PWM9"
+	(label "PWM7"
 		(at 74.93 90.17 0)
 		(effects
 			(font
@@ -2253,7 +2253,7 @@
 		)
 		(uuid "43372a1b-32d1-4387-bb29-05c7b609d556")
 	)
-	(label "PWM15"
+	(label "PWM1"
 		(at 74.93 74.93 0)
 		(effects
 			(font
@@ -2273,7 +2273,7 @@
 		)
 		(uuid "74ffb6ad-b525-4d42-bef0-d3d9267b1e07")
 	)
-	(label "PWM2"
+	(label "PWM14"
 		(at 74.93 107.95 0)
 		(effects
 			(font
@@ -2283,7 +2283,7 @@
 		)
 		(uuid "7a1bc8d8-b7aa-4472-9ecd-31186a7e3720")
 	)
-	(label "PWM0"
+	(label "PWM16"
 		(at 74.93 113.03 0)
 		(effects
 			(font
@@ -2293,7 +2293,7 @@
 		)
 		(uuid "7e6b63ab-9e31-48c9-b1a5-914d132af4c7")
 	)
-	(label "PWM14"
+	(label "PWM2"
 		(at 74.93 77.47 0)
 		(effects
 			(font
@@ -2303,7 +2303,7 @@
 		)
 		(uuid "99cb55aa-c706-48e2-9140-e8b49d715dd9")
 	)
-	(label "PWM12"
+	(label "PWM4"
 		(at 74.93 82.55 0)
 		(effects
 			(font
@@ -2313,7 +2313,7 @@
 		)
 		(uuid "a49b451f-6b6a-4318-8bec-32f65827c683")
 	)
-	(label "PWM6"
+	(label "PWM10"
 		(at 74.93 97.79 0)
 		(effects
 			(font
@@ -2323,7 +2323,7 @@
 		)
 		(uuid "a822422e-3d1d-40e4-bf7b-97602afbc318")
 	)
-	(label "PWM1"
+	(label "PWM15"
 		(at 74.93 110.49 0)
 		(effects
 			(font
@@ -2333,7 +2333,7 @@
 		)
 		(uuid "a901fa5d-710d-4c65-9f13-68e893ff0f54")
 	)
-	(label "PWM11"
+	(label "PWM5"
 		(at 74.93 85.09 0)
 		(effects
 			(font
@@ -2343,7 +2343,7 @@
 		)
 		(uuid "b1a691b5-bdf1-4947-a19e-93559ac50878")
 	)
-	(label "PWM4"
+	(label "PWM12"
 		(at 74.93 102.87 0)
 		(effects
 			(font
@@ -2353,7 +2353,7 @@
 		)
 		(uuid "c166be18-8559-4039-b1e0-ffcbc5215f2b")
 	)
-	(label "PWM13"
+	(label "PWM3"
 		(at 74.93 80.01 0)
 		(effects
 			(font
@@ -2363,7 +2363,7 @@
 		)
 		(uuid "ed1c3b34-7425-4519-8d4e-ec2f582f8ae5")
 	)
-	(hierarchical_label "PWM[0..15]"
+	(hierarchical_label "PWM[1..16]"
 		(shape output)
 		(at 63.5 118.11 180)
 		(effects

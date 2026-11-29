@@ -6743,7 +6743,7 @@
 		)
 		(uuid "ffe6c735-e8c0-485f-8502-b6cd2a7d135c")
 	)
-	(label "PWM0"
+	(label "PWM16"
 		(at 29.21 156.21 0)
 		(effects
 			(font
@@ -6753,7 +6753,7 @@
 		)
 		(uuid "031f5073-52e3-4106-8274-3619d16de6bb")
 	)
-	(label "PWM13"
+	(label "PWM3"
 		(at 29.21 123.19 0)
 		(effects
 			(font
@@ -6833,7 +6833,7 @@
 		)
 		(uuid "0d784f2a-c345-4628-bcf7-0552211ae11a")
 	)
-	(label "PWM5"
+	(label "PWM11"
 		(at 29.21 143.51 0)
 		(effects
 			(font
@@ -6993,7 +6993,7 @@
 		)
 		(uuid "3e5017d4-fe1f-4078-bf4d-dc324b107223")
 	)
-	(label "PWM7"
+	(label "PWM9"
 		(at 29.21 138.43 0)
 		(effects
 			(font
@@ -7053,7 +7053,7 @@
 		)
 		(uuid "550d0c66-6ef2-4ae1-8f90-9e0ae3fe97c1")
 	)
-	(label "PWM9"
+	(label "PWM7"
 		(at 29.21 133.35 0)
 		(effects
 			(font
@@ -7143,7 +7143,7 @@
 		)
 		(uuid "6872a260-dcf0-40c2-aeae-86635eb2034c")
 	)
-	(label "PWM4"
+	(label "PWM12"
 		(at 29.21 146.05 0)
 		(effects
 			(font
@@ -7223,7 +7223,7 @@
 		)
 		(uuid "72ec1395-76ce-49ca-929e-8fe1807dba71")
 	)
-	(label "PWM6"
+	(label "PWM10"
 		(at 29.21 140.97 0)
 		(effects
 			(font
@@ -7333,7 +7333,7 @@
 		)
 		(uuid "a1cb0f9a-5b27-4e0e-bc79-c6e0ff4c58f7")
 	)
-	(label "PWM2"
+	(label "PWM14"
 		(at 29.21 151.13 0)
 		(effects
 			(font
@@ -7373,7 +7373,7 @@
 		)
 		(uuid "a9ed66d3-a7fc-4839-b265-b9a21ee7fc85")
 	)
-	(label "PWM11"
+	(label "PWM5"
 		(at 29.21 128.27 0)
 		(effects
 			(font
@@ -7483,7 +7483,7 @@
 		)
 		(uuid "c52e88b3-bf92-47b4-ac02-598688f71472")
 	)
-	(label "PWM12"
+	(label "PWM4"
 		(at 29.21 125.73 0)
 		(effects
 			(font
@@ -7503,7 +7503,7 @@
 		)
 		(uuid "c890c706-c656-4f54-ab95-c8d124b173f7")
 	)
-	(label "PWM10"
+	(label "PWM6"
 		(at 29.21 130.81 0)
 		(effects
 			(font
@@ -7523,7 +7523,7 @@
 		)
 		(uuid "cc3096eb-ba3c-4038-b9e0-a8e6b4d60747")
 	)
-	(label "PWM1"
+	(label "PWM15"
 		(at 29.21 153.67 0)
 		(effects
 			(font
@@ -7543,7 +7543,7 @@
 		)
 		(uuid "d1969d5f-7346-4aa8-9824-d01c978335d6")
 	)
-	(label "PWM3"
+	(label "PWM13"
 		(at 29.21 148.59 0)
 		(effects
 			(font
@@ -7553,7 +7553,7 @@
 		)
 		(uuid "d3e7cd1c-f0b2-4170-a4eb-3c799dd1f9d1")
 	)
-	(label "PWM15"
+	(label "PWM1"
 		(at 29.21 118.11 0)
 		(effects
 			(font
@@ -7603,7 +7603,7 @@
 		)
 		(uuid "dd50b1c9-3d5e-4d47-97aa-49867b1743ee")
 	)
-	(label "PWM14"
+	(label "PWM2"
 		(at 29.21 120.65 0)
 		(effects
 			(font
@@ -7613,7 +7613,7 @@
 		)
 		(uuid "ddbd1fe1-8097-4453-a685-641d82d564b4")
 	)
-	(label "PWM[15..0]"
+	(label "PWM[1..16]"
 		(at 45.72 125.73 0)
 		(effects
 			(font
@@ -12891,16 +12891,6 @@
 				(justify left top)
 			)
 		)
-		(pin "PWM[0..15]" output
-			(at 52.07 125.73 180)
-			(uuid "3e0aca08-5256-4930-a5ab-40e24a3f82d3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "SCL" input
 			(at 80.01 124.46 0)
 			(uuid "ae93ccff-928e-4cbf-bc45-8231903fd6b3")
@@ -12919,6 +12909,16 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "PWM[1..16]" output
+			(at 52.07 125.73 180)
+			(uuid "9d03ec6c-6e92-4b6d-9bc4-38b3da1dc6aa")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances

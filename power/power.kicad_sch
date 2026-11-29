@@ -5262,6 +5262,16 @@
 		)
 		(uuid "7d60a36e-56ff-41ab-a214-3fbccb103eb3")
 	)
+	(text "low noise LDO for 3.3V supply"
+		(exclude_from_sim no)
+		(at 89.662 262.382 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "8ba02247-8cad-435e-8a76-11cf539828d9")
+	)
 	(text "Connector for unused RPi pins"
 		(exclude_from_sim no)
 		(at 130.81 24.13 0)

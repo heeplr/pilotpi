@@ -5471,7 +5471,7 @@
 				)
 			)
 		)
-		(property "Value" "25M-3225"
+		(property "Value" "24.576MHz"
 			(at 209.804 85.7818 0)
 			(show_name no)
 			(do_not_autoplace no)

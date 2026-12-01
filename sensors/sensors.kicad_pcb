@@ -125,7 +125,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(aux_axis_origin 100 100)
 		(grid_origin 100 100)
 		(pcbplotparams
@@ -1450,7 +1449,7 @@
 				)
 			)
 		)
-		(property "Value" "25M-3225"
+		(property "Value" "24.576MHz"
 			(at 0 2.45 270)
 			(layer "F.Fab")
 			(uuid "69a180ee-f0a9-4195-822e-a0b1ed8b9300")

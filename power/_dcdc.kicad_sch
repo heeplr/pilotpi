@@ -1571,6 +1571,12 @@
 		(uuid "2804f8da-2fe7-442c-ae2d-d30c9008e1f8")
 	)
 	(junction
+		(at 266.7 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3b33da2e-adc8-43bb-8cb1-50df9e793c57")
+	)
+	(junction
 		(at 120.65 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1599,6 +1605,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a5662705-a4fd-4aa2-811a-632a320c22c9")
+	)
+	(junction
+		(at 259.08 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b3a65d7e-1fcf-4fea-9361-2b0facf54ab4")
 	)
 	(junction
 		(at 215.9 101.6)
@@ -1830,6 +1842,16 @@
 	)
 	(wire
 		(pts
+			(xy 266.7 109.22) (xy 266.7 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cfcc709-56cb-4144-836a-e786702ef170")
+	)
+	(wire
+		(pts
 			(xy 215.9 111.76) (xy 215.9 115.57)
 		)
 		(stroke
@@ -1990,6 +2012,16 @@
 	)
 	(wire
 		(pts
+			(xy 259.08 83.82) (xy 259.08 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98b56bd7-b132-4369-866c-161f9029e485")
+	)
+	(wire
+		(pts
 			(xy 88.9 68.58) (xy 120.65 68.58)
 		)
 		(stroke
@@ -2000,6 +2032,16 @@
 	)
 	(wire
 		(pts
+			(xy 266.7 83.82) (xy 266.7 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a1dfa24-3b1d-4cbc-ba48-97e4bfac3878")
+	)
+	(wire
+		(pts
 			(xy 251.46 83.82) (xy 251.46 101.6)
 		)
 		(stroke
@@ -2007,6 +2049,16 @@
 			(type default)
 		)
 		(uuid "9a7c80f4-8417-4485-865f-6d29288ae368")
+	)
+	(wire
+		(pts
+			(xy 259.08 109.22) (xy 259.08 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bfc02cf-101a-4044-a4a7-36e6766be9f7")
 	)
 	(wire
 		(pts
@@ -3023,6 +3075,99 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 259.08 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5b0d7f3e-2a61-4c38-9a0e-6f1c2d8e4a25")
+		(property "Reference" "C25"
+			(at 262.89 104.1399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 10% 25V X7R"
+			(at 262.89 106.6799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 260.0452 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0.65A RMS"
+			(at 259.08 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "CL32B226KAJNNNE"
+			(at 259.08 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "add571a6-7e7d-4f83-ba86-81004c120ebc")
+		)
+		(pin "1"
+			(uuid "e11d060f-ca20-4249-8cbb-db0bfb23dba2")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 195.58 119.38 0)
 		(unit 1)
@@ -3148,7 +3293,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 55.5752 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3181,7 +3326,7 @@
 				)
 			)
 		)
-		(property "Part" "CC0603KRX7R9BB104"
+		(property "Part" "CL05B104KB54PNC"
 			(at 54.61 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3209,7 +3354,7 @@
 	)
 	(symbol
 		(lib_id "Diode:SMAJ26A")
-		(at 64.77 104.14 90)
+		(at 64.77 104.14 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3230,7 +3375,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMBJ26A"
+		(property "Value" "SMAJ26A"
 			(at 67.31 105.4099 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3263,7 +3408,7 @@
 				)
 			)
 		)
-		(property "Description" "14.3A 1uA 26V 31.9V 42.1V 600W@10/1000us TVS Unidirectional DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS"
+		(property "Description" "400W unidirectional TVS, 26V standoff, SMA (DO-214AC)"
 			(at 64.77 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3274,7 +3419,7 @@
 				)
 			)
 		)
-		(property "Part" "SMBJ26A"
+		(property "Part" "SMAJ26A"
 			(at 64.77 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3912,6 +4057,175 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
 					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 266.7 105.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9c41e2b7-7d0a-4f6b-8e35-1a2b3c4d5e26")
+		(property "Reference" "C26"
+			(at 270.51 104.1399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF 10% 25V X7R"
+			(at 270.51 106.6799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 267.6652 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0.65A RMS"
+			(at 266.7 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "CL32B226KAJNNNE"
+			(at 266.7 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "93f7d12c-d8b6-4e80-a3e5-bae1242b244c")
+		)
+		(pin "1"
+			(uuid "34115704-2bfd-43f4-87c4-c6ca8bd4237b")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
+					(reference "C26")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 266.7 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9eff2e40-ff08-4e10-884a-e09dca8fec67")
+		(property "Reference" "#PWR0108"
+			(at 266.7 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 266.7 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 266.7 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 266.7 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 266.7 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9f8f7097-9bf0-4620-9082-e2f2a267faa3")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
+					(reference "#PWR0108")
 					(unit 1)
 				)
 			)
@@ -4791,7 +5105,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF 10% 25V"
+		(property "Value" "22uF 10% 25V X7R"
 			(at 239.776 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4802,7 +5116,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 244.8052 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -4835,7 +5149,7 @@
 				)
 			)
 		)
-		(property "Part" "CL31A226KAHNNNE"
+		(property "Part" "CL32B226KAJNNNE"
 			(at 243.84 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -4884,7 +5198,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 10% 25V"
+		(property "Value" "22uF 10% 25V X7R"
 			(at 255.27 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4895,7 +5209,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 252.4252 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -4928,7 +5242,7 @@
 				)
 			)
 		)
-		(property "Part" "CL31A226KAHNNNE"
+		(property "Part" "CL32B226KAJNNNE"
 			(at 251.46 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5117,6 +5431,82 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
 					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 259.08 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e50dacd0-f752-4fb1-8af6-ef0bbe301844")
+		(property "Reference" "#PWR0107"
+			(at 259.08 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 259.08 132.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 259.08 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 259.08 127 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 259.08 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a39241c8-77ed-43e1-abe7-0342b73a3207")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/7af0bb02-3621-4eb7-822e-6132ab98886c"
+					(reference "#PWR0107")
 					(unit 1)
 				)
 			)

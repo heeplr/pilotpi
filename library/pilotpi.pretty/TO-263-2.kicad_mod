@@ -1,0 +1,262 @@
+(footprint "TO-263-2"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "TO-263 / D2PAK, 2 leads + tab. KiCad TO-263-2 land pattern with lead lands shortened to 0.4 mm toe; courtyard open between the leads")
+	(tags "D2PAK TO-263 DDPAK")
+	(property "Reference" "Q3"
+		(at -5.6 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "33c5d4a0-a332-4218-a268-2893c54eb94f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SQM40031EL"
+		(at 2.5 1.5 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "064781bd-7594-415e-8717-33aaf387e71f")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.vishay.com/docs/70297/sq40031el.pdf"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "040ec018-976b-431b-aeb8-fb0407b69f8c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Automotive P-Channel 40 V (D-S) 175 °C MOSFET"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "76c72110-934c-450f-b3dd-0c2d0d4def80")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Part" "SQM40031EL_GE3"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "03851e28-73bc-4c88-96cf-dd00ef373e60")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property ki_fp_filters "TO?263*")
+	(sheetname "/")
+	(sheetfile "power.kicad_sch")
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.95 -5.55)
+		(end -2.95 -3.45)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "c9b6c836-6ad3-420f-8c2a-bc0fd529b743")
+	)
+	(fp_line
+		(start -2.95 -5.55)
+		(end -1.55 -5.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4936578e-418d-468e-abdf-4035013ec2ce")
+	)
+	(fp_line
+		(start -2.95 -3.45)
+		(end -8.1 -3.45)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fe797793-449b-4043-a4fa-775abe57e017")
+	)
+	(fp_line
+		(start -2.95 -1.63)
+		(end -2.95 1.63)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9b83d572-4ee3-40ee-9a78-5aae00fd40ea")
+	)
+	(fp_line
+		(start -2.95 3.45)
+		(end -2.95 5.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6a2f71b2-35b9-4c25-baa3-eb726794cb58")
+	)
+	(fp_line
+		(start -2.95 5.55)
+		(end -1.55 5.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "92111136-7fc9-4472-8607-9f900b549cb3")
+	)
+	(fp_poly
+		(pts
+			(xy 8.32 -5.65) (xy 8.32 5.65) (xy -3 5.65) (xy -3 3.34) (xy -8.1 3.34) (xy -8.1 1.74) (xy -3 1.74)
+			(xy -3 -1.74) (xy -8.1 -1.74) (xy -8.1 -3.34) (xy -3 -3.34) (xy -3 -5.65)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7c91cb25-b751-427e-a9f7-a5989a693424")
+	)
+	(fp_poly
+		(pts
+			(xy -2.75 -3.04) (xy -7.45 -3.04) (xy -7.45 -2.04) (xy -2.75 -2.04)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "699f8578-a120-406e-8635-c0417dc7dbf5")
+	)
+	(fp_poly
+		(pts
+			(xy -2.75 2.04) (xy -7.45 2.04) (xy -7.45 3.04) (xy -2.75 3.04)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "17577312-f935-4a26-9330-dbb3ccd5c2ca")
+	)
+	(fp_poly
+		(pts
+			(xy 6.5 -5) (xy 7.5 -5) (xy 7.5 5) (xy 6.5 5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "960a9adc-7940-4053-b380-5d77ae3b2fe4")
+	)
+	(fp_poly
+		(pts
+			(xy 6.5 5) (xy -2.75 5) (xy -2.75 -4) (xy -1.75 -5) (xy 6.5 -5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9b2f3a1d-e72a-4625-a112-2f669866cbce")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.5 0 0)
+		(layer "F.Fab")
+		(uuid "c4e6d821-833e-4409-b97c-fbf01d60fd00")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "" smd rect
+		(at 0.95 -2.775)
+		(size 4.55 5.25)
+		(layers "F.Paste")
+		(uuid "c7e2d81f-56c5-4df4-b462-1f9f81878522")
+	)
+	(pad "" smd rect
+		(at 0.95 2.775)
+		(size 4.55 5.25)
+		(layers "F.Paste")
+		(uuid "114d2d72-cc0e-4cdd-8df3-0f3c6aa14d04")
+	)
+	(pad "" smd rect
+		(at 5.8 -2.775)
+		(size 4.55 5.25)
+		(layers "F.Paste")
+		(uuid "edb5cacf-894c-4ed9-bc64-01b583c84af6")
+	)
+	(pad "" smd rect
+		(at 5.8 2.775)
+		(size 4.55 5.25)
+		(layers "F.Paste")
+		(uuid "ab743b18-55b9-45f3-b318-545e5e11dc97")
+	)
+	(pad "1" smd roundrect
+		(at -5.6625 -2.54)
+		(size 4.375 1.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "9064d5a2-ed39-42f6-8e37-7d0834e6d7c8")
+	)
+	(pad "2" smd roundrect
+		(at 3.375 0)
+		(size 9.4 10.8)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.02)
+		(uuid "e4e4903d-3405-47d1-807b-3e1b03452b53")
+	)
+	(pad "3" smd roundrect
+		(at -5.6625 2.54)
+		(size 4.375 1.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "68b54d4b-4747-435e-9b84-9dc2652e5a27")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/TO-263-2.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

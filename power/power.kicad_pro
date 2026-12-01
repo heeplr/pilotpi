@@ -79,12 +79,28 @@
       ],
       "drc_exclusions": [
         [
+          "clearance|108813798|51648915|fb2b1563-6634-4851-beb0-b64e2a70fa67|14413e2b-c2ee-43d1-9a75-771fe8819fb1",
+          "small footprint"
+        ],
+        [
+          "clearance|109005973|51082512|6bbc596a-894e-4a3b-81b4-234eaa679021|14413e2b-c2ee-43d1-9a75-771fe8819fb1",
+          "small footprint"
+        ],
+        [
+          "clearance|109405973|51841090|a74771c5-abd1-456e-b83b-e0fc038a5545|14413e2b-c2ee-43d1-9a75-771fe8819fb1",
+          "small footprint"
+        ],
+        [
           "courtyards_overlap|164291766|46567007|0beff73c-ea66-46e4-96f9-c0c7195d2160|ced35e08-0134-43fd-bdda-a4c912dd8c5c",
           "not enough space here"
         ],
         [
-          "courtyards_overlap|180775000|70575001|32ede51d-8205-4c63-a248-74ea9fa3b6ef|cd048a43-3c3a-463a-b5f9-445699ca60f9",
-          ""
+          "courtyards_overlap|174395000|70575001|32ede51d-8205-4c63-a248-74ea9fa3b6ef|cd048a43-3c3a-463a-b5f9-445699ca60f9",
+          "must guarantee 2.54mm pitch"
+        ],
+        [
+          "silk_overlap|109872164|53150000|a2df530f-eb9c-4275-a96b-ba49b76e0412|c71cde3c-de0b-472f-88f2-757b3107cdb3",
+          "hugging"
         ]
       ],
       "meta": {
@@ -881,7 +897,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "",
+    "used_designators": "D6,Q3,U6",
     "variants": []
   },
   "sheets": [

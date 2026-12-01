@@ -13651,7 +13651,7 @@
 				)
 			)
 		)
-		(property "Part" "MSTPS7A2033PDQNR"
+		(property "Part" "TPS7A2033PDQNR"
 			(at 106.68 238.76 0)
 			(hide yes)
 			(show_name no)

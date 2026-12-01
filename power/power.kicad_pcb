@@ -10840,7 +10840,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds30396.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10853,7 +10853,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "75V 0.15A Fast switching Diode, SOD-523"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10866,10 +10866,55 @@
 				)
 			)
 		)
+		(property "Sim.Device" "D"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d3afe32-03ce-402c-b1c9-fe3d7d96a768")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "400567c5-d43f-4868-969d-a8c9cb796ebf")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
+		(property "Part" "1N4148WT"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "88da3538-d8b8-462c-8ef0-a1902d45a862")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
 		(property ki_fp_filters "D*SOD?523*")
 		(path "/b02ca1db-6a65-4c53-8201-c0e912e6899a/ba2e96c0-688f-42ca-992b-d62d35db96b9")
 		(sheetname "/Buzzer/")
 		(sheetfile "_buzzer.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11450,7 +11495,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11463,7 +11508,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "20V Vds, 0.63 Id, N-Channel MOSFET with ESD protection, SOT-523"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11476,10 +11521,55 @@
 				)
 			)
 		)
+		(property "Sim.Device" "NMOS"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "337055f2-1c92-4a82-a328-098f151f256e")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=G 2=S 3=D"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2d8eeb08-f8dd-4816-8491-5d1c6a542934")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
+		(property "Part" "DMG1012T-7"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27ee7c6c-d73f-4836-a463-db1314bbe61d")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+			)
+		)
 		(property ki_fp_filters "SOT?523*")
 		(path "/b02ca1db-6a65-4c53-8201-c0e912e6899a/bf418e68-bf7e-4fc1-9c9f-a4385d50f633")
 		(sheetname "/Buzzer/")
 		(sheetfile "_buzzer.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27383,14 +27473,6 @@
 		(uuid "82a35a9e-a275-43d1-9308-19ee6e25cb09")
 	)
 	(segment
-		(start 109.205973 51.461801)
-		(end 109.310973 51.461801)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "8a4ee7e5-3f28-467d-98c6-dc1b480eba8a")
-	)
-	(segment
 		(start 150.045 54.5)
 		(end 150.045 53.835)
 		(width 0.3)
@@ -28213,14 +28295,6 @@
 		(uuid "9fb5ec2d-ab50-41ef-be5a-4a0fafbf2fe7")
 	)
 	(segment
-		(start 118.888984 95.608984)
-		(end 118.888984 95.639315)
-		(width 0.6)
-		(layer "F.Cu")
-		(net "/VIN")
-		(uuid "c1e65354-f231-4cf2-af1c-c71f959f6b5d")
-	)
-	(segment
 		(start 116.41 93.13)
 		(end 118.888984 95.608984)
 		(width 0.6)
@@ -28355,14 +28429,6 @@
 		(layer "F.Cu")
 		(net "Net-(U5-EN)")
 		(uuid "462510f1-27ac-4763-91d5-9ea8bac5b3ec")
-	)
-	(segment
-		(start 123.025 72.025)
-		(end 123.025 71.75)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(U5-EN)")
-		(uuid "897328ac-7fcf-4f03-9ce3-56076ee93736")
 	)
 	(segment
 		(start 121.125 72.5)
@@ -28859,7 +28925,7 @@
 		(uuid "595fec25-811d-4f8b-89c5-bf47897a84c4")
 	)
 	(segment
-		(start 137.67 54.4)
+		(start 137.67 56.52)
 		(end 137.67 50.1)
 		(width 0.2)
 		(layer "B.Cu")
@@ -28913,14 +28979,6 @@
 		(layer "B.Cu")
 		(net "/GPIO1{slash}SCL0")
 		(uuid "ad49dfa1-1b99-482a-bc99-1453f464b0cc")
-	)
-	(segment
-		(start 137.67 56.52)
-		(end 137.67 54.4)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/GPIO1{slash}SCL0")
-		(uuid "afce11be-7dba-4355-ba3d-83144f693536")
 	)
 	(segment
 		(start 104.45 57.034722)
@@ -29249,14 +29307,6 @@
 		(layer "B.Cu")
 		(net "/GPIO0{slash}SDA0")
 		(uuid "7516ae5b-ab9d-4192-8983-70fb642b8ae5")
-	)
-	(segment
-		(start 137.525748 57.8)
-		(end 137.662516 57.663232)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/GPIO0{slash}SDA0")
-		(uuid "7d911129-be42-4572-a730-a4977d5258ee")
 	)
 	(segment
 		(start 138.402467 51.95)
@@ -29986,28 +30036,12 @@
 		(uuid "70b31ef1-2ec5-43b2-8ed3-9d7e3ffe4a68")
 	)
 	(segment
-		(start 132.869337 90.980663)
-		(end 132.869337 91.414115)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(D4-GK)")
-		(uuid "a7a5e932-c3b4-4aec-9be2-b53ce73570eb")
-	)
-	(segment
 		(start 133.393271 56.746083)
 		(end 133.393271 56.03573)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "Net-(D4-GK)")
 		(uuid "b86c46c8-5d5a-4895-a875-7db47cb9d3e5")
-	)
-	(segment
-		(start 133.1 90.75)
-		(end 132.869337 90.980663)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "Net-(D4-GK)")
-		(uuid "e100ae47-37d2-4ad4-a3ed-9af6b398186b")
 	)
 	(via
 		(at 133.1 90.75)
@@ -30226,14 +30260,6 @@
 		(layer "F.Cu")
 		(net "+3V3")
 		(uuid "cbc934f7-95dd-4f32-b169-0599e1b036c4")
-	)
-	(segment
-		(start 109.740359 51.761801)
-		(end 109.675666 51.826494)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3")
-		(uuid "e8eda3be-d95a-4b54-9766-badc4916b9d8")
 	)
 	(segment
 		(start 107.47 50.98)
@@ -30507,14 +30533,6 @@
 		(layer "In1.Cu")
 		(net "+3V3")
 		(uuid "95e9871e-21dc-48ee-bc43-ce129573b345")
-	)
-	(segment
-		(start 124.16 55.57)
-		(end 124.16 55.1)
-		(width 0.35)
-		(layer "In1.Cu")
-		(net "+3V3")
-		(uuid "98c7bb27-ba92-475f-8185-768bc0154b3d")
 	)
 	(segment
 		(start 107.6 62.852471)
@@ -30821,28 +30839,12 @@
 		(uuid "dfd9399f-307a-433e-82c5-201a1cb1fab4")
 	)
 	(segment
-		(start 108.77 51.130828)
-		(end 108.771635 51.132463)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3_PI")
-		(uuid "513f5d1f-13fb-4d38-ab05-985025fd4ed3")
-	)
-	(segment
 		(start 108.37 48.77)
 		(end 108.37 49.74)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "+3V3_PI")
 		(uuid "91396e22-0d0a-4462-b19a-7c9ca7a8142e")
-	)
-	(segment
-		(start 108.771635 51.132463)
-		(end 108.775973 51.128125)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "+3V3_PI")
-		(uuid "d0fd2198-76fd-4764-80c2-3f34746c3a33")
 	)
 	(segment
 		(start 108.37 49.74)
@@ -31253,14 +31255,6 @@
 		(uuid "4f8af887-b5a0-43fe-8990-c3acfa1d75ac")
 	)
 	(segment
-		(start 129.24 52.56)
-		(end 129.24 52.473398)
-		(width 0.2)
-		(layer "B.Cu")
-		(net "/GPIO16")
-		(uuid "cb96a79e-7b1c-4ea3-a3f8-b55ebaaf457f")
-	)
-	(segment
 		(start 105.685176 54.365176)
 		(end 105.685176 55.864834)
 		(width 0.5)
@@ -31291,22 +31285,6 @@
 		(layer "F.Cu")
 		(net "Net-(D1-K)")
 		(uuid "3a4104b0-978d-41a1-84c7-fb38b00d5db7")
-	)
-	(segment
-		(start 151.63 54.46)
-		(end 151.844202 54.46)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/GPIO12{slash}PWM0")
-		(uuid "829a7fcf-99f5-48ce-8d45-959e37b411cf")
-	)
-	(segment
-		(start 151.844202 54.46)
-		(end 152.001558 54.617356)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/GPIO12{slash}PWM0")
-		(uuid "a9888dad-8eed-4ac8-bda2-081c917c237b")
 	)
 	(via
 		(at 151.63 54.46)
@@ -31499,14 +31477,6 @@
 		(layer "F.Cu")
 		(net "Net-(D2-K)")
 		(uuid "fc2a8ba6-c30e-4b9f-b8b8-3a93e681e364")
-	)
-	(segment
-		(start 113.45 48.77)
-		(end 113.6 48.92)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/GPIO3{slash}SCL1")
-		(uuid "5fc2ed8d-3281-4a6a-99b1-d4a6eb7c673f")
 	)
 	(segment
 		(start 100.99 55.76)
@@ -39083,12 +39053,11 @@
 			"4bfe95c9-6e91-4d01-b111-8bbc5438626b" "4e6d18e6-e966-4d22-bb37-a4fe5f1df42a"
 			"54a0e4a5-e031-43a0-a3cb-45dd6eaf7f9c" "59cc1bf8-da59-4490-8fc9-bc21ab9cba1a"
 			"5fb3f803-5933-4da0-8c29-fb9be2032606" "76ed79ed-ab84-4255-8b52-2294651a9fa2"
-			"829a7fcf-99f5-48ce-8d45-959e37b411cf" "8ad9a12a-f7e9-4c4c-986a-dc0ad1bd4d01"
-			"8afc93cd-530e-44e6-8cbe-abc525337b33" "8b62337c-85ac-4dc8-aba7-082f5b6d6716"
-			"8d7da67e-0013-4b38-b166-c8480fccad19" "903b5b57-8c05-43f4-b468-ef98b000d0ef"
-			"90a2ff54-b2da-44a6-8526-84205c380849" "9b93e481-8665-40f5-af22-e9a205918856"
-			"9dc7b4cf-f148-4a06-951f-a8d25317a695" "a3dca249-1247-4f43-9ef4-026372ed7cc8"
-			"a9888dad-8eed-4ac8-bda2-081c917c237b" "c453a7f8-41e5-4837-978b-c49610ef6d06"
+			"8ad9a12a-f7e9-4c4c-986a-dc0ad1bd4d01" "8afc93cd-530e-44e6-8cbe-abc525337b33"
+			"8b62337c-85ac-4dc8-aba7-082f5b6d6716" "8d7da67e-0013-4b38-b166-c8480fccad19"
+			"903b5b57-8c05-43f4-b468-ef98b000d0ef" "90a2ff54-b2da-44a6-8526-84205c380849"
+			"9b93e481-8665-40f5-af22-e9a205918856" "9dc7b4cf-f148-4a06-951f-a8d25317a695"
+			"a3dca249-1247-4f43-9ef4-026372ed7cc8" "c453a7f8-41e5-4837-978b-c49610ef6d06"
 			"c8b58733-95e9-4cf9-abdc-e1f5595227bb" "c8f51a18-ed7c-4ebe-a54d-29e5dcac7891"
 			"dd9c0a7a-6b81-4fed-8665-bbf2544ba5dc" "f0ce9788-2172-48dd-8c51-25d4ebe955a3"
 			"fbf5cbc8-e590-449f-b9d6-0b0e6b304faa"

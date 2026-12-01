@@ -8,7 +8,7 @@
 		(title "PilotPi: Power")
 		(date "${CURRENT_DATE}")
 		(rev "5")
-		(comment 1 "active buzzer with PWM input")
+		(comment 1 "magnetic transducer, driven by RPi hardware PWM (ToneAlarm)")
 	)
 	(lib_symbols
 		(symbol "Device:Buzzer"
@@ -328,7 +328,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:1N4148W"
+		(symbol "Diode:1N4148WT"
 			(pin_numbers
 				(hide yes)
 			)
@@ -350,7 +350,7 @@
 					)
 				)
 			)
-			(property "Value" "1N4148W"
+			(property "Value" "1N4148WT"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -360,7 +360,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SOD-123"
+			(property "Footprint" "Diode_SMD:D_SOD-523"
 				(at 0 -4.445 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -371,7 +371,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds30396.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -382,7 +382,7 @@
 					)
 				)
 			)
-			(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
+			(property "Description" "75V 0.15A Fast switching Diode, SOD-523"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -426,7 +426,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*SOD?123*"
+			(property "ki_fp_filters" "D*SOD?523*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -437,7 +437,7 @@
 					)
 				)
 			)
-			(symbol "1N4148W_0_1"
+			(symbol "1N4148WT_0_1"
 				(polyline
 					(pts
 						(xy -1.27 1.27) (xy -1.27 -1.27)
@@ -475,7 +475,7 @@
 					)
 				)
 			)
-			(symbol "1N4148W_1_1"
+			(symbol "1N4148WT_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -515,7 +515,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_BJT:SS8050"
+		(symbol "Transistor_FET:DMG1012T"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -536,7 +536,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "SS8050"
+			(property "Value" "DMG1012T"
 				(at 5.08 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -547,21 +547,8 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-				(at 5.08 -7.366 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-						(italic yes)
-					)
-					(justify left)
-				)
-			)
-			(property "Datasheet" "http://www.secosgmbh.com/datasheet/products/SSMPTransistor/SOT-23/SS8050.pdf"
-				(at 5.08 -4.826 0)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-523"
+				(at 5.08 -1.905 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -572,8 +559,8 @@
 					(justify left)
 				)
 			)
-			(property "Description" "General Purpose NPN Transistor, 1.5A Ic, 25V Vce, SOT-23"
-				(at 34.036 -2.286 0)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf"
+				(at 5.08 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -581,9 +568,10 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Sim.Device" "NPN"
+			(property "Description" "20V Vds, 0.63 Id, N-Channel MOSFET with ESD protection, SOT-523"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -594,7 +582,7 @@
 					)
 				)
 			)
-			(property "Sim.Pins" "1=B 2=E 3=C"
+			(property "ki_keywords" "N-Channel MOSFET"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -605,7 +593,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "SS8050 NPN Transistor"
+			(property "ki_fp_filters" "SOT?523*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -616,21 +604,35 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SS8050_0_1"
+			(symbol "DMG1012T_0_1"
 				(polyline
 					(pts
-						(xy -2.54 0) (xy 0.635 0)
+						(xy 2.54 -3.81) (xy -2.286 -3.81) (xy -2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "DMG1012T_1_1"
+				(circle
+					(center -2.286 0)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -4.318) (xy -0.889 -4.191) (xy -0.889 -3.429) (xy -0.762 -3.302)
 					)
 					(stroke
 						(width 0)
@@ -642,19 +644,20 @@
 				)
 				(polyline
 					(pts
-						(xy 0.635 1.905) (xy 0.635 -1.905)
+						(xy -0.889 -3.81) (xy -0.254 -4.191) (xy -0.254 -3.429) (xy -0.889 -3.81)
 					)
 					(stroke
-						(width 0.508)
+						(width 0)
 						(type default)
 					)
 					(fill
 						(type none)
 					)
 				)
-				(circle
-					(center 1.27 0)
-					(radius 2.8194)
+				(polyline
+					(pts
+						(xy 0.254 1.905) (xy 0.254 -1.905)
+					)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -663,11 +666,9 @@
 						(type none)
 					)
 				)
-			)
-			(symbol "SS8050_1_1"
 				(polyline
 					(pts
-						(xy 0.635 0.635) (xy 2.54 2.54)
+						(xy 0.254 0) (xy -2.54 0)
 					)
 					(stroke
 						(width 0)
@@ -679,7 +680,43 @@
 				)
 				(polyline
 					(pts
-						(xy 0.635 -0.635) (xy 2.54 -2.54)
+						(xy 0.762 2.286) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508) (xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27) (xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
 					)
 					(stroke
 						(width 0)
@@ -691,7 +728,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 -1.778) (xy 1.778 -1.27) (xy 2.286 -2.286) (xy 1.27 -1.778)
+						(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
 					)
 					(stroke
 						(width 0)
@@ -701,10 +738,126 @@
 						(type outline)
 					)
 				)
+				(polyline
+					(pts
+						(xy 1.143 -3.81) (xy 0.508 -3.429) (xy 0.508 -4.191) (xy 1.143 -3.81)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -3.302) (xy 1.143 -3.429) (xy 1.143 -4.191) (xy 1.016 -4.318)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 -3.81)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
-					(name "B"
+					(name "G"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -722,7 +875,7 @@
 				(pin passive line
 					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "E"
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -740,7 +893,7 @@
 				(pin passive line
 					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "C"
+					(name "D"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1020,6 +1173,12 @@
 		(uuid "5db16ce6-b846-43e5-b021-9761ee577b2a")
 	)
 	(junction
+		(at 140.97 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c9afe35-bf67-485e-9e63-90ab334a4de2")
+	)
+	(junction
 		(at 153.67 92.71)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1037,6 +1196,16 @@
 	)
 	(wire
 		(pts
+			(xy 161.29 82.55) (xy 163.83 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15a9b858-69c1-4b02-b818-85030a74722e")
+	)
+	(wire
+		(pts
 			(xy 147.32 88.9) (xy 147.32 92.71)
 		)
 		(stroke
@@ -1044,6 +1213,26 @@
 			(type default)
 		)
 		(uuid "2e6f9ab9-93c5-480f-849e-45073681639e")
+	)
+	(wire
+		(pts
+			(xy 140.97 100.33) (xy 146.05 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33a45256-751b-4073-848e-5b73bb6fe7f4")
+	)
+	(wire
+		(pts
+			(xy 163.83 87.63) (xy 153.67 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ed87d71-b5cc-4939-b050-33565c7fc2fc")
 	)
 	(wire
 		(pts
@@ -1077,36 +1266,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 87.63) (xy 153.67 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6144e697-d86f-40f7-b6cf-95451a5338e5")
-	)
-	(wire
-		(pts
-			(xy 142.24 100.33) (xy 146.05 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "65d9629a-1d90-4b17-b1df-40e0c6d4f3de")
-	)
-	(wire
-		(pts
-			(xy 156.21 82.55) (xy 153.67 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8187bb34-9de8-45ce-8606-b1d2f8bb961c")
-	)
-	(wire
-		(pts
 			(xy 153.67 87.63) (xy 153.67 92.71)
 		)
 		(stroke
@@ -1127,16 +1286,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 100.33) (xy 134.62 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3986d66-9c21-4065-b094-1c44e156dafa")
-	)
-	(wire
-		(pts
 			(xy 153.67 105.41) (xy 153.67 107.95)
 		)
 		(stroke
@@ -1154,6 +1303,16 @@
 			(type default)
 		)
 		(uuid "e777cb17-e75b-40e5-9a48-2117b5d94dc9")
+	)
+	(wire
+		(pts
+			(xy 124.46 100.33) (xy 140.97 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed5dc4ff-a26f-4f91-a096-212c442af258")
 	)
 	(hierarchical_label "PWM"
 		(shape input)
@@ -1242,8 +1401,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 138.43 100.33 270)
+		(lib_id "power:GND")
+		(at 140.97 107.95 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1251,9 +1410,10 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6fff686e-ded7-4e1a-9f8c-8bd77145ef24")
-		(property "Reference" "R6"
-			(at 138.43 98.044 90)
+		(uuid "2d75679a-8eee-4683-90a1-220658748d24")
+		(property "Reference" "#PWR0109"
+			(at 140.97 114.3 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1262,8 +1422,8 @@
 				)
 			)
 		)
-		(property "Value" "1KΩ (1001) ±1%"
-			(at 138.43 102.87 90)
+		(property "Value" "GND"
+			(at 141.0843 112.2744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1272,8 +1432,82 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 138.43 98.552 90)
+		(property "Footprint" ""
+			(at 140.97 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.97 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 140.97 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3708d18d-7a38-4d8d-adff-aef86c6ab520")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/b02ca1db-6a65-4c53-8201-c0e912e6899a"
+					(reference "#PWR0109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 157.48 82.55 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "379d75b9-ca0a-461e-97e4-4fa2dae12d78")
+		(property "Reference" "R4"
+			(at 157.48 80.264 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "6.8Ω ±5%"
+			(at 157.48 84.836 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 157.48 80.772 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1284,7 +1518,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 138.43 100.33 0)
+			(at 157.48 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1295,7 +1529,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 138.43 100.33 0)
+			(at 157.48 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1305,8 +1539,8 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1001TCE"
-			(at 138.43 100.33 0)
+		(property "Part" "0805 ±5% 6Ω8"
+			(at 157.48 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1317,7 +1551,110 @@
 			)
 		)
 		(property "Field6" ""
-			(at 138.43 100.33 90)
+			(at 157.48 82.55 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "1fbf99c5-ade3-46a0-a72d-9d8f3a8183a2")
+		)
+		(pin "1"
+			(uuid "5b379663-fb69-4354-bec4-4e08e91db513")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/b02ca1db-6a65-4c53-8201-c0e912e6899a"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 140.97 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6fff686e-ded7-4e1a-9f8c-8bd77145ef24")
+		(property "Reference" "R6"
+			(at 138.938 107.442 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100KΩ (1003) ±1%"
+			(at 138.938 104.902 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 139.192 104.14 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.97 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 140.97 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "0402WGF1003TCE"
+			(at 140.97 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Field6" ""
+			(at 140.97 104.14 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1344,7 +1681,7 @@
 	)
 	(symbol
 		(lib_id "Device:Buzzer")
-		(at 158.75 85.09 0)
+		(at 166.37 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1355,7 +1692,7 @@
 		(fields_autoplaced yes)
 		(uuid "b2af650d-b66b-4ee0-82f6-163cb4247ea1")
 		(property "Reference" "BZ1"
-			(at 162.56 83.8199 0)
+			(at 170.18 83.8199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1365,8 +1702,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Buzzer"
-			(at 162.56 86.3599 0)
+		(property "Value" "MLT-8530"
+			(at 170.18 86.3599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1376,8 +1713,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Buzzer_Beeper:MagneticBuzzer_PUI_AT-0927-TT-6-R"
-			(at 158.115 82.55 90)
+		(property "Footprint" "pilotpi:Buzzer_Huaneng_MLT-8530"
+			(at 165.735 82.55 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1387,8 +1724,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 158.115 82.55 90)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C94599.html"
+			(at 165.735 82.55 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1398,8 +1735,8 @@
 				)
 			)
 		)
-		(property "Description" "Buzzer, polarized"
-			(at 158.75 85.09 0)
+		(property "Description" "Magnetic transducer (external drive), 16R coil, 8.5x8.5x3.3mm SMD, side sound port"
+			(at 166.37 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1409,8 +1746,8 @@
 				)
 			)
 		)
-		(property "Part" "YX-KC9042"
-			(at 158.75 85.09 0)
+		(property "Part" "MLT-8530"
+			(at 166.37 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1436,7 +1773,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:1N4148W")
+		(lib_id "Diode:1N4148WT")
 		(at 147.32 85.09 270)
 		(unit 1)
 		(body_style 1)
@@ -1457,7 +1794,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1N4148W"
+		(property "Value" "1N4148WT"
 			(at 144.272 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1468,7 +1805,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
+		(property "Footprint" "Diode_SMD:D_SOD-523"
 			(at 142.875 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -1479,7 +1816,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/docs/85748/1n4148w.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds30396.pdf"
 			(at 147.32 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -1490,7 +1827,7 @@
 				)
 			)
 		)
-		(property "Description" "75V 0.15A Fast Switching Diode, SOD-123"
+		(property "Description" "75V 0.15A Fast switching Diode, SOD-523"
 			(at 147.32 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -1523,7 +1860,7 @@
 				)
 			)
 		)
-		(property "Part" "1N4148W"
+		(property "Part" "1N4148WT"
 			(at 147.32 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -1550,7 +1887,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:SS8050")
+		(lib_id "Transistor_FET:DMG1012T")
 		(at 151.13 100.33 0)
 		(unit 1)
 		(body_style 1)
@@ -1572,7 +1909,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BC847C"
+		(property "Value" "DMG1012T-7"
 			(at 156.21 101.5999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1583,7 +1920,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-523"
 			(at 156.21 107.696 0)
 			(hide yes)
 			(show_name no)
@@ -1596,7 +1933,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.secosgmbh.com/datasheet/products/SSMPTransistor/SOT-23/SS8050.pdf"
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31783.pdf"
 			(at 156.21 105.156 0)
 			(hide yes)
 			(show_name no)
@@ -1608,7 +1945,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "General Purpose NPN Transistor, 1.5A Ic, 25V Vce, SOT-23"
+		(property "Description" "20V Vds, 0.63 Id, N-Channel MOSFET with ESD protection, SOT-523"
 			(at 185.166 102.616 0)
 			(hide yes)
 			(show_name no)
@@ -1619,7 +1956,7 @@
 				)
 			)
 		)
-		(property "Sim.Device" "NPN"
+		(property "Sim.Device" "NMOS"
 			(at 151.13 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1630,7 +1967,7 @@
 				)
 			)
 		)
-		(property "Sim.Pins" "1=B 2=E 3=C"
+		(property "Sim.Pins" "1=G 2=S 3=D"
 			(at 151.13 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1641,7 +1978,7 @@
 				)
 			)
 		)
-		(property "Part" "SS8050(RANGE:200-350)"
+		(property "Part" "DMG1012T-7"
 			(at 151.13 100.33 0)
 			(hide yes)
 			(show_name no)

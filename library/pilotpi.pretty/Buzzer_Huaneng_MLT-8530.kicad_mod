@@ -1,0 +1,199 @@
+(footprint "Buzzer_Huaneng_MLT-8530"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Huaneng MLT-8530 SMD magnetic transducer, 8.5x8.5x3.3mm, side sound port, https://www.lcsc.com/product-detail/C94599.html")
+	(tags "buzzer magnetic transducer MLT-8530 SMD")
+	(property "Reference" "REF**"
+		(at 0 -5.8 0)
+		(layer "F.SilkS")
+		(uuid "791a550f-4973-4f1f-9ab4-9d3fb3f04c0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MLT-8530"
+		(at 0 5.8 0)
+		(layer "F.Fab")
+		(uuid "6f14505d-66bb-4683-b826-8a7b1061847d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.lcsc.com/product-detail/C94599.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bf4f70de-12e8-4ddd-9bf0-308892a71ef7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Magnetic transducer 8.5x8.5mm SMD, external drive"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3cc6efb3-b6d7-40c9-ab51-e8453f0d4546")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.15 -4.36)
+		(end 2.15 -4.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "28af8dd6-75f4-4326-bcb3-7defdb643fcc")
+	)
+	(fp_line
+		(start -2.15 4.36)
+		(end 2.15 4.36)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "30ec4795-4c03-4aa5-9f01-2c593f97a406")
+	)
+	(fp_line
+		(start -4.36 -2.15)
+		(end -4.36 2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d5e57f2-c637-41af-bd16-e0610fa296de")
+	)
+	(fp_line
+		(start 4.36 -2.15)
+		(end 4.36 2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8c626952-ca5b-4d57-8f93-1e5a3d1aad7d")
+	)
+	(fp_line
+		(start -1.7 2.9)
+		(end -0.7 2.9)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b0e59aba-883b-48dc-9957-7a2c7470b270")
+	)
+	(fp_line
+		(start -1.2 2.4)
+		(end -1.2 3.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8934fe5a-14d1-4701-b0fd-45cc7fe670a5")
+	)
+	(fp_rect
+		(start -5.05 -5.05)
+		(end 5.05 5.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "67a8ee74-b6bc-4b1f-b773-f3d068f05aa6")
+	)
+	(fp_poly
+		(pts
+			(xy -4.25 -4.25) (xy 4.25 -4.25) (xy 4.25 4.25) (xy -3.25 4.25) (xy -4.25 3.25)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "14a5c1f8-df5c-4507-8ead-0e53f8e85dec")
+	)
+	(fp_line
+		(start -1.7 2.9)
+		(end -0.7 2.9)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "75babecd-86eb-4df4-a3a7-5c21e779eec5")
+	)
+	(fp_line
+		(start -1.2 2.4)
+		(end -1.2 3.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "68666480-7009-4986-8e2a-6028cc8e4148")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "c152226d-0992-42d1-b6e5-feb22188923d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.6 3.6)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "8910cad8-b91f-4c62-9bc8-04d87601f4c5")
+	)
+	(pad "2" smd roundrect
+		(at 3.6 3.6)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "4da70cae-0457-44b7-bab3-41fc67671780")
+	)
+	(pad "" smd roundrect
+		(at 3.6 -3.6)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "5771fd67-0a21-43ff-a776-0a51b9d1a0a6")
+	)
+	(pad "" smd roundrect
+		(at -3.6 -3.6)
+		(size 2.4 2.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "02dbdf09-4cba-4f75-ac72-4e77f13ac048")
+	)
+	(embedded_fonts no)
+)

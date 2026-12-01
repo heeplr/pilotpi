@@ -18808,7 +18808,6 @@
 		(property "Reference" "U8"
 			(at 0 -3.3 0)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "6c45dffc-3590-40ed-805b-50991f9a028e")
 			(effects
 				(font
@@ -18823,7 +18822,7 @@
 			(uuid "b6a7439d-65c8-4edd-a935-6dcf4b2e7f7a")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -18850,12 +18849,24 @@
 				)
 			)
 		)
+		(property "KiLib_Generator" "package/no_lead"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8b31b39b-9fd6-4a75-a135-5fb7e2992302")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Part" "MCP2515T-I/ML"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9619afa6-c802-4d8f-bf8d-ad8d2b271647")
+			(uuid "b7fbd360-8313-4b37-b351-27f49d7206d8")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -19187,7 +19198,7 @@
 			(uuid "83315346-db31-4d9e-a67b-4f6d36a02f67")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -19425,9 +19436,9 @@
 			(size 2.5 2.5)
 			(property pad_prop_heatsink)
 			(layers "F.Cu" "F.Mask")
-			(net "unconnected-(U8-NC-Pad21)")
-			(pinfunction "NC_21")
-			(pintype "no_connect")
+			(net "GND")
+			(pinfunction "PAD_21")
+			(pintype "input")
 			(zone_connect 2)
 			(uuid "cc8f9e15-e47e-4b25-940e-e7317f38efe7")
 		)
@@ -33321,6 +33332,14 @@
 		(layer "F.Cu")
 		(net "GND")
 		(uuid "9373eacf-d873-45fb-bb9a-f251777c3a8f")
+	)
+	(segment
+		(start 136.131158 72.787409)
+		(end 136.131158 70.849909)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "986316b1-b20b-48d6-9156-25df054b78e4")
 	)
 	(segment
 		(start 150.09 64.56)

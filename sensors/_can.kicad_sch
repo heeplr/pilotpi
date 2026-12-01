@@ -1023,26 +1023,26 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -10.16 19.685 0)
+			(property "Reference" "U8"
+				(at 2.1433 22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right)
+					(justify left)
 				)
 			)
 			(property "Value" "MCP2515-xST"
-				(at 19.05 20.32 0)
+				(at 2.1433 20.32 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify right top)
+					(justify left)
 				)
 			)
 			(property "Footprint" "Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.5x2.5mm"
@@ -1069,6 +1069,17 @@
 				)
 			)
 			(property "Description" "Stand-Alone CAN Controller with SPI Interface, TSSOP-20"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Part" "MCP2515T-I/ML"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1243,7 +1254,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -20.32 90)
+					(at 2.54 -20.32 90)
 					(length 2.54)
 					(name "VSS"
 						(effects
@@ -1477,11 +1488,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -12.7 -2.54 0)
+				(pin input line
+					(at -1.27 -20.32 90)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "PAD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2021,6 +2031,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 114.3) (xy 109.22 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3561df0c-efa1-4edc-a062-aad1dbdac5ee")
+	)
+	(wire
+		(pts
 			(xy 215.9 115.57) (xy 215.9 120.65)
 		)
 		(stroke
@@ -2111,6 +2131,16 @@
 	)
 	(wire
 		(pts
+			(xy 113.03 114.3) (xy 113.03 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cd94b61-c651-4e8e-8819-595c2c7a6e95")
+	)
+	(wire
+		(pts
 			(xy 92.71 78.74) (xy 95.25 78.74)
 		)
 		(stroke
@@ -2128,16 +2158,6 @@
 			(type default)
 		)
 		(uuid "6edf33b2-85d6-48c8-9712-d15466d3a929")
-	)
-	(wire
-		(pts
-			(xy 110.49 114.3) (xy 110.49 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77c53201-6a9a-4c9a-92f6-268bacea77c8")
 	)
 	(wire
 		(pts
@@ -3741,7 +3761,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 110.49 121.92 0)
+		(at 113.03 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3749,9 +3769,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "75cbf2d4-103e-49e3-b0fb-76eff6eee40d")
-		(property "Reference" "#PWR087"
-			(at 110.49 128.27 0)
+		(uuid "6e5a51b4-e14d-4418-81c6-33934a20647b")
+		(property "Reference" "#PWR0114"
+			(at 113.03 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3762,7 +3782,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 110.6043 126.2444 0)
+			(at 113.1443 126.2444 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3772,7 +3792,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 110.49 121.92 0)
+			(at 113.03 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3782,7 +3802,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 110.49 121.92 0)
+			(at 113.03 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3792,7 +3812,82 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 110.49 121.92 0)
+			(at 113.03 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e655d567-8a27-4b5f-b142-2e45bf141873")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2"
+					(reference "#PWR0114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 109.22 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75cbf2d4-103e-49e3-b0fb-76eff6eee40d")
+		(property "Reference" "#PWR087"
+			(at 109.22 128.27 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 109.3343 126.2444 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 109.22 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 109.22 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 109.22 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

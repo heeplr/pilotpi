@@ -21,7 +21,7 @@ jobs:
   kicad-check:
     runs-on: ubuntu-latest
     container:
-      image: kicad/kicad:10.0
+      image: kicad/kicad:10.0.0
       options: --user root
 
     steps:

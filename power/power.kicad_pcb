@@ -6748,7 +6748,7 @@
 		(descr "X2SON 5 pin 1x1mm package, DQN0004A (Reference Datasheet: http://www.ti.com/lit/ds/sbvs193d/sbvs193d.pdf Reference part: TPS383x) [StepUp generated footprint]")
 		(tags "X2SON")
 		(property "Reference" "U4"
-			(at 0 -1.5 0)
+			(at 0 -1.5 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "65ce72c5-86fd-4e81-a6bc-52c0dbefc47d")
@@ -6760,7 +6760,7 @@
 			)
 		)
 		(property "Value" "TPS7A2033DQN"
-			(at 0 1.5 0)
+			(at 0 1.5 180)
 			(layer "F.Fab")
 			(uuid "79a28ba1-1439-4525-a01c-b565dfd6b7d5")
 			(effects
@@ -6770,7 +6770,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a20.pdf"
+		(property "Datasheet" ""
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6783,7 +6783,7 @@
 				)
 			)
 		)
-		(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, X2SON-5"
+		(property "Description" ""
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6796,29 +6796,10 @@
 				)
 			)
 		)
-		(property "Part" "TPS7A2033PDQNR"
-			(at 0 0 180)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5419c483-173e-4df9-b879-8498397f29cd")
-			(effects
-				(font
-					(size 0.5 1)
-					(thickness 0.125)
-				)
-			)
-		)
 		(property ki_fp_filters "*X2SON*1x1mm*P0.65mm*")
 		(path "/e6ebc629-c256-47d2-9aed-e87bb5d6a161")
 		(sheetname "/")
 		(sheetfile "power.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "4" "3" "2" "5" "1")
-			)
-		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6943,7 +6924,7 @@
 			(uuid "7586a3d0-7a58-497e-9780-854b775ee747")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 180)
 			(layer "F.Fab")
 			(uuid "7c4cc64b-4ab7-4136-98b0-2b8f538ece7c")
 			(effects

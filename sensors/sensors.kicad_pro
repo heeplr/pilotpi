@@ -324,6 +324,10 @@
   "erc": {
     "erc_exclusions": [
       [
+        "pin_to_pin|1295400|876300|58dd54ef-2095-4a04-a250-090092f07b5a|ec368e90-18b2-41c0-b5b3-ec70df76b6b9|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
+        "datasheet says tie to GND"
+      ],
+      [
         "pin_to_pin|1308100|863600|7d7733b3-d6e9-4470-ab58-b8f64606cdb7|f70c3454-f50f-4c8e-81b7-29dfcc70d906|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1dd2f51c-ff78-497f-a3d0-0d1fd7f5221b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1dd2f51c-ff78-497f-a3d0-0d1fd7f5221b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
         "In I2C mode used as least significant bit for I2C address."
       ],
@@ -342,6 +346,10 @@
       [
         "pin_to_pin|1371600|990600|e1985a35-6e11-4f23-a105-87a0c9c2ae77|fd8b249b-5ca7-4534-b37a-c598e858afc6|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2",
         ""
+      ],
+      [
+        "pin_to_pin|1803400|1028700|b0338b62-2963-44bc-bdcd-013aa849ace2|ec368e90-18b2-41c0-b5b3-ec70df76b6b9|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
+        "datasheet says tie to GND"
       ]
     ],
     "meta": {

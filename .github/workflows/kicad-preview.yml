@@ -40,6 +40,7 @@ jobs:
       - name: Export schematic to SVG
         run: |
           cd "${{matrix.board.name}}"
+          kicad-cli version
           kicad-cli sch export svg --output preview "${{matrix.board.name}}.kicad_sch"
 
       - name: Export board to SVG

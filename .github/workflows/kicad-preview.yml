@@ -24,6 +24,16 @@ jobs:
             title: Sensors Board
 
     steps:
+      - name: Install KiCad 3D models
+        run: |
+          if [ ! -d /usr/share/kicad/3dmodels ]; then
+            apt-get update
+            apt-get install -y --no-install-recommends kicad-packages3d
+          fi
+
+          # Set the model directory variable used by your board/footprints.
+          echo "KICAD10_3DMODEL_DIR=/usr/share/kicad/3dmodels" >> "$GITHUB_ENV"
+
       - name: Checkout repository
         uses: actions/checkout@v7
 

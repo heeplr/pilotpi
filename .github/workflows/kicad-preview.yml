@@ -27,7 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-     - name: Configure KiCad
+      - name: Configure KiCad
         run: |
           KICAD_VERSION="$(kicad-cli version | cut -d. -f1,2)"
           CONFIG_DIR="$HOME/.config/kicad/$KICAD_VERSION"

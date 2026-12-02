@@ -10,9 +10,11 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
 <br>
 
 <img src="https://raw.githubusercontent.com/heeplr/pilotpi/refs/heads/master/power/preview/power-render.jpg" alt="Power HAT rendering" width="90%">
+
 ### [Power PCB & Schematics](/power)
 
 <img src="https://raw.githubusercontent.com/heeplr/pilotpi/refs/heads/master/sensors/preview/sensors-render.jpg" alt="Sensors HAT rendering" width="90%">
+
 ### [Sensors PCB & Schematics](/sensors)
 
 <br><br><br>

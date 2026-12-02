@@ -62,7 +62,6 @@ jobs:
         run: |
           cd "${{matrix.board.name}}"
           kicad-cli pcb render --output "preview/${{matrix.board.name}}-render.jpg" --rotate -45,0,45 "${{matrix.board.name}}.kicad_pcb"
-          kicad-cli pcb export svg --output "preview/${{matrix.board.name}}-front-pcb.svg" --mode-single --fit-page-to-board --layers "F.Cu,F.Silkscreen,F.Mask,Edge.Cuts" "${{matrix.board.name}}.kicad_pcb"
 
       - name: Generate README with embedded SVGs
         run: |

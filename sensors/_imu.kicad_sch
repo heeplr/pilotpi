@@ -868,14 +868,6 @@
 		(uuid "1a1e0758-31c1-4325-af79-abc85a3e8694")
 	)
 	(no_connect
-		(at 180.34 102.87)
-		(uuid "344c5031-795f-4807-bfde-6e09c9902134")
-	)
-	(no_connect
-		(at 129.54 87.63)
-		(uuid "351e66e5-be66-41b2-81eb-2eb69a1d5abc")
-	)
-	(no_connect
 		(at 180.34 97.79)
 		(uuid "3ff1e0e9-46ef-4694-a84f-1caa4dd7f495")
 	)
@@ -949,6 +941,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 87.63) (xy 129.54 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5287fdf6-ca3b-4f7b-9b4b-63cd40d12bb9")
+	)
+	(wire
+		(pts
 			(xy 154.94 118.11) (xy 154.94 125.73)
 		)
 		(stroke
@@ -1009,6 +1011,16 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 102.87) (xy 180.34 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7f49c52-f0e4-4b34-8f4b-974babf9dfa6")
+	)
+	(wire
+		(pts
 			(xy 125.73 97.79) (xy 129.54 97.79)
 		)
 		(stroke
@@ -1016,6 +1028,26 @@
 			(type default)
 		)
 		(uuid "a8260a1d-0df0-468c-ad23-7b159593ed17")
+	)
+	(wire
+		(pts
+			(xy 184.15 125.73) (xy 184.15 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4c341ae-f7f6-437b-87d0-92eddfbb4c2f")
+	)
+	(wire
+		(pts
+			(xy 115.57 125.73) (xy 115.57 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b95dca96-74e8-4f08-b6ea-c4f991ee1730")
 	)
 	(wire
 		(pts
@@ -1413,6 +1445,81 @@
 			(project "sensors"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a"
 					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 184.15 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "74db244f-4ab4-4176-9be8-fefca53ad723")
+		(property "Reference" "#PWR0128"
+			(at 184.15 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 184.2643 130.0544 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 184.15 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 184.15 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8c2e18ea-30a7-40e6-b973-2ab63bc5e074")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a"
+					(reference "#PWR0128")
 					(unit 1)
 				)
 			)
@@ -2339,6 +2446,81 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 115.57 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ed249182-9b88-47a4-88a3-7a81eeb88277")
+		(property "Reference" "#PWR0129"
+			(at 115.57 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 115.6843 130.0544 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 115.57 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 115.57 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3c872621-d0ba-4df6-abcc-e5a8124fd32b")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a"
+					(reference "#PWR0129")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 214.63 97.79 0)
 		(unit 1)
@@ -2360,7 +2542,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF (105) 10% 50V"
+		(property "Value" "2.2uF (225) 10% 16V"
 			(at 209.296 106.172 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2404,7 +2586,7 @@
 				)
 			)
 		)
-		(property "Part" "CL10A105KB8NNNC"
+		(property "Part" "CL10B225KO8NNNC"
 			(at 214.63 97.79 0)
 			(hide yes)
 			(show_name no)

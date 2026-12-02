@@ -11,9 +11,9 @@ on:
 jobs:
   kicad-preview:
     runs-on: ubuntu-latest
-
-    permissions:
-        contents: read
+    container:
+      image: kicad/kicad:10.0
+      options: --user root
 
     strategy:
       matrix:
@@ -27,11 +27,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install KiCAD
+     - name: Configure KiCad
         run: |
-          sudo add-apt-repository --yes ppa:kicad/kicad-10.0-releases
-          sudo apt-get update
-          sudo apt-get install --yes kicad
+          KICAD_VERSION="$(kicad-cli version | cut -d. -f1,2)"
+          CONFIG_DIR="$HOME/.config/kicad/$KICAD_VERSION"
+
+          mkdir -p "$CONFIG_DIR"
+          cp /usr/share/kicad/template/*-lib-table "$CONFIG_DIR/"
+
+      - name: Show KiCad version
+        run: kicad-cli version --format=about
 
       - name: Create output directory
         run: |

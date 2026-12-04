@@ -13950,7 +13950,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/datasheet/lcsc_datasheet_2407251001_Nexperia-PESD2CANFD24V-TR_C552486.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pub_link/Collateral/NUP2105L-D.PDF"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13961,7 +13961,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual line CAN bus ESD protection, 24 V, 6 pF, SOT-23"
+		(property "Description" "Dual Line CAN Bus Protector, 24Vrwm"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)

@@ -3046,6 +3046,7 @@
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
 		(at 110.49 109.22 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3055,7 +3056,7 @@
 		(dnp no)
 		(uuid "393578e1-a4dc-437a-aaa1-d9fae4d7dcbb")
 		(property "Reference" "JP_I2C_PWR_6"
-			(at 114.046 107.696 90)
+			(at 114.046 110.744 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3066,7 +3067,7 @@
 			)
 		)
 		(property "Value" "5V_OR_3V3"
-			(at 114.046 105.156 90)
+			(at 114.046 113.284 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3321,6 +3322,7 @@
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
 		(at 110.49 91.44 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3330,7 +3332,7 @@
 		(dnp no)
 		(uuid "415430fc-19cb-4438-8eee-2a5c17e5725f")
 		(property "Reference" "JP_I2C_PWR_5"
-			(at 114.046 89.916 90)
+			(at 114.046 92.964 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3341,7 +3343,7 @@
 			)
 		)
 		(property "Value" "5V_OR_3V3"
-			(at 114.046 87.376 90)
+			(at 114.046 95.504 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3416,6 +3418,7 @@
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
 		(at 110.49 55.88 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3425,7 +3428,7 @@
 		(dnp no)
 		(uuid "42a234e6-7f89-4c96-bd26-842497e57bd5")
 		(property "Reference" "JP_I2C_PWR_3"
-			(at 114.046 54.356 90)
+			(at 114.046 57.404 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3436,7 +3439,7 @@
 			)
 		)
 		(property "Value" "5V_OR_3V3"
-			(at 114.046 51.816 90)
+			(at 114.046 59.944 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4293,6 +4296,7 @@
 	(symbol
 		(lib_id "Jumper:SolderJumper_3_Bridged12")
 		(at 110.49 73.66 90)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4302,7 +4306,7 @@
 		(dnp no)
 		(uuid "d56c3b8c-a7c4-458e-a2b5-7ec07a33666b")
 		(property "Reference" "JP_I2C_PWR_4"
-			(at 114.046 72.136 90)
+			(at 114.046 75.184 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4313,7 +4317,7 @@
 			)
 		)
 		(property "Value" "5V_OR_3V3"
-			(at 114.046 69.596 90)
+			(at 114.046 77.724 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

@@ -69,29 +69,29 @@
 				(type "prepreg")
 				(thickness 0.1)
 				(material "FR4")
-				(epsilon_r 4.1)
+				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
 			(layer "In1.Cu"
 				(type "copper")
-				(thickness 0.0175)
+				(thickness 0.035)
 			)
 			(layer "dielectric 2"
 				(type "core")
-				(thickness 1.265)
+				(thickness 1.24)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
 			(layer "In2.Cu"
 				(type "copper")
-				(thickness 0.0175)
+				(thickness 0.035)
 			)
 			(layer "dielectric 3"
 				(type "prepreg")
 				(thickness 0.1)
 				(material "FR4")
-				(epsilon_r 4.1)
+				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
 			(layer "B.Cu"
@@ -3421,10 +3421,10 @@
 			(layer "F.CrtYd")
 			(uuid "ed188952-2704-4c35-ab81-4db65caac040")
 		)
-		(fp_text user "3V3"
-			(at -1.38 -1.69933 0)
+		(fp_text user "5V"
+			(at -1.74 -1.672471 0)
 			(layer "F.SilkS")
-			(uuid "b6b28dc6-f617-467e-8841-d7a0a98c8db8")
+			(uuid "e5078bea-1c2a-4a7d-a117-3fcac3326317")
 			(effects
 				(font
 					(size 0.75 0.75)
@@ -3432,10 +3432,10 @@
 				)
 			)
 		)
-		(fp_text user "5V"
-			(at 1.6 -1.672471 0)
+		(fp_text user "3V3"
+			(at 1.24 -1.69933 0)
 			(layer "F.SilkS")
-			(uuid "e5078bea-1c2a-4a7d-a117-3fcac3326317")
+			(uuid "b6b28dc6-f617-467e-8841-d7a0a98c8db8")
 			(effects
 				(font
 					(size 0.75 0.75)
@@ -11332,10 +11332,10 @@
 			(layer "F.CrtYd")
 			(uuid "609a1971-65f7-4c66-9ed5-b31896006470")
 		)
-		(fp_text user "3V3"
-			(at -1.521216 -1.744434 0)
+		(fp_text user "5V"
+			(at -1.886568 -1.73 0)
 			(layer "F.SilkS")
-			(uuid "ead19aa0-b005-45e4-8840-0ebbf4dc6784")
+			(uuid "8f043e2e-0215-4c63-ac32-4a9392b17b95")
 			(effects
 				(font
 					(size 0.75 0.75)
@@ -11343,10 +11343,10 @@
 				)
 			)
 		)
-		(fp_text user "5V"
-			(at 1.766568 -1.73 0)
+		(fp_text user "3V3"
+			(at 1.401216 -1.744434 0)
 			(layer "F.SilkS")
-			(uuid "8f043e2e-0215-4c63-ac32-4a9392b17b95")
+			(uuid "ead19aa0-b005-45e4-8840-0ebbf4dc6784")
 			(effects
 				(font
 					(size 0.75 0.75)
@@ -19969,10 +19969,10 @@
 			(layer "B.CrtYd")
 			(uuid "0296e452-21b0-408a-99f4-86d8ac776aa6")
 		)
-		(fp_text user "3V3"
-			(at -1.41 2.82 90)
+		(fp_text user "5V"
+			(at -1.41 2.26 90)
 			(layer "B.SilkS")
-			(uuid "8150b63b-2a44-4510-98d4-180f1df9760f")
+			(uuid "7fc6381a-5c50-4071-9212-7c6343f932eb")
 			(effects
 				(font
 					(size 1 1)
@@ -19981,10 +19981,10 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "5V"
-			(at 1.51 2.26 90)
+		(fp_text user "3V3"
+			(at 1.51 2.82 90)
 			(layer "B.SilkS")
-			(uuid "7fc6381a-5c50-4071-9212-7c6343f932eb")
+			(uuid "8150b63b-2a44-4510-98d4-180f1df9760f")
 			(effects
 				(font
 					(size 1 1)
@@ -21400,10 +21400,10 @@
 			(layer "B.CrtYd")
 			(uuid "92b103b3-5cb1-48b0-bddb-0dda88739d35")
 		)
-		(fp_text user "3V3"
-			(at -1.395085 -2.520168 90)
+		(fp_text user "5V"
+			(at -1.40345 -2.174952 90)
 			(layer "B.SilkS")
-			(uuid "e8353964-a8c9-4ac5-8131-7cef161d436d")
+			(uuid "442745eb-fdff-4b71-beda-147f2613827b")
 			(effects
 				(font
 					(size 1 1)
@@ -21412,10 +21412,10 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "5V"
-			(at 1.51362 -2.174952 90)
+		(fp_text user "3V3"
+			(at 1.505255 -2.520168 90)
 			(layer "B.SilkS")
-			(uuid "442745eb-fdff-4b71-beda-147f2613827b")
+			(uuid "e8353964-a8c9-4ac5-8131-7cef161d436d")
 			(effects
 				(font
 					(size 1 1)

@@ -8489,7 +8489,7 @@
 		)
 		(uuid "00fdf2a3-3756-4152-a014-44494f5fadaf")
 	)
-	(label "PWM0"
+	(label "PWM1"
 		(at 354.33 67.31 0)
 		(effects
 			(font
@@ -8499,7 +8499,7 @@
 		)
 		(uuid "031f5073-52e3-4106-8274-3619d16de6bb")
 	)
-	(label "PWM13"
+	(label "PWM14"
 		(at 354.33 34.29 0)
 		(effects
 			(font
@@ -8529,7 +8529,7 @@
 		)
 		(uuid "0bec16b3-1718-4967-abb5-89274b1e4c31")
 	)
-	(label "PWM5"
+	(label "PWM6"
 		(at 354.33 54.61 0)
 		(effects
 			(font
@@ -8539,7 +8539,7 @@
 		)
 		(uuid "0f9a4d60-f3e5-4181-b76c-9921908ee17d")
 	)
-	(label "PWM6"
+	(label "PWM7"
 		(at 382.27 107.95 0)
 		(effects
 			(font
@@ -8609,7 +8609,7 @@
 		)
 		(uuid "29d046c2-f681-4254-89b3-1ec3aa495433")
 	)
-	(label "PWM14"
+	(label "PWM15"
 		(at 382.27 31.75 0)
 		(effects
 			(font
@@ -8619,7 +8619,7 @@
 		)
 		(uuid "2bd4e1a4-0db4-4073-a9cc-7b25696681b7")
 	)
-	(label "PWM12"
+	(label "PWM13"
 		(at 382.27 36.83 0)
 		(effects
 			(font
@@ -8709,7 +8709,7 @@
 		)
 		(uuid "3a65b83c-4af2-499f-bd7c-ba7174329464")
 	)
-	(label "PWM11"
+	(label "PWM12"
 		(at 382.27 39.37 0)
 		(effects
 			(font
@@ -8719,7 +8719,7 @@
 		)
 		(uuid "3a961666-be3c-4286-b9b6-03c5f06758ee")
 	)
-	(label "PWM3"
+	(label "PWM4"
 		(at 382.27 115.57 0)
 		(effects
 			(font
@@ -8729,7 +8729,7 @@
 		)
 		(uuid "3fe21113-1343-4f28-89a7-1b3cb522e6af")
 	)
-	(label "PWM7"
+	(label "PWM8"
 		(at 354.33 49.53 0)
 		(effects
 			(font
@@ -8769,7 +8769,7 @@
 		)
 		(uuid "5069ddbc-357e-4355-aaa5-a8f551963b7a")
 	)
-	(label "PWM9"
+	(label "PWM10"
 		(at 354.33 44.45 0)
 		(effects
 			(font
@@ -8849,7 +8849,7 @@
 		)
 		(uuid "6638ca0d-5409-4e89-aef0-b0f245a25578")
 	)
-	(label "PWM4"
+	(label "PWM5"
 		(at 354.33 57.15 0)
 		(effects
 			(font
@@ -8869,7 +8869,7 @@
 		)
 		(uuid "6a63dbe8-50e2-4ffb-a55f-e0df0f695e9b")
 	)
-	(label "PWM8"
+	(label "PWM9"
 		(at 354.33 46.99 0)
 		(effects
 			(font
@@ -8889,7 +8889,7 @@
 		)
 		(uuid "71c82f54-29a4-480c-9c3f-520c0bcd33f5")
 	)
-	(label "PWM15"
+	(label "PWM16"
 		(at 382.27 29.21 0)
 		(effects
 			(font
@@ -8899,7 +8899,7 @@
 		)
 		(uuid "755db709-3e3e-491e-a288-0677a68c4177")
 	)
-	(label "PWM6"
+	(label "PWM7"
 		(at 354.33 52.07 0)
 		(effects
 			(font
@@ -8989,7 +8989,7 @@
 		)
 		(uuid "9316d4cc-792f-4eb9-8a8b-1201587737ed")
 	)
-	(label "PWM5"
+	(label "PWM6"
 		(at 382.27 110.49 0)
 		(effects
 			(font
@@ -8999,7 +8999,7 @@
 		)
 		(uuid "9c48d661-4160-437a-9f93-b3ad643e8934")
 	)
-	(label "PWM7"
+	(label "PWM8"
 		(at 382.27 105.41 0)
 		(effects
 			(font
@@ -9029,7 +9029,7 @@
 		)
 		(uuid "a1cb0f9a-5b27-4e0e-bc79-c6e0ff4c58f7")
 	)
-	(label "PWM2"
+	(label "PWM3"
 		(at 354.33 62.23 0)
 		(effects
 			(font
@@ -9059,7 +9059,7 @@
 		)
 		(uuid "a9ed66d3-a7fc-4839-b265-b9a21ee7fc85")
 	)
-	(label "PWM11"
+	(label "PWM12"
 		(at 354.33 39.37 0)
 		(effects
 			(font
@@ -9109,7 +9109,7 @@
 		)
 		(uuid "be4b9f73-f8d2-4c28-9237-5d7e964636fa")
 	)
-	(label "PWM0"
+	(label "PWM1"
 		(at 382.27 123.19 0)
 		(effects
 			(font
@@ -9119,7 +9119,7 @@
 		)
 		(uuid "c16ee6e8-b0df-463b-a6b9-84e607b7a186")
 	)
-	(label "PWM1"
+	(label "PWM2"
 		(at 382.27 120.65 0)
 		(effects
 			(font
@@ -9129,7 +9129,7 @@
 		)
 		(uuid "c2a7bc5c-ebfa-400c-8d8e-03adb2987ab6")
 	)
-	(label "PWM12"
+	(label "PWM13"
 		(at 354.33 36.83 0)
 		(effects
 			(font
@@ -9139,7 +9139,7 @@
 		)
 		(uuid "c5b3b035-bd5f-416e-baae-0ae8710ab5d3")
 	)
-	(label "PWM10"
+	(label "PWM11"
 		(at 354.33 41.91 0)
 		(effects
 			(font
@@ -9159,7 +9159,7 @@
 		)
 		(uuid "cceacfb1-49b0-4ace-b7d2-18fcb5af7140")
 	)
-	(label "PWM1"
+	(label "PWM2"
 		(at 354.33 64.77 0)
 		(effects
 			(font
@@ -9179,7 +9179,7 @@
 		)
 		(uuid "cf6f0a73-01fc-4bd3-9c33-1722a576378e")
 	)
-	(label "PWM3"
+	(label "PWM4"
 		(at 354.33 59.69 0)
 		(effects
 			(font
@@ -9189,7 +9189,7 @@
 		)
 		(uuid "d3e7cd1c-f0b2-4170-a4eb-3c799dd1f9d1")
 	)
-	(label "PWM10"
+	(label "PWM11"
 		(at 382.27 41.91 0)
 		(effects
 			(font
@@ -9199,7 +9199,7 @@
 		)
 		(uuid "d43f5735-caf9-4c2f-bc6d-846fff2e31e4")
 	)
-	(label "PWM15"
+	(label "PWM16"
 		(at 354.33 29.21 0)
 		(effects
 			(font
@@ -9209,7 +9209,7 @@
 		)
 		(uuid "d4de1859-7bb2-4c2c-bd87-023d1cb9e0cc")
 	)
-	(label "PWM9"
+	(label "PWM10"
 		(at 382.27 44.45 0)
 		(effects
 			(font
@@ -9219,7 +9219,7 @@
 		)
 		(uuid "d833a0d8-9527-4870-8cb4-f68001ee4a07")
 	)
-	(label "PWM14"
+	(label "PWM15"
 		(at 354.33 31.75 0)
 		(effects
 			(font
@@ -9229,7 +9229,7 @@
 		)
 		(uuid "ddbd1fe1-8097-4453-a685-641d82d564b4")
 	)
-	(label "PWM4"
+	(label "PWM5"
 		(at 382.27 113.03 0)
 		(effects
 			(font
@@ -9249,7 +9249,7 @@
 		)
 		(uuid "e01380a1-d0cc-4e75-837e-f79386ab2f27")
 	)
-	(label "PWM8"
+	(label "PWM9"
 		(at 382.27 46.99 0)
 		(effects
 			(font
@@ -9289,7 +9289,7 @@
 		)
 		(uuid "e5c5062a-bb4a-4903-a80a-6697470defab")
 	)
-	(label "PWM13"
+	(label "PWM14"
 		(at 382.27 34.29 0)
 		(effects
 			(font
@@ -9299,7 +9299,7 @@
 		)
 		(uuid "e77173e2-b93c-4883-bde6-132fdf3b5cb7")
 	)
-	(label "PWM[15..0]"
+	(label "PWM[16..1]"
 		(at 372.11 69.85 0)
 		(effects
 			(font
@@ -9339,7 +9339,7 @@
 		)
 		(uuid "f9b80c2b-5447-4c6b-b35d-cb6b75fa7978")
 	)
-	(label "PWM2"
+	(label "PWM3"
 		(at 382.27 118.11 0)
 		(effects
 			(font

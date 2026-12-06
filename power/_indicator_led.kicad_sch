@@ -1431,12 +1431,6 @@
 		(color 0 0 0 0)
 		(uuid "5b445bcd-4d18-4c30-b040-6d6253bb70a2")
 	)
-	(junction
-		(at 115.57 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d2566117-e4d5-4ade-b5e2-3a97d1d70218")
-	)
 	(no_connect
 		(at 157.48 86.36)
 		(uuid "912925f1-dae7-40e6-bef8-daee197b53ab")
@@ -1450,16 +1444,6 @@
 			(type default)
 		)
 		(uuid "023a3991-81d7-4ae9-bc35-10cf4870f986")
-	)
-	(wire
-		(pts
-			(xy 115.57 83.82) (xy 132.08 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18d9f4be-d70c-4dca-92b9-1851af802e81")
 	)
 	(wire
 		(pts
@@ -1503,16 +1487,6 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 83.82) (xy 115.57 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3b988bcd-fb05-4efe-a502-466781afb25b")
-	)
-	(wire
-		(pts
 			(xy 115.57 73.66) (xy 132.08 73.66)
 		)
 		(stroke
@@ -1533,7 +1507,7 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 83.82) (xy 115.57 81.28)
+			(xy 115.57 81.28) (xy 115.57 106.68)
 		)
 		(stroke
 			(width 0)
@@ -1683,6 +1657,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 83.82) (xy 127 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce0ed27b-5fed-4856-9947-da49e0be231d")
+	)
+	(wire
+		(pts
 			(xy 132.08 76.2) (xy 115.57 76.2)
 		)
 		(stroke
@@ -1700,6 +1684,16 @@
 			(type default)
 		)
 		(uuid "dbd43720-8f0a-4e19-a58a-befc17e71fa9")
+	)
+	(wire
+		(pts
+			(xy 132.08 83.82) (xy 127 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd40b47f-0c4c-4016-a216-780416f6a8be")
 	)
 	(wire
 		(pts
@@ -2048,6 +2042,81 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1022c177-be43-48bf-88e9-ad03f62ee292"
 					(reference "#PWR0103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 127 88.9 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "67b07717-5246-4017-8e75-4c8204777ae2")
+		(property "Reference" "#PWR0118"
+			(at 127 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 115.9383 49.0156 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 124.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 127 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a7757bb5-a0e7-43d9-9c14-c72068c22895")
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1022c177-be43-48bf-88e9-ad03f62ee292"
+					(reference "#PWR0118")
 					(unit 1)
 				)
 			)

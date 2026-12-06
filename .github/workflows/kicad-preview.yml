@@ -71,7 +71,8 @@ jobs:
       - name: Export board rendering to JPEG
         run: |
           cd "${{matrix.board.name}}"
-          kicad-cli pcb render --output "preview/${{matrix.board.name}}-render.jpg" --rotate -45,0,45 "${{matrix.board.name}}.kicad_pcb"
+          kicad-cli pcb render --preset classic --output "preview/${{matrix.board.name}}-render.jpg" --rotate -45,0,45 "${{matrix.board.name}}.kicad_pcb"
+          kicad-cli pcb render --preset classic --output "preview/${{matrix.board.name}}-render-bottom.jpg" --rotate 45,180,-45 "${{matrix.board.name}}.kicad_pcb"
 
       - name: Generate README with embedded SVGs
         run: |

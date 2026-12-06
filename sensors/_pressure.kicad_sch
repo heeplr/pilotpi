@@ -674,10 +674,6 @@
 		(color 0 0 0 0)
 		(uuid "bda0af98-a4ae-4987-8ac8-f56bc8cf7c0f")
 	)
-	(no_connect
-		(at 130.81 93.98)
-		(uuid "9f11d857-fa05-4e1a-9978-86f20dd862ea")
-	)
 	(wire
 		(pts
 			(xy 139.7 77.47) (xy 140.97 77.47)
@@ -707,6 +703,16 @@
 			(type default)
 		)
 		(uuid "422771bf-2668-4762-b515-1c4300172c5a")
+	)
+	(wire
+		(pts
+			(xy 130.81 93.98) (xy 119.38 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d2cb456-054c-43b1-bfae-cbef8527a2ac")
 	)
 	(wire
 		(pts
@@ -757,6 +763,16 @@
 			(type default)
 		)
 		(uuid "97bc30ec-f481-4607-9a99-4fbd4a711ec7")
+	)
+	(wire
+		(pts
+			(xy 119.38 66.04) (xy 119.38 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b11d2039-6aa8-4862-8342-e9e7a11b3c17")
 	)
 	(wire
 		(pts
@@ -1239,6 +1255,81 @@
 			(project "sensors"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1dd2f51c-ff78-497f-a3d0-0d1fd7f5221b"
 					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3.3V")
+		(at 119.38 66.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5ec27679-0e62-419e-b8bc-199b8e16ee9b")
+		(property "Reference" "#PWR060"
+			(at 119.38 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 119.7483 61.7156 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 119.38 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 119.38 66.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3.3V\""
+			(at 119.38 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed4c6d25-0f02-489f-afee-c197d5ab5840")
+		)
+		(instances
+			(project "sensors"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/1dd2f51c-ff78-497f-a3d0-0d1fd7f5221b"
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)

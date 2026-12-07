@@ -1644,17 +1644,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "SC16IS752@14.7456MHz dual UART on SPI1 CE0\nIRQ = GPIO4\nChannel A = ttySC0 (J5 GPS or RS485)\nChannel B = ttySC1 (J6 radio).\nTX/RX activity LEDs light on low bits"
-		(exclude_from_sim no)
-		(at 130.048 171.196 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "4deee6a9-9147-4336-a228-c008a3d05fbc")
-	)
 	(junction
 		(at 281.94 69.85)
 		(diameter 0)
@@ -3550,7 +3539,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 327.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -3594,7 +3583,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "NCD0805R1"
 			(at 327.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -4547,7 +4536,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 271.78 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -4591,7 +4580,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "NCD0805R1"
 			(at 271.78 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5027,7 +5016,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 345.44 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5071,7 +5060,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603G"
+		(property "Part" "KT-0805G"
 			(at 345.44 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5539,7 +5528,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
 			(at 289.56 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -5583,7 +5572,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603G"
+		(property "Part" "KT-0805G"
 			(at 289.56 96.52 0)
 			(hide yes)
 			(show_name no)

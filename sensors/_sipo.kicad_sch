@@ -945,6 +945,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "SIPO on dedicated GPIOs: DAT = GPIO24, CLK = GPIO23, STR (latch) = GPIO22.\nLinux: spi-gpio (sck=GPIO23, mosi=GPIO24, cs=GPIO22, no MISO) + gpio-74x164 (latch on CS deassert) -> 8 GPIOs.\nDShot experiments: Pi 4 SMI data lines SD16/SD15/SD14 (latch is a data bit, not the SMI strobe); Pi 5 RP1 PIO.\nOutputs are undefined after power-up until the first latch (/OE tied low)."
+		(exclude_from_sim no)
+		(at 76.2 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f91241bd-3e0c-4926-9e1b-78ccf9ef74cd")
+	)
 	(no_connect
 		(at 152.4 113.03)
 		(uuid "73107d0c-61e8-4b3b-801a-7ac71555c2cd")

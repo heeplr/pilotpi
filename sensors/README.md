@@ -5,6 +5,7 @@
 ![sensors](./preview/sensors.svg)
 ![Vref](./preview/sensors-Vref.svg)
 ![UART](./preview/sensors-UART.svg)
+![SIPO (Seite 11)](./preview/sensors-SIPO%20%28Seite%2011%29.svg)
 ![RS485](./preview/sensors-RS485.svg)
 ![RC inverter](./preview/sensors-RC%20inverter.svg)
 ![Pressure](./preview/sensors-Pressure.svg)

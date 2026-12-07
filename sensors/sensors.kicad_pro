@@ -835,7 +835,7 @@
           "group_by": true,
           "label": "Value",
           "name": "Value",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
@@ -847,13 +847,13 @@
           "group_by": false,
           "label": "Footprint",
           "name": "Footprint",
-          "show": true
+          "show": false
         },
         {
           "group_by": false,
           "label": "Datasheet",
           "name": "Datasheet",
-          "show": false
+          "show": true
         },
         {
           "group_by": false,
@@ -936,7 +936,7 @@
       ],
       "filter_string": "",
       "group_symbols": true,
-      "include_excluded_from_bom": false,
+      "include_excluded_from_bom": true,
       "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
@@ -1009,7 +1009,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "#PWR119,D7",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -1055,7 +1055,7 @@
     ],
     [
       "bd0a6587-e635-43b1-8efe-9a5bf011fa36",
-      "DShot"
+      "SIPO (Seite 11)"
     ],
     [
       "1f34d345-dfef-4499-b9fc-3fc6a0420831",

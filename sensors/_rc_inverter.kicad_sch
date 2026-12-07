@@ -1826,7 +1826,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470Ω ±1%"
+		(property "Value" "390Ω ±1%"
 			(at 159.512 84.836 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1870,7 +1870,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF4700TCE"
+		(property "Part" "0402WGF3900TCE"
 			(at 162.56 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2649,7 +2649,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TX_RED"
+		(property "Value" "RCIN_YELLOW"
 			(at 169.672 89.916 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2704,7 +2704,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "NCD0603Y2"
 			(at 162.56 85.09 0)
 			(hide yes)
 			(show_name no)

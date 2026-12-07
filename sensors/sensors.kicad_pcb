@@ -7282,7 +7282,7 @@
 				)
 			)
 		)
-		(property "Value" "470Ω ±1%"
+		(property "Value" "390Ω ±1%"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "fa72fa23-f518-4b22-b5b1-50601ebb1e4f")
@@ -7315,7 +7315,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF4700TCE"
+		(property "Part" "0402WGF3900TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14694,7 +14694,7 @@
 				)
 			)
 		)
-		(property "Value" "TX_RED"
+		(property "Value" "RCIN_YELLOW"
 			(at 0.007499 -1.203463 90)
 			(layer "F.Fab")
 			(uuid "e2b42a89-1e97-4519-b59a-22ea7672b411")
@@ -14742,7 +14742,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "NCD0603Y2"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

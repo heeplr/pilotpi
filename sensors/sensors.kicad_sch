@@ -15921,7 +15921,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "bd0a6587-e635-43b1-8efe-9a5bf011fa36")
-		(property "Sheetname" "DShot"
+		(property "Sheetname" "SIPO (Seite 11)"
 			(at 267.97 213.9184 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15932,7 +15932,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "_dshot.kicad_sch"
+		(property "Sheetfile" "_sipo.kicad_sch"
 			(at 267.97 238.0746 0)
 			(show_name no)
 			(do_not_autoplace no)

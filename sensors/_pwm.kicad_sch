@@ -1476,6 +1476,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "PCA9685 at I2C1 0x40 (A0-A5 = GND), OE tied low.\nExternal 24.576MHz clock (R12 holds EXTCLK low until Y2 runs).\n220R series resistors on all outputs."
+		(exclude_from_sim no)
+		(at 121.92 46.99 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "ffa2a22a-6964-4dd2-bbd5-0cc509a0455c")
+	)
 	(junction
 		(at 184.15 80.01)
 		(diameter 0)

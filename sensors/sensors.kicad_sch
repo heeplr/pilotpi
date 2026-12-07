@@ -4913,17 +4913,6 @@
 		)
 		(uuid "050d84c4-eab2-4922-9c23-926fc976bebf")
 	)
-	(text "Additional pin functions:\nhttps://pinout.xyz/"
-		(exclude_from_sim no)
-		(at 301.498 258.572 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36e2c557-2c2a-4fba-9b6f-1167ab8ec281")
-	)
 	(text "Voltage divider (0.6) to scale 5V to 3V and limit current"
 		(exclude_from_sim no)
 		(at 143.256 105.918 0)

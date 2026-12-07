@@ -1272,15 +1272,16 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Use XOR Gate as programmable inverter.\nIf Pin 2 = HIGH -> invert\nIf Pin 2 = LOW  -> pass through"
+	(text "XOR gate as programmable inverter (JP_INVERT_RX):\nPin 2 low (JP to GND, default) -> pass-through (CRSF, ELRS)\nPin 2 high (JP to 3V3) -> invert (SBUS)"
 		(exclude_from_sim no)
-		(at 69.85 95.25 0)
+		(at 113.03 125.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left top)
 		)
-		(uuid "66e3d5e9-5472-4fc6-bcff-6ff7f6a77a31")
+		(uuid "c1ba8ac4-92d1-4294-bdec-ab6158650e10")
 	)
 	(junction
 		(at 129.54 91.44)

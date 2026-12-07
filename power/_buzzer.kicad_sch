@@ -1289,6 +1289,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "Magnetic buzzer, driven by PWM0 (GPIO12) via Q2.\nR4 limits current, D3 = flyback diode,\nR6 keeps Q2 off while GPIO12 floats at boot.\nCut JP_BUZZ_PWM (main sheet) to free GPIO12."
+		(exclude_from_sim no)
+		(at 125.73 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "57950546-1d61-4793-8477-0fcbaad3bc95")
+	)
 	(junction
 		(at 153.67 77.47)
 		(diameter 0)
@@ -1704,7 +1715,7 @@
 		(dnp no)
 		(uuid "379d75b9-ca0a-461e-97e4-4fa2dae12d78")
 		(property "Reference" "R4"
-			(at 157.48 80.264 0)
+			(at 157.48 79.756 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1714,7 +1725,7 @@
 			)
 		)
 		(property "Value" "6.8Ω ±5%"
-			(at 157.48 84.836 0)
+			(at 159.258 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

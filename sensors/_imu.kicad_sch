@@ -853,6 +853,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "ICM-42605 on SPI0 CE0, interrupts unused.\nSame orientation as the old PilotPi (ArduPilot: ROTATION_PITCH_180)."
+		(exclude_from_sim no)
+		(at 120.65 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8268b978-2efe-48d9-8cbf-a05bd642f35e")
+	)
 	(junction
 		(at 152.4 74.93)
 		(diameter 0)

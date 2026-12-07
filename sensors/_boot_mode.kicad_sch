@@ -617,6 +617,17 @@
 		)
 		(uuid "973e1d73-5e58-4aca-b2eb-5fb5c5bcb180")
 	)
+	(text "SW2 -> GPIO25: ON = high (via R35), OFF = low."
+		(exclude_from_sim no)
+		(at 116.84 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a070b746-96e8-4e35-8cb7-16175a8c7ca3")
+	)
 	(wire
 		(pts
 			(xy 135.89 92.71) (xy 137.16 92.71)

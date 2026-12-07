@@ -662,6 +662,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "SPA06-003 at I2C1 0x77 (SDO high; CSB high = I2C).\nArduPilot driver: SPL06."
+		(exclude_from_sim no)
+		(at 85.09 105.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "0fba0e81-1ad6-43bf-862a-e40b24535a35")
+	)
 	(junction
 		(at 140.97 102.87)
 		(diameter 0)

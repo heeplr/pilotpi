@@ -1644,6 +1644,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "SC16IS752@14.7456MHz dual UART on SPI1 CE0\nIRQ = GPIO4\nChannel A = ttySC0 (J5 GPS or RS485)\nChannel B = ttySC1 (J6 radio).\nTX/RX activity LEDs light on low bits"
+		(exclude_from_sim no)
+		(at 130.048 171.196 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4deee6a9-9147-4336-a228-c008a3d05fbc")
+	)
 	(junction
 		(at 281.94 69.85)
 		(diameter 0)

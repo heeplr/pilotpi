@@ -814,6 +814,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "MMC5983MA at I2C1 0x30 (CS high = I2C)."
+		(exclude_from_sim no)
+		(at 68.58 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "aee08284-33f0-4313-bd4e-60167e90b053")
+	)
 	(text "VDDIO for\nI2C mode"
 		(exclude_from_sim no)
 		(at 92.202 97.536 0)

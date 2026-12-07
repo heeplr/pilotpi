@@ -838,7 +838,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "100nF to provide low impedance source \nfor ADC sampling cap and filter @ ~265Hz"
+	(text "ADS1115 at I2C1 0x48 (ADDR = GND)\n100nF: low-impedance source for the ADC sampling cap + RC filter:\n~265Hz on 10k/15k inputs, ~900Hz on battery input (2k/15k divider)"
 		(exclude_from_sim no)
 		(at 54.864 135.636 0)
 		(effects

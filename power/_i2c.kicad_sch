@@ -1698,6 +1698,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "TCA9517A I2C buffer:\nA side: Pi I2C0. B side: external connectors, pull-ups to 3.3V.\nB side is 5.5V tolerant: external 5V pull-ups can't reach the Pi.\nJP_I2C_PWR_x only select the connector supply pin (5V default)."
+		(exclude_from_sim no)
+		(at 188.214 99.314 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "6b727ab1-36cb-4b6b-a8c1-2197df02d7f2")
+	)
 	(junction
 		(at 135.89 93.98)
 		(diameter 0)

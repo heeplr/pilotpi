@@ -1413,6 +1413,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "LP5562 at I2C0 0x32 (ADDR_SEL1 = 1, ADDR_SEL0 = 0),\nnot the default 0x30, to avoid compasses at 0x30.\nInternal clock (CLK_32K = GND)."
+		(exclude_from_sim no)
+		(at 114.3 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "057a7f13-a846-4914-8523-95ddd71732b1")
+	)
 	(junction
 		(at 187.96 81.28)
 		(diameter 0)

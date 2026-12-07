@@ -1659,7 +1659,18 @@
 		)
 		(uuid "444174cb-42ed-4881-9809-bcad25933386")
 	)
-	(text "(under voltage lockout) to prevent reverse currents that cause \nbrown out on the Pi when disconnecting the battery.\nV_start    = 7.96V\nV_stop     = 7.16V\nHysteresis = 0.797V"
+	(text "TPS56A37, D-CAP3, 500kHz fixed (MODE = 52.3k)\n\nVIN: 3S-6S LiPo, IC max 28V\nVOUT = 0.6V * (1 + (R9+R10)/R15) = 5.10V\nIOUT max 10A (L2 Isat 13A)\nR10 49.9R: loop injection point for Bode measurement (TP FB_INJ)\nC13: feed-forward cap"
+		(exclude_from_sim no)
+		(at 106.68 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d6df4bc3-472c-4041-9a00-6241cdd21c1e")
+	)
+	(text "(under voltage lockout, EN divider R13/R14)\nBuck stops cleanly on battery disconnect or empty battery\ninstead of browning out the Pi.\nV_start = 7.96V, V_stop = 7.16V (hysteresis 0.8V)"
 		(exclude_from_sim no)
 		(at 85.598 57.404 0)
 		(effects
@@ -1669,17 +1680,6 @@
 			(justify left)
 		)
 		(uuid "f330ad1c-a89c-4f10-9ba6-b12ab6363e7b")
-	)
-	(text "Input voltage range:	24V nominal, 8V to 28V\nOutput voltage:			5.1V\nTransient response, 10A load step ΔVOUT = ±5%\nOutput ripple voltage < 50mV at CCM\nOutput current rating 10A\nOperating frequency 500kHz"
-		(exclude_from_sim no)
-		(at 178.308 174.244 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ffa72d6f-4e4e-48bc-9d8c-6c531dd30e38")
 	)
 	(junction
 		(at 251.46 83.82)
@@ -3331,10 +3331,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "5b0d7f3e-2a61-4c38-9a0e-6f1c2d8e4a25")
 		(property "Reference" "C25"
-			(at 262.89 104.1399 0)
+			(at 260.858 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3345,7 +3344,7 @@
 			)
 		)
 		(property "Value" "22uF 10% 25V X7R"
-			(at 262.89 106.6799 0)
+			(at 263.398 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4318,10 +4317,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "9c41e2b7-7d0a-4f6b-8e35-1a2b3c4d5e26")
 		(property "Reference" "C26"
-			(at 270.51 104.1399 0)
+			(at 268.478 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4332,7 +4330,7 @@
 			)
 		)
 		(property "Value" "22uF 10% 25V X7R"
-			(at 270.51 106.6799 0)
+			(at 271.018 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5341,25 +5339,25 @@
 		(dnp no)
 		(uuid "ddc4bdc4-b8c4-4a97-b30a-b66ba226b3a1")
 		(property "Reference" "C16"
-			(at 239.776 106.68 0)
+			(at 245.618 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "22uF 10% 25V X7R"
-			(at 239.776 104.14 0)
+			(at 248.158 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
@@ -5431,10 +5429,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "de3f05a7-6513-469b-8302-fe37d323d396")
 		(property "Reference" "C20"
-			(at 255.27 104.1399 0)
+			(at 253.238 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5445,7 +5442,7 @@
 			)
 		)
 		(property "Value" "22uF 10% 25V X7R"
-			(at 255.27 106.6799 0)
+			(at 255.778 103.632 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

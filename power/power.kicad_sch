@@ -5468,7 +5468,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "LED will light if output voltage is out\nof PG threshold due to overvoltage, \nundervoltage, thermal shutdown, EN shutdown,\nor during soft start"
+	(text "FAULT LED D1: lights while PG is low\n(VOUT out of range, overtemperature, EN low, soft start).\nAlso lights if +5V is fed from the Pi without battery."
 		(exclude_from_sim yes)
 		(at 128.27 133.35 0)
 		(effects
@@ -5527,17 +5527,6 @@
 		)
 		(uuid "1a91ab78-4550-4b86-b4be-ff752828136e")
 	)
-	(text "Additional pin functions:\nhttps://pinout.xyz/"
-		(exclude_from_sim no)
-		(at 302.26 259.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36e2c557-2c2a-4fba-9b6f-1167ab8ec281")
-	)
 	(text "Power LED"
 		(exclude_from_sim no)
 		(at 308.61 24.13 0)
@@ -5573,9 +5562,9 @@
 		)
 		(uuid "8f7db671-abeb-450a-b0ab-78ade3619b77")
 	)
-	(text "Reverse voltage protection 10~30V\nReverse current protection at -5V"
+	(text "Reverse polarity protection (up to -40V):\nQ3 turns on through its body diode, VGS = -VIN (clamped to -12V by D6).\nReversed battery: Q3 stays off.\nNo reverse current blocking (Q3 conducts both ways when on)."
 		(exclude_from_sim no)
-		(at 63.5 200.66 0)
+		(at 52.324 204.978 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -1203,6 +1203,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "VIN → L78L06 (6V) → REF5050: VREF = 5.000V\nfor ratiometric analog sensors (sensor board J4 pin 1 via JP1).\nMax load 10mA. Stays accurate down to VIN ≈ 7-7.5V, i.e. while the buck runs."
+		(exclude_from_sim no)
+		(at 176.53 130.048 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "c9880dc9-5375-4a39-a053-59193a2fffa5")
+	)
 	(junction
 		(at 88.9 88.9)
 		(diameter 0)

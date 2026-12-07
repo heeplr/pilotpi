@@ -16902,7 +16902,7 @@
 				)
 			)
 		)
-		(property "Value" "red"
+		(property "Value" "white"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16936,7 +16936,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "KT-0603W"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17288,7 +17288,7 @@
 				)
 			)
 		)
-		(property "Value" "200Ω ±1%"
+		(property "Value" "1KΩ ±1%"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17334,7 +17334,7 @@
 				)
 			)
 		)
-		(property "Part" "0603WAF2000T5E"
+		(property "Part" "0603WAF1001T5E"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32549,6 +32549,22 @@
 		(uuid "c405af93-94bc-49fb-b6ed-c05ee1fad4d9")
 	)
 	(segment
+		(start 166.2 73.62)
+		(end 163.5 73.62)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/PWM8")
+		(uuid "29725ff3-9875-4bc3-b74e-c778f9964d98")
+	)
+	(segment
+		(start 167.5 72.32)
+		(end 166.2 73.62)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/PWM8")
+		(uuid "6a2f82dd-695b-4531-a4ec-0e6b3c0a5429")
+	)
+	(segment
 		(start 166.2 76.16)
 		(end 163.5 76.16)
 		(width 0.2)
@@ -33253,6 +33269,22 @@
 		(uuid "fd7e020d-e0e9-4265-88d4-83965c1585ad")
 	)
 	(segment
+		(start 163.5 53.3)
+		(end 166.2 53.3)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/PWM16")
+		(uuid "3679306f-c7c6-4028-b2a8-a0de9340d29c")
+	)
+	(segment
+		(start 166.2 53.3)
+		(end 167.5 52)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/PWM16")
+		(uuid "cea370e8-a1a6-4016-85a1-e6e5764addb4")
+	)
+	(segment
 		(start 166.2 55.84)
 		(end 163.5 55.84)
 		(width 0.2)
@@ -33365,22 +33397,6 @@
 		(uuid "7c5a49e8-587e-4ea9-a5e0-f156296fb483")
 	)
 	(segment
-		(start 166.2 73.62)
-		(end 163.5 73.62)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/PWM8")
-		(uuid "29725ff3-9875-4bc3-b74e-c778f9964d98")
-	)
-	(segment
-		(start 167.5 72.32)
-		(end 166.2 73.62)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/PWM8")
-		(uuid "6a2f82dd-695b-4531-a4ec-0e6b3c0a5429")
-	)
-	(segment
 		(start 109.951375 53.93)
 		(end 111.41 53.93)
 		(width 0.6)
@@ -33443,22 +33459,6 @@
 		(layer "B.Cu")
 		(net "Net-(J14-Pin_1)")
 		(uuid "766483c0-6983-409c-a73d-fbbc80136bd7")
-	)
-	(segment
-		(start 163.5 53.3)
-		(end 166.2 53.3)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/PWM16")
-		(uuid "3679306f-c7c6-4028-b2a8-a0de9340d29c")
-	)
-	(segment
-		(start 166.2 53.3)
-		(end 167.5 52)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/PWM16")
-		(uuid "cea370e8-a1a6-4016-85a1-e6e5764addb4")
 	)
 	(zone
 		(net "/VIN")

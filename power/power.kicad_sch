@@ -10671,7 +10671,7 @@
 				)
 			)
 		)
-		(property "Value" "red"
+		(property "Value" "white"
 			(at 309.118 44.45 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10725,7 +10725,7 @@
 				)
 			)
 		)
-		(property "Part" "KT-0603R"
+		(property "Part" "KT-0603W"
 			(at 303.53 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -13291,7 +13291,7 @@
 				)
 			)
 		)
-		(property "Value" "200Ω ±1%"
+		(property "Value" "1KΩ ±1%"
 			(at 307.34 56.134 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13335,7 +13335,7 @@
 				)
 			)
 		)
-		(property "Part" "0603WAF2000T5E"
+		(property "Part" "0603WAF1001T5E"
 			(at 303.53 54.61 0)
 			(hide yes)
 			(show_name no)

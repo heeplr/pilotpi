@@ -2306,17 +2306,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "MCP2515 on SPI1 CE1, INT = GPIO6, 16MHz crystal.\nMCP2562: VDD 5V, VIO 3.3V, STBY low = always on.\nJP3: 120R termination (open by default)."
-		(exclude_from_sim no)
-		(at 58.42 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "3b0a9f49-8f52-4fb1-8e85-2afdf90238ba")
-	)
 	(junction
 		(at 185.42 81.28)
 		(diameter 0)
@@ -5156,7 +5145,7 @@
 				)
 			)
 		)
-		(property "Part" "SX3B14.7456F1010F30"
+		(property "Part" "X322516MLB4SI"
 			(at 43.18 100.33 0)
 			(hide yes)
 			(show_name no)

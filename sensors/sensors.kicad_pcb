@@ -34611,7 +34611,7 @@
 		)
 	)
 	(gr_text "on"
-		(at 124.37 94.65 0)
+		(at 125.253615 99.740703 0)
 		(layer "F.SilkS")
 		(uuid "040dbef4-802e-4bb8-ace0-6cca75f38b0f")
 		(effects
@@ -34637,7 +34637,7 @@
 		)
 	)
 	(gr_text "off"
-		(at 132.89 94.65 0)
+		(at 132.17 99.740703 0)
 		(layer "F.SilkS")
 		(uuid "0e4b83e4-6fc4-4b25-a1df-327caea7f639")
 		(effects

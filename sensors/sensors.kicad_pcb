@@ -19261,7 +19261,7 @@
 				)
 			)
 		)
-		(property "Description" "Jumper, 3-pole, both open"
+		(property "Description" "3-pole Solder Jumper, pins 1+2 closed/bridged"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19287,7 +19287,7 @@
 				)
 			)
 		)
-		(property ki_fp_filters "Jumper* TestPoint*3Pads* TestPoint*Bridge*")
+		(property ki_fp_filters "SolderJumper*Bridged12*")
 		(path "/c837d93a-56ad-4bfe-a724-29292264d71b/0403aafc-7c1a-474d-8ae4-564a94e62ec9")
 		(sheetname "/RC inverter/")
 		(sheetfile "_rc_inverter.kicad_sch")

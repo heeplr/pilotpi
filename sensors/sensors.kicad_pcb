@@ -4124,7 +4124,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF (105) 10% 50V"
+		(property "Value" "1uF (105) 10% 25V"
 			(at 0 1.16 0)
 			(layer "F.Fab")
 			(uuid "f10698dd-513c-40ff-8ed6-b7ae4a101967")
@@ -25036,7 +25036,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF (105) 10% 50V"
+		(property "Value" "1uF (105) 10% 25V"
 			(at 0 1.16 90)
 			(layer "F.Fab")
 			(uuid "768230e2-ce5f-4b60-9535-028e6fac67eb")

@@ -11532,7 +11532,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF (105) 10% 50V"
+		(property "Value" "1uF (105) 10% 25V"
 			(at 70.866 247.142 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11624,7 +11624,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF (105) 10% 50V"
+		(property "Value" "1uF (105) 10% 25V"
 			(at 125.476 247.142 90)
 			(show_name no)
 			(do_not_autoplace no)

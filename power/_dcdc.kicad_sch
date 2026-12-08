@@ -3803,7 +3803,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF 10% 35V"
+		(property "Value" "22uF 10% 50V"
 			(at 44.45 107.188 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5609,7 +5609,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "22uF 10% 35V"
+		(property "Value" "22uF 10% 50V"
 			(at 36.83 107.188 90)
 			(show_name no)
 			(do_not_autoplace no)

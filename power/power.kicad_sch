@@ -5549,7 +5549,7 @@
 		)
 		(uuid "8ba02247-8cad-435e-8a76-11cf539828d9")
 	)
-	(text "Connector for unused RPi pins"
+	(text "Connector for RPi pins"
 		(exclude_from_sim no)
 		(at 130.81 24.13 0)
 		(effects

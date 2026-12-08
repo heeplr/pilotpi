@@ -30283,7 +30283,7 @@
 				)
 			)
 		)
-		(property "Value" "1KΩ ±1%"
+		(property "Value" "10KΩ ±1%"
 			(at -1.2 2.01 0)
 			(layer "F.Fab")
 			(uuid "2d3a2e3d-8da3-4f1b-b619-99dfc2a62668")
@@ -30318,7 +30318,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1001TCE"
+		(property "Part" "0402WGF1002TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

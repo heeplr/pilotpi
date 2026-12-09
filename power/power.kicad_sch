@@ -5614,12 +5614,6 @@
 		(uuid "0053d1c2-c336-4b72-b802-a4a6738fde9d")
 	)
 	(junction
-		(at 356.87 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "01f8434f-36ca-4b49-9419-9a487f83c10a")
-	)
-	(junction
 		(at 386.08 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6889,7 +6883,7 @@
 	)
 	(wire
 		(pts
-			(xy 356.87 106.68) (xy 354.33 106.68)
+			(xy 354.33 106.68) (xy 367.03 106.68)
 		)
 		(stroke
 			(width 0)
@@ -7056,16 +7050,6 @@
 			(type default)
 		)
 		(uuid "54016910-c116-4e52-afe1-844b7daeadd5")
-	)
-	(wire
-		(pts
-			(xy 354.33 97.79) (xy 356.87 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "546e7bf9-b745-4d96-ba65-907082ad5d0b")
 	)
 	(wire
 		(pts
@@ -8179,16 +8163,6 @@
 	)
 	(wire
 		(pts
-			(xy 356.87 97.79) (xy 356.87 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c864ba28-f795-49e7-b2c8-dbf8e34a3a6a")
-	)
-	(wire
-		(pts
 			(xy 386.08 52.07) (xy 388.62 52.07)
 		)
 		(stroke
@@ -8496,16 +8470,6 @@
 			(type default)
 		)
 		(uuid "f3442821-19a0-453e-9cf0-ec1f86efb744")
-	)
-	(wire
-		(pts
-			(xy 356.87 106.68) (xy 367.03 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f347af20-9e02-404d-bc18-9cebe2595194")
 	)
 	(wire
 		(pts
@@ -11264,7 +11228,7 @@
 				)
 			)
 		)
-		(property "Value" "JP_VCC_PWM"
+		(property "Value" "JP_5V_PWM"
 			(at 344.678 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14234,93 +14198,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 349.25 97.79 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp yes)
-		(uuid "e78080a7-37cf-4b1c-90e9-76774443c390")
-		(property "Reference" "J9"
-			(at 349.504 94.742 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "JP_VCC_PWM"
-			(at 344.678 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
-			(at 349.25 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.25 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 349.25 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" ""
-			(at 349.25 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cd0c0f49-dd1b-4910-b3b1-c7e1a648a42c")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "J9")
 					(unit 1)
 				)
 			)

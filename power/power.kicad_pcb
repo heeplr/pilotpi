@@ -4376,10 +4376,10 @@
 			)
 		)
 	)
-	(footprint "Inductor_SMD:L_Coilcraft_XAL6060-XXX"
+	(footprint "pilotpi:L_Coilcraft_XAL6060-XXX"
 		(layer "F.Cu")
 		(uuid "29de78e7-a0db-4452-afb9-38ac31e8f818")
-		(at 111.060609 65.017627 90)
+		(at 111.207792 65.11655 90)
 		(descr "Inductor, Coilcraft, XAL6060-XXX, 6.56x6.76x6.1mm, (https://www.coilcraft.com/getmedia/ea51f14b-7f32-4dc6-8dfe-d4b70549040f/xal60xx.pdf)")
 		(tags "xal")
 		(property "Reference" "L2"
@@ -4465,28 +4465,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 3.39 -3.49)
-			(end 3.39 3.49)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "ad1c3d37-ffd7-4c78-b434-1479c30618d4")
-		)
-		(fp_line
-			(start -3.39 -3.49)
-			(end 3.39 -3.49)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3ea79fe7-4421-4cf2-8c1f-0c60df01cff1")
-		)
-		(fp_line
-			(start 3.39 3.49)
-			(end -3.39 3.49)
+			(start 3.39 -3.3)
+			(end 3.39 3.3)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4495,8 +4475,18 @@
 			(uuid "87bbb9ce-2354-4b33-924b-e6235276bfae")
 		)
 		(fp_line
-			(start -3.39 3.49)
-			(end -3.39 -3.49)
+			(start -3.39 -3.3)
+			(end 3.39 -3.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "ad1c3d37-ffd7-4c78-b434-1479c30618d4")
+		)
+		(fp_line
+			(start 3.39 3.3)
+			(end -3.39 3.3)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -4504,9 +4494,19 @@
 			(layer "F.SilkS")
 			(uuid "b84d8fe3-1832-4ee6-8000-4bbda110b93d")
 		)
+		(fp_line
+			(start -3.39 3.3)
+			(end -3.39 -3.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "3ea79fe7-4421-4cf2-8c1f-0c60df01cff1")
+		)
 		(fp_rect
-			(start -3.53 -3.63)
-			(end 3.53 3.63)
+			(start -3.4 -3.3)
+			(end 3.4 3.3)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -4516,8 +4516,8 @@
 			(uuid "1e4573a0-ce29-471b-9b04-40e10869fa5a")
 		)
 		(fp_rect
-			(start -3.28 -3.38)
-			(end 3.28 3.38)
+			(start -3.28 -3.2)
+			(end 3.28 3.2)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -4537,21 +4537,19 @@
 				)
 			)
 		)
-		(pad "1" smd roundrect
-			(at -2.02 0 90)
-			(size 1.43 5.5)
+		(pad "1" smd rect
+			(at -2.025 0 90)
+			(size 1.55 5.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.174825)
 			(net "/DCDC/SW")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "f63cba04-9129-4695-9237-5c0cd4268cb5")
 		)
-		(pad "2" smd roundrect
-			(at 2.02 0 90)
-			(size 1.43 5.5)
+		(pad "2" smd rect
+			(at 2.025 0 90)
+			(size 1.55 5.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(roundrect_rratio 0.174825)
 			(net "+5V")
 			(pinfunction "2_2")
 			(pintype "passive")

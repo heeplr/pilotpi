@@ -3083,7 +3083,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL6060-XXX"
+		(property "Footprint" "pilotpi:L_Coilcraft_XAL6060-XXX"
 			(at 194.31 83.82 0)
 			(hide yes)
 			(show_name no)

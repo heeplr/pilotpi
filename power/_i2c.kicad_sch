@@ -1698,7 +1698,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "TCA9517A I2C buffer:\nA side: Pi I2C0. B side: external connectors, pull-ups to 3.3V.\nB side is 5.5V tolerant: external 5V pull-ups can't reach the Pi.\nJP_I2C_PWR_x only select the connector supply pin (5V default)."
+	(text "TCA9517A I2C buffer:\nA side: Pi I2C0. \nB side: external connectors, pull-ups to 3.3V.\n\nB side is 5.5V tolerant: external 5V pull-ups can't reach the Pi.\nJP_I2C_PWR_x only select the connector supply pin (5V default).\n\nRPi: dtoverlay=i2c0 -> /dev/i2c-0 = ArduPilot I2C bus 0 (do not combine with dtparam=i2c_vc=on)\nArduPilot: keep bus 0 out of HAL_LINUX_I2C_INTERNAL_BUS_MASK so external compasses are probed"
 		(exclude_from_sim no)
 		(at 188.214 99.314 0)
 		(effects

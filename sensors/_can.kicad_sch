@@ -2094,9 +2094,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Raspberry Pi config.txt:\ndtoverlay=spi1-2cs\ndtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=6\n(MCP2518FD needs a 40/20/4 MHz clock: driven by a CMOS oscillator, OSC2 open)\nINT0/INT1 are tied low: do not use the rx_interrupt or XSTBY options"
+	(text "Raspberry Pi config.txt:\ndtoverlay=spi1-2cs,cs0_spidev=off,cs1_spidev=off\ndtoverlay=mcp251xfd,spi1-1,oscillator=40000000,interrupt=6\n\nbefore ArduPilot starts: ip link set can0 up type can bitrate 1000000 (= CAN_P1_BITRATE)\n\nArduPilot hwdef: env WITH_CAN 1, define HAL_NUM_CAN_IFACES 1\nArduPilot params: CAN_P1_DRIVER=1, CAN_D1_PROTOCOL=1 (DroneCAN)\n(MCP2518FD needs a 40/20/4 MHz clock: driven by a CMOS oscillator, OSC2 open)\nINT0/INT1 are tied low: do not use the rx_interrupt or XSTBY options"
 		(exclude_from_sim no)
-		(at 15.24 137.16 0)
+		(at 63.246 153.162 0)
 		(effects
 			(font
 				(size 1.27 1.27)

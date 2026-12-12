@@ -619,7 +619,7 @@
 	)
 	(text "SW2 -> GPIO25: ON = high (via R35), OFF = low."
 		(exclude_from_sim no)
-		(at 116.84 109.22 0)
+		(at 121.158 114.046 0)
 		(effects
 			(font
 				(size 1.27 1.27)

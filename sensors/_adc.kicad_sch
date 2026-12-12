@@ -838,9 +838,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "ADS1115 at I2C1 0x48 (ADDR = GND)\n100nF: low-impedance source for the ADC sampling cap + RC filter:\n~265Hz on 10k/15k inputs, ~900Hz on battery input (2k/15k divider)"
+	(text "ADS1115 at I2C1 0x48 (ADDR = GND)\n100nF: low-impedance source for the ADC sampling cap + RC filter:\n~265Hz on 10k/15k inputs, ~900Hz on battery input (2k/15k divider)\n\nArduPilot analog pins (ADS1115, +-4.096V): 2 = AIN0, 3 = AIN1, 4 = AIN2, 5 = AIN3\n(0/1 = AIN1-AIN3 / AIN2-AIN3 differential). J4 inputs are divided by 0.6: multiplier 1.667"
 		(exclude_from_sim no)
-		(at 54.864 135.636 0)
+		(at 58.166 145.542 0)
 		(effects
 			(font
 				(size 1.27 1.27)

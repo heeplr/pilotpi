@@ -1285,9 +1285,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "XOR gate as programmable inverter (JP_INVERT_RX):\nPin 2 low (JP to GND, default) -> pass-through (CRSF, ELRS)\nPin 2 high (JP to 3V3) -> invert (SBUS)"
+	(text "XOR gate as programmable inverter (JP_INVERT_RX):\nPin 2 low (JP to GND, default) -> pass-through (CRSF, ELRS)\nPin 2 high (JP to 3V3) -> invert (SBUS)\n\nRPi: UART0 RX (GPIO15) = /dev/ttyAMA0; Pi 4: dtoverlay=disable-bt; serial console off\nArduPilot: RC input on /dev/ttyAMA0 (SBUS 100000 8E2, inverted; CRSF/ELRS pass-through)"
 		(exclude_from_sim no)
-		(at 113.03 125.73 0)
+		(at 106.934 131.318 0)
 		(effects
 			(font
 				(size 1.27 1.27)

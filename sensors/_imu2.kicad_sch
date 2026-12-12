@@ -781,9 +781,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "BMI270 (2nd IMU, Bosch) on SPI0 CE1 (SPI 4-wire).\nPer datasheet: INT1/INT2, OCSB, OSDO do not connect;\nASDx/ASCx open (or VDDIO), never GND.\nC35 at VDD (pin 8), C36 at VDDIO (pin 5), 100nF each, placed next to the pins.\nPlace near U3 (ICM-42605); note orientation for ArduPilot."
+	(text "BMI270 (2nd IMU, Bosch) on SPI0 CE1 (SPI 4-wire).\nPer datasheet: INT1/INT2, OCSB, OSDO do not connect;\nASDx/ASCx open (or VDDIO), never GND.\n\nRPi: dtparam=spi=on -> /dev/spidev0.1\nArduPilot hwdef: LINUX_SPIDEV \"bmi270\" 0 1 SPI_MODE_3 8 SPI_CS_KERNEL 1*MHZ 10*MHZ\n                 IMU BMI270 SPI:bmi270 ROTATION_PITCH_180 (same axes as U3)"
 		(exclude_from_sim no)
-		(at 120.65 59.69 0)
+		(at 120.65 133.858 0)
 		(effects
 			(font
 				(size 1.27 1.27)

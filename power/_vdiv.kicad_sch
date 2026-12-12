@@ -267,7 +267,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Battery divider VBAT / 8.5 (R8 15k, R7 2k):\n25.2V (6S) -> 2.96V. ArduPilot BATT_VOLT_MULT = 8.5\nTo sensor board AIN0 via J5 and JP2."
+	(text "Battery divider VBAT / 8.5 (R8 15k, R7 2k):\n25.2V (6S) -> 2.96V. ArduPilot BATT_VOLT_MULT = 8.5\nTo sensor board AIN0 via J5 and JP2.\nArduPilot: BATT_MONITOR=3, BATT_VOLT_PIN=2 (ADS1115 AIN0)"
 		(exclude_from_sim no)
 		(at 114.3 115.57 0)
 		(effects

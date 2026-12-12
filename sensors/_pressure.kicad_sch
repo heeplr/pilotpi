@@ -662,9 +662,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "SPA06-003 at I2C1 0x77 (SDO high; CSB high = I2C).\nArduPilot driver: SPL06."
+	(text "SPA06-003 at I2C1 0x77 (SDO high; CSB high = I2C).\n\nArduPilot driver: SPL06.\nArduPilot hwdef: BARO SPL06 I2C:1:0x77"
 		(exclude_from_sim no)
-		(at 85.09 105.41 0)
+		(at 131.572 133.096 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -1289,7 +1289,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Magnetic buzzer, driven by PWM0 (GPIO12) via Q2.\nR4 limits current, D3 = flyback diode,\nR6 keeps Q2 off while GPIO12 floats at boot.\nCut JP_BUZZ_PWM (main sheet) to free GPIO12."
+	(text "Magnetic buzzer, driven by PWM0 (GPIO12) via Q2.\nR4 limits current, D3 = flyback diode,\nR6 keeps Q2 off while GPIO12 floats at boot.\nCut JP_BUZZ_PWM (main sheet) to free GPIO12.\n\nRPi (Pi 4): dtoverlay=pwm-2chan,pin=12,func=4,pin2=13,func2=4 -> pwmchip0/pwm0 = GPIO12\nArduPilot: tone alarm on /sys/class/pwm/pwmchip0/pwm0, NTF_BUZZ_TYPES bit 0; keep pwm0 free of servo outputs"
 		(exclude_from_sim no)
 		(at 125.73 115.57 0)
 		(effects

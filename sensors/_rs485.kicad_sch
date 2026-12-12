@@ -1522,7 +1522,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RS485 mode:        bridge RS485_EN jumper (RO -> RXA)\nRS485 termination: bridge RS485_TERM (120R termination) if this node is at a bus end\nRS485 bias:        bridge both RS485_BIAS+ and - (390R fail-safe bias) if no other node biases the bus.\n\nDE and ~{RE} follow ~{RTSA}: enable Linux RS485 mode on ttySC0 (RTS high during TX).\n\nAll open by default = plain UART on J5 (no termination/bias current).\n"
+	(text "RS485 mode:        bridge RS485_EN jumper (RO -> RXA)\nRS485 termination: bridge RS485_TERM (120R termination) if this node is at a bus end\nRS485 bias:        bridge both RS485_BIAS+ and - (390R fail-safe bias) if no other node biases the bus.\n\nDE and ~{RE} follow ~{RTSA}: enable Linux RS485 mode on ttySC0 (RTS high during TX).\n\nAll open by default = plain UART on J5 (no termination/bias current).\n\nArduPilot: SERIAL3_PROTOCOL = protocol of the RS485 device (ttySC0, see UART)"
 		(exclude_from_sim no)
 		(at 141.986 136.906 0)
 		(effects

@@ -853,9 +853,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "ICM-42605 on SPI0 CE0, interrupts unused.\nSame orientation as the old PilotPi (ArduPilot: ROTATION_PITCH_180)."
+	(text "ICM-42605 on SPI0 CE0, interrupts unused.\n\nRPi: dtparam=spi=on -> /dev/spidev0.0\nArduPilot hwdef: LINUX_SPIDEV \"icm42605\" 0 0 SPI_MODE_0 8 SPI_CS_KERNEL 1*MHZ 16*MHZ\n                 IMU Invensensev3 SPI:icm42605 ROTATION_PITCH_180"
 		(exclude_from_sim no)
-		(at 120.65 59.69 0)
+		(at 134.874 144.018 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -814,9 +814,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "MMC5983MA at I2C1 0x30 (CS high = I2C)."
+	(text "MMC5983MA at I2C1 0x30 (CS high = I2C)\n\nRPi: dtparam=i2c_arm=on,i2c_arm_baudrate=400000\nArduPilot: probed as external compass (MMC5XX3, bus 1, 0x30) with AP_COMPASS_PROBING_ENABLED;\norientation set by compass calibration (COMPASS_AUTO_ROT=2, default)"
 		(exclude_from_sim no)
-		(at 68.58 109.22 0)
+		(at 100.584 133.858 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -1644,6 +1644,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "RPi: dtoverlay=sc16is75x-spi,sc16is752,spi1-0,int_pin=4 (xtal 14.7456MHz = default)\n/dev/ttySC0 = UART A (J5 GPS / RS485), /dev/ttySC1 = UART B (J6 TELEM)\nArduPilot: --serial3 /dev/ttySC0 (SERIAL3_PROTOCOL=5 GPS),\n           --serial1 /dev/ttySC1 (SERIAL1_PROTOCOL=2 MAVLink2)"
+		(exclude_from_sim no)
+		(at 139.954 173.228 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8f6272dc-563e-496d-bf70-a3f9b442b966")
+	)
 	(junction
 		(at 281.94 69.85)
 		(diameter 0)

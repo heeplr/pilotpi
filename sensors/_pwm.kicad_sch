@@ -1476,9 +1476,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "PCA9685 at I2C1 0x40 (A0-A5 = GND), OE tied low.\nExternal 24.576MHz clock (R12 holds EXTCLK low until Y2 runs).\n220R series resistors on all outputs."
+	(text "PCA9685 at I2C1 0x40 (A0-A5 = GND), OE tied low.\nExternal 24.576MHz clock (R12 holds EXTCLK low until Y2 runs).\n220R series resistors on all outputs.\n\nArduPilot: PCA9685 on bus 1, 0x40, ext. clock 24576000 Hz, no OE GPIO -> outputs 1-16"
 		(exclude_from_sim no)
-		(at 121.92 46.99 0)
+		(at 145.542 143.764 0)
 		(effects
 			(font
 				(size 1.27 1.27)

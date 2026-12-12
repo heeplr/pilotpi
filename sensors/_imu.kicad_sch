@@ -2235,18 +2235,6 @@
 				)
 			)
 		)
-		(property "ALTIUM_VALUE" "*"
-			(at 154.94 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
 		(property "MP" "ICM-42605"
 			(at 136.906 122.174 0)
 			(hide yes)

@@ -1755,24 +1755,24 @@
 		(descr "LGA, 14 Pin (https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf)")
 		(tags "LGA NoLead")
 		(property "Reference" "U3"
-			(at -1.358534 -1.899999 0)
+			(at 0 -2.2 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "8ee69ae1-c036-4ba0-802c-b4fa33ee4242")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "ICM-42605"
-			(at 2.307028 0.6 0)
+			(at 0 2.2 0)
 			(layer "F.Fab")
 			(uuid "c23c173b-ee9c-4f83-9367-3901161454fb")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -1784,8 +1784,7 @@
 			(uuid "457eff37-fd79-492b-abd8-ae8eead01149")
 			(effects
 				(font
-					(size 0.5 0.5)
-					(thickness 0.15)
+					(size 1.27 1.27)
 				)
 			)
 		)
@@ -1796,20 +1795,18 @@
 			(uuid "0bdf9905-4a34-4bd6-a02f-8290863ed936")
 			(effects
 				(font
-					(size 0.5 0.5)
-					(thickness 0.15)
+					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "ALTIUM_VALUE" "*"
+		(property "KiLib_Generator" "package/no_lead"
 			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
+			(layer "F.SilkS")
 			(hide yes)
-			(uuid "1ae3f2a9-f6eb-4d63-b1a7-ba54a8c4e3df")
+			(uuid "af03d262-ee05-4d02-ae22-53efeb51c184")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -1819,11 +1816,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d0b722e5-e445-492e-be91-8fa79bfcaa07")
+			(uuid "c9e36d3e-9c73-4dab-9224-ae36794a2282")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1832,11 +1829,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6cba7d34-30b6-4cdf-b391-27ef5832fdc4")
+			(uuid "461b5fd9-be9b-48cd-b0a4-b474ffb6a8e4")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1845,11 +1842,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "af03d262-ee05-4d02-ae22-53efeb51c184")
+			(uuid "4ef3ccdb-af9f-4bad-852f-0c32e449ea4c")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1858,11 +1855,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c12725d1-4f0c-4f26-ab2b-a16312758211")
+			(uuid "fd85e865-e1b9-4b9c-8a0f-40250e63172b")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1871,11 +1868,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8fd6127f-c3f8-47aa-80c1-9787a0f79c6b")
+			(uuid "2fe23bb2-9fb8-4cad-808e-f34f22a0ee6d")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1884,11 +1881,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "10e38eed-dff4-42f2-bd95-309098cbb6ce")
+			(uuid "50bfeea6-b4e7-4d81-84b7-e3166750d993")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -1897,11 +1894,11 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "16bca075-c82e-4031-b5ae-1eb016e5bf4f")
+			(uuid "cfb0f3f8-21c5-42ad-a4f9-a736ab8cdde8")
 			(effects
 				(font
 					(size 0.5 0.5)
-					(thickness 0.15)
+					(thickness 0.125)
 				)
 			)
 		)
@@ -2038,8 +2035,8 @@
 			(uuid "f8b7424c-7678-4c2a-a05a-8179e2c577b0")
 			(effects
 				(font
-					(size 0.5 0.5)
-					(thickness 0.15)
+					(size 0.75 0.75)
+					(thickness 0.11)
 				)
 			)
 		)

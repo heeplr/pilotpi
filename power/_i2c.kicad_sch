@@ -3777,7 +3777,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
 			(at 144.78 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3810,7 +3810,7 @@
 				)
 			)
 		)
-		(property "Part" "HCZZ0039-4"
+		(property "Part" "SM04B-GHS-TB(LF)(SN)"
 			(at 144.78 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3879,7 +3879,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
 			(at 144.78 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3912,7 +3912,7 @@
 				)
 			)
 		)
-		(property "Part" "HCZZ0039-4"
+		(property "Part" "SM04B-GHS-TB(LF)(SN)"
 			(at 144.78 76.2 0)
 			(hide yes)
 			(show_name no)

@@ -5108,6 +5108,10 @@
 		(uuid "236ac054-eece-4b1b-b586-7c6f61935e34")
 	)
 	(no_connect
+		(at 256.54 104.14)
+		(uuid "333413d2-cf89-4c4e-b5c0-b91e27cc9951")
+	)
+	(no_connect
 		(at 236.22 134.62)
 		(uuid "4faca662-ba81-4cd2-9b6b-a882c7ba19a1")
 	)
@@ -5298,16 +5302,6 @@
 			(type default)
 		)
 		(uuid "f7900d4a-2386-4e3e-9170-2c058d6ed6df")
-	)
-	(wire
-		(pts
-			(xy 241.3 106.68) (xy 256.54 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "002a2c3a-7ef8-4529-ba1f-2e3f1a3112a1")
 	)
 	(wire
 		(pts
@@ -5558,16 +5552,6 @@
 			(type default)
 		)
 		(uuid "1b992f3a-9a84-4c7e-b7a3-8e5334eb4268")
-	)
-	(wire
-		(pts
-			(xy 241.3 104.14) (xy 256.54 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1bbf3a9f-6bf3-491d-8f7c-e3ce0b51b602")
 	)
 	(wire
 		(pts
@@ -6118,6 +6102,16 @@
 			(type default)
 		)
 		(uuid "5d50f8ea-e8cb-408e-8f18-573d98780d5e")
+	)
+	(wire
+		(pts
+			(xy 250.19 106.68) (xy 256.54 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e0eb70f-0e3a-4eed-a05b-82bc6928335e")
 	)
 	(wire
 		(pts
@@ -6731,6 +6725,16 @@
 	)
 	(wire
 		(pts
+			(xy 241.3 104.14) (xy 245.11 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a64001b2-aaf2-4847-8ecf-0f5e1e534bd8")
+	)
+	(wire
+		(pts
 			(xy 334.01 224.79) (xy 354.33 224.79)
 		)
 		(stroke
@@ -6828,6 +6832,16 @@
 			(type solid)
 		)
 		(uuid "b07bae11-81ae-4941-a5ed-27fd323486e6")
+	)
+	(wire
+		(pts
+			(xy 241.3 106.68) (xy 245.11 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b12924c3-fc98-4520-b45c-f16952981710")
 	)
 	(wire
 		(pts
@@ -7569,8 +7583,8 @@
 		)
 		(uuid "0bec16b3-1718-4967-abb5-89274b1e4c31")
 	)
-	(label "UART_RTSA"
-		(at 242.57 106.68 0)
+	(label "GPIO2{slash}SDA1"
+		(at 245.11 106.68 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7869,6 +7883,16 @@
 		)
 		(uuid "610a05f5-0e9b-4f2c-960c-05aafdc8e1b9")
 	)
+	(label "UART_RTSA"
+		(at 250.19 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6273745d-9c83-42df-841b-21b1c14469f1")
+	)
 	(label "GPIO8{slash}SPI0.CE0"
 		(at 106.68 64.77 180)
 		(effects
@@ -7969,8 +7993,8 @@
 		)
 		(uuid "6f4188a2-4fd3-4b82-99e8-7275fdc2b7fd")
 	)
-	(label "UART_CTSA"
-		(at 242.57 104.14 0)
+	(label "GPIO3{slash}SCL1"
+		(at 245.11 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11803,7 +11827,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"
 			(at 236.22 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -11836,7 +11860,7 @@
 				)
 			)
 		)
-		(property "Part" "HCZZ0001-6"
+		(property "Part" "SM06B-GHS-TB(LF)(SN)"
 			(at 236.22 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -12707,7 +12731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53261-0671_1x06-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"
 			(at 236.22 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -12740,7 +12764,7 @@
 				)
 			)
 		)
-		(property "Part" "HCZZ0001-6"
+		(property "Part" "SM06B-GHS-TB(LF)(SN)"
 			(at 236.22 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -14682,7 +14706,7 @@
 				)
 			)
 		)
-		(property "Part" "1.25-4PWTDK"
+		(property "Part" "BM04B-GHS-TBT(LF)(SN)"
 			(at 236.22 152.4 0)
 			(hide yes)
 			(show_name no)

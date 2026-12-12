@@ -345,7 +345,7 @@
 		)
 		(uuid "272c11b7-fc2d-4384-9493-3af111bdb673")
 	)
-	(hierarchical_label "VIN"
+	(hierarchical_label "VBAT"
 		(shape input)
 		(at 140.97 73.66 90)
 		(effects

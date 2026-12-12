@@ -5482,7 +5482,7 @@
 	)
 	(text "Connected to battery"
 		(exclude_from_sim no)
-		(at 27.94 161.29 0)
+		(at 20.32 161.29 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5551,17 +5551,6 @@
 		)
 		(uuid "8f7db671-abeb-450a-b0ab-78ade3619b77")
 	)
-	(text "Reverse polarity protection (up to -40V):\nQ3 turns on through its body diode, VGS = -VIN (clamped to -12V by D6).\nReversed battery: Q3 stays off.\nNo reverse current blocking (Q3 conducts both ways when on)."
-		(exclude_from_sim no)
-		(at 52.324 204.978 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a14fe268-4f4d-4a7d-bb2f-0213ce878ee3")
-	)
 	(text "RPi HAT connector"
 		(exclude_from_sim no)
 		(at 43.18 22.86 0)
@@ -5573,28 +5562,6 @@
 			)
 		)
 		(uuid "d3ada950-8b31-48f2-ad64-1980bc7a421d")
-	)
-	(text_box "Q3: SQM40031EL (P-ch)\n|VDS| >= 40V\n|VGS|max >= 20V\nlow RDS(on) @ VGS=-10V\nD6 (12V) clamps VGS"
-		(exclude_from_sim no)
-		(at 34.29 134.62 0)
-		(size 30.48 12.7)
-		(margins 0.9524 0.9524 0.9524 0.9524)
-		(stroke
-			(width -0.0001)
-			(type default)
-			(color 0 0 0 1)
-		)
-		(fill
-			(type color)
-			(color 255 255 255 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "32c42544-8d8b-4307-9da8-ecc78e9c8c49")
 	)
 	(junction
 		(at 386.08 54.61)
@@ -5655,12 +5622,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "45b573f1-0bc3-49d5-8c60-6c27c63a298a")
-	)
-	(junction
-		(at 64.77 173.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4f402905-171d-45ab-af6b-583df28b9b54")
 	)
 	(junction
 		(at 386.08 87.63)
@@ -6482,13 +6443,13 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 158.75) (xy 64.77 162.56)
+			(xy 36.83 158.75) (xy 43.18 158.75)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1e1df100-8fae-491a-82ed-9fc2d2812e7c")
+		(uuid "19996e51-8a0f-4003-8ed9-5bd06f4cea37")
 	)
 	(wire
 		(pts
@@ -6752,16 +6713,6 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 166.37) (xy 53.34 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d1eb9b8-b79d-4a58-9350-28043a033030")
-	)
-	(wire
-		(pts
 			(xy 381 110.49) (xy 388.62 110.49)
 		)
 		(stroke
@@ -6799,16 +6750,6 @@
 			(type default)
 		)
 		(uuid "421c1890-6a30-42c3-81e5-59fb67051baa")
-	)
-	(wire
-		(pts
-			(xy 64.77 173.99) (xy 64.77 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4296bcde-0ead-4761-9e43-a364d8c3571b")
 	)
 	(wire
 		(pts
@@ -6872,16 +6813,6 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 173.99) (xy 64.77 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b34d2e4-9210-485f-be91-fbb2e39f302e")
-	)
-	(wire
-		(pts
 			(xy 386.08 163.83) (xy 388.62 163.83)
 		)
 		(stroke
@@ -6929,16 +6860,6 @@
 			(type default)
 		)
 		(uuid "4cae015d-8b1f-4c92-ad59-0dd98cef4be3")
-	)
-	(wire
-		(pts
-			(xy 64.77 185.42) (xy 64.77 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cf03e9d-0267-4987-aa83-b396028eab68")
 	)
 	(wire
 		(pts
@@ -7442,6 +7363,16 @@
 	)
 	(wire
 		(pts
+			(xy 55.88 158.75) (xy 64.77 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81f06006-d619-449f-ae70-32bc52bdb6dc")
+	)
+	(wire
+		(pts
 			(xy 76.2 33.02) (xy 76.2 36.83)
 		)
 		(stroke
@@ -7459,16 +7390,6 @@
 			(type default)
 		)
 		(uuid "84175bf0-9685-4aca-ad7a-13520966f6a8")
-	)
-	(wire
-		(pts
-			(xy 58.42 158.75) (xy 64.77 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "849e0faf-d160-46ea-bb54-dd1e6a291d64")
 	)
 	(wire
 		(pts
@@ -7709,16 +7630,6 @@
 			(type default)
 		)
 		(uuid "a228a503-89f5-44fe-b657-606daf096476")
-	)
-	(wire
-		(pts
-			(xy 53.34 173.99) (xy 64.77 173.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4751d80-29ad-4d8e-9009-d279776842b9")
 	)
 	(wire
 		(pts
@@ -8089,16 +8000,6 @@
 			(type default)
 		)
 		(uuid "c3d123b1-6de6-4fc3-85a6-343bf91870d8")
-	)
-	(wire
-		(pts
-			(xy 36.83 158.75) (xy 48.26 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4d2a88c-2093-4c8f-a3b6-084e2dcf8397")
 	)
 	(wire
 		(pts
@@ -8870,7 +8771,7 @@
 		)
 		(uuid "591fa762-d154-4cf7-8db7-a10b610ff12a")
 	)
-	(label "VIN"
+	(label "VBAT"
 		(at 213.36 214.63 180)
 		(effects
 			(font
@@ -11328,103 +11229,6 @@
 		)
 	)
 	(symbol
-		(lib_id "pilotpi:SQM40031EL")
-		(at 53.34 161.29 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5f1bcb42-7939-453b-929f-06f8a7bf95ae")
-		(property "Reference" "Q3"
-			(at 53.34 152.4 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SQM40031EL"
-			(at 53.34 154.94 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "pilotpi:TO-263-2"
-			(at 55.245 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/70297/sq40031el.pdf"
-			(at 57.15 156.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "Automotive P-Channel 40 V (D-S) 175 °C MOSFET"
-			(at 53.34 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "SQM40031EL_GE3"
-			(at 53.34 161.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3f82da4f-89bc-4578-8c97-87b63ca239f1")
-		)
-		(pin "1"
-			(uuid "3693847d-7121-491f-adbe-61095cc421da")
-		)
-		(pin "3"
-			(uuid "23ffb57d-b1d9-4adf-82ce-a75f2b9ec7ff")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "Q3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 142.24 250.19 0)
 		(unit 1)
@@ -11646,99 +11450,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Zener")
-		(at 64.77 166.37 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6947c1fd-c791-4e70-8d92-32a55cdc4dd0")
-		(property "Reference" "D6"
-			(at 67.31 165.0999 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "11.4-12.6 V"
-			(at 67.31 167.6399 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 64.77 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Zener diode"
-			(at 64.77 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "SZMMSZ4699T1G"
-			(at 64.77 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0d402898-6ca0-4c3b-999f-028d06c91fec")
-		)
-		(pin "2"
-			(uuid "f384d33d-9c2d-489f-9097-59daa90f96f7")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -12610,81 +12321,6 @@
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
 					(reference "TP5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 64.77 187.96 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8c78429d-1580-4c23-aa46-fc0a68c0d166")
-		(property "Reference" "#PWR06"
-			(at 64.77 194.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 64.8843 192.2844 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 64.77 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 64.77 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "75e027e2-a600-4570-8970-ea8289dd5923")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -13794,98 +13430,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 64.77 181.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dfa1576a-7237-4c89-93d6-796dc28dff90")
-		(property "Reference" "R3"
-			(at 62.23 175.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "20KΩ (2002) ±1%"
-			(at 59.69 175.26 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 62.992 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 64.77 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 64.77 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part" "0805W8F2002T5E"
-			(at 64.77 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "d517aa79-fcd6-4f7a-86ec-4405efa0a4f1")
-		)
-		(pin "1"
-			(uuid "7c57168e-06ea-49ee-9022-05b8c568d67e")
-		)
-		(instances
-			(project "power"
-				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Regulator_Linear:TPS7A20xxxDQN")
 		(at 106.68 238.76 0)
 		(unit 1)
@@ -14514,7 +14058,73 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "7")
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 43.18 153.67)
+		(size 12.7 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3f777132-c92d-4253-80ed-53f3661698c2")
+		(property "Sheetname" "Input protection"
+			(at 43.18 152.958 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "_input.kicad_sch"
+			(at 43.18 164.415 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "VBAT" input
+			(at 43.18 158.75 180)
+			(uuid "74bde323-da27-40cc-9422-07fec65a7c82")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "VIN" output
+			(at 55.88 158.75 0)
+			(uuid "8ad265ad-11cf-40b6-acad-cd718473856d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "power"
+				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
+					(page "2")
 				)
 			)
 		)
@@ -14590,7 +14200,7 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "2")
+					(page "3")
 				)
 			)
 		)
@@ -14656,7 +14266,7 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "6")
+					(page "7")
 				)
 			)
 		)
@@ -14721,7 +14331,7 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "4")
+					(page "5")
 				)
 			)
 		)
@@ -14777,7 +14387,7 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "3")
+					(page "4")
 				)
 			)
 		)
@@ -14820,7 +14430,7 @@
 				(justify left top)
 			)
 		)
-		(pin "VIN" input
+		(pin "VBAT" input
 			(at 218.44 214.63 180)
 			(uuid "3b0cc848-fc62-4039-8ecb-09918012cead")
 			(effects
@@ -14843,7 +14453,7 @@
 		(instances
 			(project "power"
 				(path "/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
-					(page "5")
+					(page "6")
 				)
 			)
 		)

@@ -24,7 +24,7 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
 ## Features
 
 * **Power:**
-    * 3~6S battery with built-in voltage sensing.
+    * 3~6S battery with built-in voltage sensing (operating 7S is not supported, connecting 8S causes permanent damage).
     * Power the Pi through USB cable
 
 * **Accelerometer / Gyro:**

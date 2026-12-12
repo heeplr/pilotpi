@@ -324,6 +324,10 @@
         "GND (power) pin can also be used as SDA (bidir) pin"
       ],
       [
+        "pin_to_pin|1371600|990600|e1985a35-6e11-4f23-a105-87a0c9c2ae77|41f8d16c-176d-4088-a4ed-63f85a8e0664|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2",
+        "ok, it's a bus"
+      ],
+      [
         "pin_to_pin|1371600|990600|e1985a35-6e11-4f23-a105-87a0c9c2ae77|ba89e33a-2967-4aea-954a-e0871d35287b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/243469ce-cfff-4f38-a791-94cacfa4b28b|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2",
         "SPI BUS Pin"
       ],
@@ -334,6 +338,14 @@
       [
         "pin_to_pin|1803400|1028700|b0338b62-2963-44bc-bdcd-013aa849ace2|ec368e90-18b2-41c0-b5b3-ec70df76b6b9|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/ea3a0320-ec24-4764-ac1b-6ef5bba4948a|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
         "datasheet says tie to GND"
+      ],
+      [
+        "pin_to_pin|990600|1016000|290ea9d3-9226-4096-9f77-b5b5c76f0990|ec368e90-18b2-41c0-b5b3-ec70df76b6b9|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
+        "INT to GND is ok"
+      ],
+      [
+        "pin_to_pin|990600|990600|ffa4abd6-ba18-4772-8958-a42dbd46a9e9|ec368e90-18b2-41c0-b5b3-ec70df76b6b9|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55/afc15798-3c11-4a31-9692-e2d09bc31df2|/e63e39d7-6ac0-4ffd-8aa3-1841a4541b55",
+        "INT to GND is ok"
       ]
     ],
     "meta": {
@@ -998,6 +1010,10 @@
       "IMU"
     ],
     [
+      "705bbaef-372a-4a94-b39d-624c6dc232f6",
+      "IMU2"
+    ],
+    [
       "18eb3126-e107-4caf-b310-e2fdb46d6a7b",
       "MAG"
     ],
@@ -1006,12 +1022,12 @@
       "Pressure"
     ],
     [
-      "c837d93a-56ad-4bfe-a724-29292264d71b",
-      "RC inverter"
-    ],
-    [
       "14d9ba6e-f001-42eb-8b67-d5db6b79c3f4",
       "ADC"
+    ],
+    [
+      "c837d93a-56ad-4bfe-a724-29292264d71b",
+      "RC inverter"
     ],
     [
       "6d51b619-4bc5-4344-81ae-260f6b2b0bff",
@@ -1022,12 +1038,12 @@
       "CAN"
     ],
     [
-      "bd0a6587-e635-43b1-8efe-9a5bf011fa36",
-      "SIPO (Seite 11)"
-    ],
-    [
       "1f34d345-dfef-4499-b9fc-3fc6a0420831",
       "RS485"
+    ],
+    [
+      "bd0a6587-e635-43b1-8efe-9a5bf011fa36",
+      "SIPO"
     ]
   ],
   "text_variables": {},

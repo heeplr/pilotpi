@@ -9916,7 +9916,7 @@
 				)
 			)
 		)
-		(property "Value" "15KΩ ±1%"
+		(property "Value" "15KΩ ±0.1%"
 			(at 168.91 140.716 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9959,7 +9959,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1502TCE"
+		(property "Part" "PTFR0402B15K0P9"
 			(at 171.45 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10095,7 +10095,7 @@
 				)
 			)
 		)
-		(property "Value" "15KΩ ±1%"
+		(property "Value" "15KΩ ±0.1%"
 			(at 153.67 140.716 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10138,7 +10138,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1502TCE"
+		(property "Part" "PTFR0402B15K0P9"
 			(at 156.21 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10338,7 +10338,7 @@
 				)
 			)
 		)
-		(property "Value" "15KΩ ±1%"
+		(property "Value" "15KΩ ±0.1%"
 			(at 161.29 140.716 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10381,7 +10381,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1502TCE"
+		(property "Part" "PTFR0402B15K0P9"
 			(at 163.83 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11212,7 +11212,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "10KΩ ±0.1%"
 			(at 167.132 115.062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11255,7 +11255,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "PTFR0402B10K0P9"
 			(at 165.1 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -12627,7 +12627,7 @@
 				)
 			)
 		)
-		(property "Value" "15KΩ ±1%"
+		(property "Value" "15KΩ ±0.1%"
 			(at 146.05 140.716 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12670,7 +12670,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1502TCE"
+		(property "Part" "PTFR0402B15K0P9"
 			(at 148.59 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -12910,7 +12910,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "10KΩ ±0.1%"
 			(at 159.258 115.062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12953,7 +12953,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "PTFR0402B10K0P9"
 			(at 157.48 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -14091,7 +14091,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "10KΩ ±0.1%"
 			(at 151.13 115.062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14134,7 +14134,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "PTFR0402B10K0P9"
 			(at 149.86 127 0)
 			(hide yes)
 			(show_name no)
@@ -14181,7 +14181,7 @@
 				)
 			)
 		)
-		(property "Value" "10KΩ ±1%"
+		(property "Value" "10KΩ ±0.1%"
 			(at 143.764 115.062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14224,7 +14224,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF1002TCE"
+		(property "Part" "PTFR0402B10K0P9"
 			(at 142.24 129.54 0)
 			(hide yes)
 			(show_name no)

@@ -897,7 +897,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "D6,Q3,U6",
+    "used_designators": "#PWR301,D6,Q3,U6",
     "variants": []
   },
   "sheets": [
@@ -912,6 +912,10 @@
     [
       "7af0bb02-3621-4eb7-822e-6132ab98886c",
       "DCDC"
+    ],
+    [
+      "e18129be-06e5-45e1-bc64-2d2a23b9ed12",
+      "Servo eFuse"
     ],
     [
       "b02ca1db-6a65-4c53-8201-c0e912e6899a",

@@ -1,0 +1,9 @@
+(version 1)
+
+# TPS7A20 in DQN (X2SON-4, 1x1 mm): the library land pattern has ~0.12 mm
+# between the centre pad and the corner pads, below the 0.15 mm board default.
+# Relax clearance only between pads of this footprint, nothing else.
+(rule "X2SON-4 pad to pad"
+	(layer outer)
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Package_SON:Texas_X2SON-4_1x1mm_P0.65mm') && B.memberOfFootprint('Package_SON:Texas_X2SON-4_1x1mm_P0.65mm')")
+	(constraint clearance (min 0.11mm)))

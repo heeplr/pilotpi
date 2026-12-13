@@ -3243,7 +3243,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "1KΩ ±1%"
 			(at 130.81 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3922,7 +3922,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF (104) 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 78.486 96.012 90)
 			(show_name no)
 			(do_not_autoplace no)

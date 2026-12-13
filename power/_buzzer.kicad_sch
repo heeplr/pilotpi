@@ -1826,7 +1826,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100KΩ (1003) ±1%"
+		(property "Value" "100KΩ ±1%"
 			(at 138.938 104.902 0)
 			(show_name no)
 			(do_not_autoplace no)

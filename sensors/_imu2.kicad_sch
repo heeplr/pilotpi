@@ -1463,7 +1463,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 193.04 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1756,7 +1756,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 182.88 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)

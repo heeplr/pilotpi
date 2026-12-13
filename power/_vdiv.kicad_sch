@@ -558,7 +558,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2KΩ  ±1%"
+		(property "Value" "2KΩ ±1%"
 			(at 143.51 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)

@@ -1256,7 +1256,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 172.466 101.092 90)
 			(show_name no)
 			(do_not_autoplace no)

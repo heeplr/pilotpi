@@ -1535,7 +1535,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 83.566 122.682 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1627,7 +1627,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 73.406 122.682 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1794,7 +1794,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 63.246 122.682 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2289,7 +2289,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 93.726 122.682 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2381,7 +2381,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF 10% 16V"
+		(property "Value" "100nF 10% 50V"
 			(at 169.926 104.902 90)
 			(show_name no)
 			(do_not_autoplace no)

@@ -25,8 +25,41 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
 
 * **Power:**
     * 3~6S battery with built-in voltage sensing (operating 7S is not supported, connecting 8S causes permanent damage).
-    * Power the Pi through USB cable
-    * Servo rail can be powered from the internal 5V buck through an eFuse (~5.75A current limit, auto-retry)
+    * Power the Pi through USB cable, battery or both
+    * Servo rail can be powered from the internal 5V (current limited to ~5.75A)
+
+* **Sensors:**
+    * 2 IMUs (accelerometer + gyro): ICM-42605 and BMI270
+    * Magnetometer: MMC5983MA
+    * Barometer: SPA06-003
+
+* **Connectivity:**
+    * 16 PWM outputs (PCA9685) on 3-pin servo headers
+    * 8 extra outputs on solder pads (SIPO)
+    * GPS port (UART + I2C for compass)
+    * Telemetry port (UART with flow control)
+    * CAN FD port (MCP2518FD + TCAN1044V), e.g. for DroneCAN
+    * RS485 (screw terminal, shares its UART with the GPS port)
+    * 4 external I2C ports (2 connectors, 2 solder pads) protected against 5V devices (supply 5V or 3.3V, selectable)
+    * RC input: SBUS, iBUS, CRSF/ELRS (signal inversion selectable)
+    * 4 analog inputs 0–5V (one of them can measure the battery voltage instead)
+    * 2x8 pin header for Raspberry Pi GPIOs
+    * JST-GH connectors
+
+* **Extras:**
+    * Activity LEDs on both UART ports and CAN
+    * Power LED & power fault LED (lit on over- or undervoltage)
+    * RGB status LED
+    * piezo Buzzer
+    * Boot mode switch (start the autopilot automatically or not)
+
+* **Directly accessible on the Raspberry Pi:**
+    * CSI camera cable slots (note: conflicts with the external I2C ports)
+
+<br><br><br>
+
+
+## Usage
 
 > [!WARNING]
 > **Battery fuse:** The board has no fuse of its own. Put a blade fuse (mini/ATM type, available at car parts shops) in the battery + wire that goes to the board, as close to the battery as possible:
@@ -47,63 +80,39 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
 > If you plug an ESC with a BEC, or any other supply, into the PWM outputs while the bridge is in place, it back-feeds +5V and the Raspberry Pi through the eFuse and can damage them.
 > If an ESC/external BEC powers the servos, leave `JP_5V_PWM`/`JP_VCC_PWM` open.
 
-* **Accelerometer / Gyro:**
-    * ICM42605
-
-* **Magnetometer:**
-    * MMC5983MA
-
-* **Barometer:**
-    * SPA06-003
-
-* **PWM:**
-    * PCA9685
-
-* **ADC:**
-    * ADS1115
-
-* **CAN:**
-    * MCP2515 + MCP2562
-
-* **RS485:**
-    * SP3485EN
-
-
-* **Connectivity:**
-    - 16x PWM outputting channels
-    - CAN
-    - RS485
-    - GPS connector (UART)
-    - Telemetry connector (UART)
-    - External I2C bus connector (Note: conflicts with CSI camera)
-    - RC input port (SBUS/i-BUS UART)
-    - 3x ADC channels range 0~5V
-    - 2*8 2.54mm unused GPIO connector
-
-    - Direct accessible from RPi:
-
-      - 4x USB connector
-      - CSI connector(Note: conflict with external I2C bus)
-      - ...
-
-<br><br><br>
 
 ## Changes
 
 ### rc5
-* add (optional) piezo speaker
-* add RGB LED
-* more efficient TPS56A37 10A synchronous DCDC buck converter
-* use ICM-42605 IMU
-* use 
-* add CAN interface
-* add RS485 transceiver
-* add I2C expander to Power board
-* move Vref to Power board
-* use jumpers for config, not switches
-* jumper for V_batt -> ADC to optionally free input for other analog stuff
-* add shift register to SPI0
 
+* remove cooling fan hole (blow sideways on passive cooler)
+* use solder jumpers instead of switches for permanent configuration settings
+* slot for RPi 5 camera cable
+
+* **Power:**
+  * input protection now also switches off on over- and undervoltage
+  * more efficient 10A buck converter (TPS56A37 instead of XL4015)
+  * separate low-noise 3.3V regulators to power peripherals
+  * servo rail can be powered from the board, with a resettable electronic fuse
+  * precision 5V reference for the analog inputs moved to the power board
+
+* **Sensors:**
+  * second IMU (BMI270)
+  * new magnetometer (MMC5983MA instead of IST8310)
+  * new barometer (SPA06-003 instead of MS5611)
+  * **New interfaces:**
+    * CAN FD (+ activity LEDs)
+    * GPS port can be used as RS485 instead (via jumper)
+    * a second external I2C port, 8 extra outputs
+    * external I2C buffered, so 5V devices can be connected safely
+  * **Connectors:**
+    * JST-GH instead of Molex PicoBlade
+  * **Analog inputs:**
+    * 4 instead of 3 (the battery voltage input can be used as a normal input instead), more precise (0.1%) dividers
+  * RC input now ESD protected
+  * RGB status LED
+  * buzzer
+  * UART activity LEDs no longer loading the data lines
 
 ## TODO
-* use KiCAD design variants? (one for CMx, one for beagleboard, etc.)
+* use KiCAD design variants? (one for CMx, one for beagleboard, various interface connector combinations etc.)

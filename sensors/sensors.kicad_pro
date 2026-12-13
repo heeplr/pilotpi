@@ -79,15 +79,15 @@
       ],
       "drc_exclusions": [
         [
-          "clearance|116115325|53249614|102dd4e7-4879-49c5-8237-6b311e6d521a|66b1ae9f-1017-4352-9570-979b3e5c117c",
+          "clearance|116315325|53249614|102dd4e7-4879-49c5-8237-6b311e6d521a|66b1ae9f-1017-4352-9570-979b3e5c117c",
           "small footprint"
         ],
         [
-          "clearance|116307500|52683211|be26fe0e-2efa-4f50-8d0f-7536175366ce|66b1ae9f-1017-4352-9570-979b3e5c117c",
+          "clearance|116507500|52683211|be26fe0e-2efa-4f50-8d0f-7536175366ce|66b1ae9f-1017-4352-9570-979b3e5c117c",
           "small footprint"
         ],
         [
-          "clearance|116707500|53441789|381d7dae-7f05-4f63-93dc-6e372e0624fa|66b1ae9f-1017-4352-9570-979b3e5c117c",
+          "clearance|116907500|53441789|381d7dae-7f05-4f63-93dc-6e372e0624fa|66b1ae9f-1017-4352-9570-979b3e5c117c",
           "small footprint"
         ]
       ],
@@ -981,7 +981,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "#PWR147",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [

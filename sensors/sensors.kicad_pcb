@@ -18761,7 +18761,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/951a0050-faeb-48de-88c7-15504536e5e8")
+		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/b1562662-d66e-4ff0-91f7-c5384714566f")
 		(sheetname "/UART/")
 		(sheetfile "_uart.kicad_sch")
 		(units
@@ -34087,7 +34087,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/cf608e04-1aaa-402a-84da-22a255b9b582")
+		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/3e6bf7f8-7b11-49b9-9892-e40012b5d696")
 		(sheetname "/UART/")
 		(sheetfile "_uart.kicad_sch")
 		(units

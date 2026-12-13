@@ -10212,7 +10212,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/afc15798-3c11-4a31-9692-e2d09bc31df2/b1edde6b-84ff-458f-adea-6db13c46e4e3")
+		(path "/afc15798-3c11-4a31-9692-e2d09bc31df2/e6fe44cf-33c5-437b-9257-587ed1bc24e2")
 		(sheetname "/CAN/")
 		(sheetfile "_can.kicad_sch")
 		(units
@@ -18141,7 +18141,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/b1562662-d66e-4ff0-91f7-c5384714566f")
+		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/951a0050-faeb-48de-88c7-15504536e5e8")
 		(sheetname "/UART/")
 		(sheetfile "_uart.kicad_sch")
 		(units
@@ -33095,7 +33095,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/3e6bf7f8-7b11-49b9-9892-e40012b5d696")
+		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/cf608e04-1aaa-402a-84da-22a255b9b582")
 		(sheetname "/UART/")
 		(sheetfile "_uart.kicad_sch")
 		(units
@@ -35612,7 +35612,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT3"
+		(property "Value" "SIPO3"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "ab4f91e2-ad73-4f91-b92e-528d245e2279")
@@ -35742,7 +35742,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT1"
+		(property "Value" "SIPO1"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "7838d027-0549-4554-aa03-f89c17827030")
@@ -35872,7 +35872,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT7"
+		(property "Value" "SIPO7"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "11e57f4a-378f-44c5-bdce-5b7c592360a4")
@@ -36002,7 +36002,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT6"
+		(property "Value" "SIPO6"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "9b7cfd1a-439c-418e-803a-dce0a792b4b4")
@@ -36132,7 +36132,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT8"
+		(property "Value" "SIPO8"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "d3b22171-8038-4c29-8acd-feb0c96fc7b8")
@@ -36262,7 +36262,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT4"
+		(property "Value" "SIPO4"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "cf649592-7aaa-4f90-b55e-125c88b6d659")
@@ -36392,7 +36392,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT5"
+		(property "Value" "SIPO5"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "df1230b0-352a-4607-832c-caad833a602f")
@@ -36522,7 +36522,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "DSHOT2"
+		(property "Value" "SIPO2"
 			(at 0 -1.75 90)
 			(layer "B.Fab")
 			(uuid "faf05068-4bcf-4e47-bf81-25d82572ff78")

@@ -9190,7 +9190,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT1"
+		(property "Value" "SIPO1"
 			(at 340.868 216.916 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9517,7 +9517,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT8"
+		(property "Value" "SIPO8"
 			(at 323.088 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10731,7 +10731,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT3"
+		(property "Value" "SIPO3"
 			(at 341.122 222.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11377,7 +11377,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT4"
+		(property "Value" "SIPO4"
 			(at 322.834 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13554,7 +13554,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT6"
+		(property "Value" "SIPO6"
 			(at 322.834 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13795,7 +13795,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT7"
+		(property "Value" "SIPO7"
 			(at 340.614 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15032,7 +15032,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT2"
+		(property "Value" "SIPO2"
 			(at 322.58 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15374,7 +15374,7 @@
 				)
 			)
 		)
-		(property "Value" "DSHOT5"
+		(property "Value" "SIPO5"
 			(at 340.868 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)

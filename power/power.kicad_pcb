@@ -23250,25 +23250,24 @@
 		(descr "SOT-89-3, http://ww1.microchip.com/downloads/en/DeviceDoc/3L_SOT-89_MB_C04-029C.pdf")
 		(tags "SOT-89-3")
 		(property "Reference" "U3"
-			(at 0 -1.5 90)
+			(at 0 -3.5 270)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "5e281800-33ec-4b57-99ca-375cc782ce81")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "L78L06_SOT89"
-			(at 2.5 -0.0375 180)
+			(at 0 3.5 270)
 			(layer "F.Fab")
-			(hide yes)
 			(uuid "bd674ca9-d20f-4d6d-8208-3b6e5b0cbcd1")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -23304,7 +23303,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "18497e5d-b594-486c-871e-0f6d680cc7d3")
+			(uuid "a7b5b9e7-7081-4eb7-9f0b-5e800e81f169")
 			(effects
 				(font
 					(size 0.5 1)
@@ -23472,7 +23471,7 @@
 			(uuid "d01bfcd5-6c80-4980-8698-959226f1aac1")
 			(effects
 				(font
-					(size 0.5 0.5)
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)

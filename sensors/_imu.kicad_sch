@@ -2318,6 +2318,18 @@
 				)
 			)
 		)
+		(property "ALTIUM_VALUE" "*"
+			(at 154.94 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
 		(pin "11"
 			(uuid "d4b302d3-b21b-4787-889a-bf0c5131c40c")
 		)

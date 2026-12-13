@@ -5516,6 +5516,29 @@
 		)
 		(uuid "1a91ab78-4550-4b86-b4be-ff752828136e")
 	)
+	(text "Bridge J20 -> J18 ONLY if nothing else feeds VCC_PWM.\n\nNEVER plug an ESC with BEC (or any other supply) into PWM_OUT\nwhile bridged: it back-feeds +5V and the RPi through the eFuse\n(OUT abs. max VIN+0.3V) -> damage.\n\nUsing an ESC/external BEC for the servos: leave J18/J20 open\n(remove the jumper), the BEC then powers VCC_PWM alone."
+		(exclude_from_sim no)
+		(at 297.18 113.284 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1588)
+			)
+			(justify left top)
+		)
+		(uuid "32a21033-0b4b-41ec-93fe-19df73f57783")
+	)
+	(text "No fuse on this board: fit an inline blade fuse (mini/ATM) in the battery + lead to J19, close to the battery.\nIt protects the wiring if Q4/Q5 or D7 fail short (e.g. 8S connected).\nSizing: input max. ~57W (buck 10A @ 5.1V, ~90% eff. assumed), at 3.3V/cell (empty), fuse >= I / 0.75:\n3S 5.7A -> 10A, 4S 4.3A -> 7.5A, 5S 3.4A -> 5A, 6S 2.9A -> 5A (10A fits all).\nInrush is limited by the LTC4365 soft start (<= 0.45A), so no slow-blow margin needed.\nWire between fuse and J19 rated for at least the fuse current.\nESCs/motors are not supplied through J19: fuse them separately."
+		(exclude_from_sim no)
+		(at 127 110.49 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "67095fe0-df22-4e31-b32c-a31362d64e45")
+	)
 	(text "Power LED"
 		(exclude_from_sim no)
 		(at 308.61 24.13 0)
@@ -5550,6 +5573,18 @@
 			(justify left)
 		)
 		(uuid "8f7db671-abeb-450a-b0ab-78ade3619b77")
+	)
+	(text "WARNING:"
+		(exclude_from_sim no)
+		(at 301.752 111.252 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+		)
+		(uuid "a0e10011-6cfe-487d-b8bc-3e60c9d405e7")
 	)
 	(text "RPi HAT connector"
 		(exclude_from_sim no)

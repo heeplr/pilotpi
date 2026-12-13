@@ -26,6 +26,26 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
 * **Power:**
     * 3~6S battery with built-in voltage sensing (operating 7S is not supported, connecting 8S causes permanent damage).
     * Power the Pi through USB cable
+    * Servo rail can be powered from the internal 5V buck through an eFuse (~5.75A current limit, auto-retry)
+
+> [!WARNING]
+> **Battery fuse:** The board has no fuse of its own. Put a blade fuse (mini/ATM type, available at car parts shops) in the battery + wire that goes to the board, as close to the battery as possible:
+>
+> | Battery | Fuse |
+> |---------|------|
+> | 3S      | 10A  |
+> | 4S      | 7.5A |
+> | 5S      | 5A   |
+> | 6S      | 5A   |
+>
+> Not sure or switching between packs? 10A works for all of them; the smaller fuses just protect a bit better.
+> The wire between fuse and board must be at least as thick as the fuse needs (e.g. 20 AWG / 0.5 mm² for 10A).
+> This fuse is only for the board. ESCs and motors don't draw power through it and need their own fuses.
+
+> [!CAUTION]
+> **ESC/BEC on the servo rail:** Bridge `JP_5V_PWM` → `JP_VCC_PWM` only if nothing else feeds the servo rail (`VCC_PWM`).
+> If you plug an ESC with a BEC, or any other supply, into the PWM outputs while the bridge is in place, it back-feeds +5V and the Raspberry Pi through the eFuse and can damage them.
+> If an ESC/external BEC powers the servos, leave `JP_5V_PWM`/`JP_VCC_PWM` open.
 
 * **Accelerometer / Gyro:**
     * ICM42605

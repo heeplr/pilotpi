@@ -33859,7 +33859,7 @@
 		)
 	)
 	(gr_text "closed = Buzzer\nopen = PWM"
-		(at 152.46 62.29 0)
+		(at 152.790912 52.4683 0)
 		(layer "F.SilkS")
 		(uuid "7f6e28f8-1748-4dc0-9b8b-f7d53139ee53")
 		(effects

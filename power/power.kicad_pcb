@@ -17880,7 +17880,7 @@
 			(at 0 -2.3 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "717f0dbe-1a3e-4d17-997b-7db4de4b3a90")
+			(uuid "bfd64e9a-8fb0-4f2e-9785-06ee03e06d20")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -17888,10 +17888,10 @@
 				)
 			)
 		)
-		(property "Value" "Conn_01x01"
+		(property "Value" "Conn_Bat+"
 			(at 0 2.54 0)
 			(layer "F.Fab")
-			(uuid "bfff01e5-234a-4ca5-88ac-bb58f48f57cf")
+			(uuid "4586bf86-5460-4e93-93fa-00992204aa90")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -17903,7 +17903,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b31b9a8f-b25f-44c6-9935-a1f6dcbb42ff")
+			(uuid "b440b22a-b93e-4567-8b58-6fa5983d1177")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17915,7 +17915,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a0ecca3a-bd57-4022-b775-1b19f401a87d")
+			(uuid "61a4743a-d448-48b2-8722-2b16a64abd82")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -25298,6 +25298,135 @@
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "520945fa-d923-4ed9-9086-182fab897226")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "Connector_Wire:SolderWirePad_1x01_SMD_1.5x3mm"
+		(layer "B.Cu")
+		(uuid "4f564f6e-2064-48a9-88c5-a4d7f5a9f88e")
+		(at 103.55 91.4 -90)
+		(descr "Wire Pad, Square, SMD Pad,  1.5mm x 3mm")
+		(tags "MeasurementPoint Square SMDPad 1.5mmx3mm ")
+		(property "Reference" "J21"
+			(at 0 2.3 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "4173e708-fea7-4dc7-8f23-dc7c6c7384a1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "Conn_Bat-"
+			(at 0 -2.54 90)
+			(layer "B.Fab")
+			(uuid "74d3d438-237f-42a3-85c5-f45cd56bd556")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f565674c-a1f1-45ee-a9f3-5d7b4928c565")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f83e5b19-112f-4c81-884e-6aef3ef92d1e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Part" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f247fc52-dce2-4b38-9111-fcce5eab362f")
+			(effects
+				(font
+					(size 0.5 1)
+					(thickness 0.125)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "Connector*:*_1x??_*")
+		(path "/ece954df-809e-4cb1-b436-0574f409ffb6")
+		(sheetname "/")
+		(sheetfile "power.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_rect
+			(start -1 1.75)
+			(end 1 -1.75)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "7372693a-8b45-4630-8682-891f454d4957")
+		)
+		(fp_rect
+			(start -0.9 1.65)
+			(end 0.9 -1.65)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "de9d9c05-3b33-4545-8159-77257ea07f66")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "B.Fab")
+			(uuid "94068273-9877-4d86-a4bf-675583b6587d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd roundrect
+			(at 0 0 270)
+			(size 1.5 3)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(pinfunction "Pin_1_1")
+			(pintype "passive")
+			(uuid "17845fef-a14c-44d2-9f12-7cba8df2335b")
 		)
 		(embedded_fonts no)
 	)
@@ -48748,14 +48877,13 @@
 			"4937602c-563c-4dcc-91b9-5edde6378c9f" "4bfe95c9-6e91-4d01-b111-8bbc5438626b"
 			"4e6d18e6-e966-4d22-bb37-a4fe5f1df42a" "54a0e4a5-e031-43a0-a3cb-45dd6eaf7f9c"
 			"59cc1bf8-da59-4490-8fc9-bc21ab9cba1a" "5fb3f803-5933-4da0-8c29-fb9be2032606"
-			"76ed79ed-ab84-4255-8b52-2294651a9fa2" "8ad9a12a-f7e9-4c4c-986a-dc0ad1bd4d01"
-			"8afc93cd-530e-44e6-8cbe-abc525337b33" "8b62337c-85ac-4dc8-aba7-082f5b6d6716"
-			"8d7da67e-0013-4b38-b166-c8480fccad19" "903b5b57-8c05-43f4-b468-ef98b000d0ef"
-			"90a2ff54-b2da-44a6-8526-84205c380849" "9b93e481-8665-40f5-af22-e9a205918856"
-			"9dc7b4cf-f148-4a06-951f-a8d25317a695" "a3dca249-1247-4f43-9ef4-026372ed7cc8"
-			"c453a7f8-41e5-4837-978b-c49610ef6d06" "c8b58733-95e9-4cf9-abdc-e1f5595227bb"
-			"c8f51a18-ed7c-4ebe-a54d-29e5dcac7891" "f0ce9788-2172-48dd-8c51-25d4ebe955a3"
-			"fbf5cbc8-e590-449f-b9d6-0b0e6b304faa"
+			"8ad9a12a-f7e9-4c4c-986a-dc0ad1bd4d01" "8afc93cd-530e-44e6-8cbe-abc525337b33"
+			"8b62337c-85ac-4dc8-aba7-082f5b6d6716" "8d7da67e-0013-4b38-b166-c8480fccad19"
+			"903b5b57-8c05-43f4-b468-ef98b000d0ef" "90a2ff54-b2da-44a6-8526-84205c380849"
+			"9b93e481-8665-40f5-af22-e9a205918856" "9dc7b4cf-f148-4a06-951f-a8d25317a695"
+			"a3dca249-1247-4f43-9ef4-026372ed7cc8" "c453a7f8-41e5-4837-978b-c49610ef6d06"
+			"c8b58733-95e9-4cf9-abdc-e1f5595227bb" "c8f51a18-ed7c-4ebe-a54d-29e5dcac7891"
+			"f0ce9788-2172-48dd-8c51-25d4ebe955a3" "fbf5cbc8-e590-449f-b9d6-0b0e6b304faa"
 		)
 	)
 	(group ""

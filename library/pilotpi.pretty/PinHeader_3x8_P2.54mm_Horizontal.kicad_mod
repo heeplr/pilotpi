@@ -485,8 +485,8 @@
 		(uuid "124b6545-c6c1-4c65-8463-4d5c0d9fa014")
 	)
 	(fp_rect
-		(start -1.78 -1.78)
-		(end 6.9 19.55)
+		(start -1.78 -1.27)
+		(end 6.9 19.05)
 		(stroke
 			(width 0.05)
 			(type solid)

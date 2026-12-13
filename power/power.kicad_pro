@@ -77,20 +77,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "courtyards_overlap|164291766|46567007|0beff73c-ea66-46e4-96f9-c0c7195d2160|ced35e08-0134-43fd-bdda-a4c912dd8c5c",
-          "not enough space here"
-        ],
-        [
-          "courtyards_overlap|174395000|70575001|32ede51d-8205-4c63-a248-74ea9fa3b6ef|cd048a43-3c3a-463a-b5f9-445699ca60f9",
-          "must guarantee 2.54mm pitch"
-        ],
-        [
-          "silk_overlap|109872164|53150000|a2df530f-eb9c-4275-a96b-ba49b76e0412|c71cde3c-de0b-472f-88f2-757b3107cdb3",
-          "hugging"
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
@@ -885,7 +872,7 @@
         "uuid": "e63e39d7-6ac0-4ffd-8aa3-1841a4541b55"
       }
     ],
-    "used_designators": "#PWR22,J21",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [

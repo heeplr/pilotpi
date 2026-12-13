@@ -2205,6 +2205,17 @@
 		)
 		(uuid "8f6272dc-563e-496d-bf70-a3f9b442b966")
 	)
+	(text "SGPIO0-7 (J15-J23): SC16IS752 GPIOs, 3.3V logic.\nInputs after reset: floating until configured.\nInputs are 5V tolerant only while the board is powered\n(3.8V max. without supply).\nOutputs: specified for 4mA at 3.3V.\nLinux driver: no GPIO interrupts, poll inputs."
+		(exclude_from_sim no)
+		(at 196.342 78.486 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "d620e189-f8bf-40f1-bbdd-5528ab25683f")
+	)
 	(text "Activity LEDs are driven by U15/U16 so they do not load the UART lines or back-power a GPS/radio that is switched off.\nLED on while the line is low (start bit / data 0). Green (KT-0805G, ~430mcd@5mA) is about 10x more efficient than\nred (NCD0805R1, ~195mcd@25mA): red 470R = ~2.5mA, green 4.7k = ~0.15mA for roughly equal brightness."
 		(exclude_from_sim no)
 		(at 266.7 157.48 0)

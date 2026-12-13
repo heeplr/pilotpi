@@ -42678,14 +42678,6 @@
 		(uuid "ea076aab-b021-40fa-a21f-8edcefc94166")
 	)
 	(segment
-		(start 122.48 64.29)
-		(end 122.48 64.158994)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "ea28e92c-2d33-416d-a574-bda31651e9ad")
-	)
-	(segment
 		(start 121.52 65.1)
 		(end 120.9 65.72)
 		(width 0.3)
@@ -46206,28 +46198,12 @@
 		(uuid "f832066f-38bc-4958-a327-7662ec054610")
 	)
 	(segment
-		(start 133.1 69.371151)
-		(end 132.95 69.221151)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/CAN/CLK_OUT")
-		(uuid "6fe7d5b1-20bf-476f-9cf2-571242a707aa")
-	)
-	(segment
 		(start 134.63 69.371151)
 		(end 133.1 69.371151)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/CAN/CLK_OUT")
 		(uuid "acb56d84-5c2c-4dbb-9df3-ac96f4627f44")
-	)
-	(segment
-		(start 132.95 69.221151)
-		(end 132.95 69.1)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/CAN/CLK_OUT")
-		(uuid "b33d96f8-3a2d-48fc-a3cc-f6156f7b9f42")
 	)
 	(segment
 		(start 130.15 52.979189)
@@ -48634,14 +48610,6 @@
 		(uuid "210cc7e7-bf76-4447-94ed-e7281ee1a91d")
 	)
 	(segment
-		(start 133.699999 67.701152)
-		(end 133.699999 67.7)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/CAN/RXCAN")
-		(uuid "3d67c7d3-627f-4a2f-ba51-e1f041d5cee9")
-	)
-	(segment
 		(start 132.5 85.3)
 		(end 132.5 84.15)
 		(width 0.2)
@@ -49914,14 +49882,6 @@
 		(uuid "1a8a5c68-1307-428f-bdc8-9f3209c8785c")
 	)
 	(segment
-		(start 133.888731 57.371269)
-		(end 133.888731 57.21)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/SIPO/OUT7")
-		(uuid "b0254981-6d7e-46d1-956d-a5c82d42c3f0")
-	)
-	(segment
 		(start 108.140297 59.35)
 		(end 131.91 59.35)
 		(width 0.2)
@@ -50898,14 +50858,6 @@
 		(uuid "0216d800-f6a6-498e-8817-71f72f7f997f")
 	)
 	(segment
-		(start 134.888731 57.211269)
-		(end 134.888731 57.21)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/SIPO/OUT8")
-		(uuid "120f5f98-88f3-46bd-b8e7-2a185176f638")
-	)
-	(segment
 		(start 107.167647 60.23)
 		(end 108.29 60.23)
 		(width 0.2)
@@ -50920,14 +50872,6 @@
 		(layer "F.Cu")
 		(net "/SIPO/OUT8")
 		(uuid "5cc3d21f-35c1-4d23-9931-25ddfe209b50")
-	)
-	(segment
-		(start 134.888731 57.21)
-		(end 134.9 57.221269)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/SIPO/OUT8")
-		(uuid "8ef11d4e-0ecd-4720-a2f1-2915a16bbc6e")
 	)
 	(segment
 		(start 132.4 59.7)

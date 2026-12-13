@@ -1,4 +1,5 @@
 .history
+.history_trim
 *.bak
 *.lck
 */*-backups

@@ -25796,24 +25796,24 @@
 			(uuid "0296e452-21b0-408a-99f4-86d8ac776aa6")
 		)
 		(fp_text user "5V"
-			(at -1.41 2.26 90)
+			(at -1.41 2.01 90)
 			(layer "B.SilkS")
 			(uuid "7fc6381a-5c50-4071-9212-7c6343f932eb")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(fp_text user "3V3"
-			(at 1.51 2.82 90)
+			(at 1.51 2.45 90)
 			(layer "B.SilkS")
 			(uuid "8150b63b-2a44-4510-98d4-180f1df9760f")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -27227,24 +27227,24 @@
 			(uuid "92b103b3-5cb1-48b0-bddb-0dda88739d35")
 		)
 		(fp_text user "5V"
-			(at -1.40345 -2.174952 90)
+			(at -1.40345 -1.874952 90)
 			(layer "B.SilkS")
 			(uuid "442745eb-fdff-4b71-beda-147f2613827b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(fp_text user "3V3"
-			(at 1.505255 -2.520168 90)
+			(at 1.505255 -2.220168 90)
 			(layer "B.SilkS")
 			(uuid "e8353964-a8c9-4ac5-8131-7cef161d436d")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -33922,19 +33922,6 @@
 		(layer "Edge.Cuts")
 		(uuid "28e9ec81-3c9e-45e1-be06-2c4bf6e056f0")
 	)
-	(gr_text "power"
-		(at 111.677818 98.117818 0)
-		(layer "F.SilkS")
-		(uuid "37a2801b-3658-4ff2-a815-27b2e39a0219")
-		(effects
-			(font
-				(size 0.5 0.5)
-				(thickness 0.125)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-	)
 	(gr_text "VREF"
 		(at 114.03 91.92 0)
 		(layer "F.SilkS")
@@ -33990,6 +33977,19 @@
 		(at 100.847543 65.420058 0)
 		(layer "F.SilkS")
 		(uuid "bb95a973-b108-4ffe-8163-20e3aefa763e")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.125)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "power"
+		(at 146.832647 81.6 0)
+		(layer "F.SilkS")
+		(uuid "37a2801b-3658-4ff2-a815-27b2e39a0219")
 		(effects
 			(font
 				(size 0.75 0.75)
@@ -34109,7 +34109,8 @@
 		(effects
 			(font
 				(size 1 1)
-				(thickness 0.120015)
+				(thickness 0.2)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
@@ -34122,18 +34123,6 @@
 			(font
 				(size 1.25 1.25)
 				(thickness 0.25)
-			)
-			(justify left bottom)
-		)
-	)
-	(gr_text "PilotPi"
-		(at 105.18 99.25 0)
-		(layer "F.SilkS")
-		(uuid "1cd9d1bf-cc3b-415a-96c2-a33c9dcccfe1")
-		(effects
-			(font
-				(size 1.25 1.25)
-				(thickness 0.254)
 			)
 			(justify left bottom)
 		)
@@ -34280,8 +34269,20 @@
 			(justify left bottom mirror)
 		)
 	)
+	(gr_text "${CURRENT_DATE}"
+		(at 173.25 98.85 0)
+		(layer "B.SilkS")
+		(uuid "cf698756-d310-4591-912f-5a7a2b34e777")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.25)
+			)
+			(justify left bottom mirror)
+		)
+	)
 	(gr_text "PWM16"
-		(at 168.55 50.27 0)
+		(at 166.89 50.27 0)
 		(layer "B.SilkS")
 		(uuid "c43b0d6d-3d5a-487c-959b-797f1f308eb0")
 		(effects
@@ -34319,6 +34320,45 @@
 			(justify left bottom mirror)
 		)
 	)
+	(gr_text "5V"
+		(at 165.885905 45.90754 90)
+		(layer "B.SilkS")
+		(uuid "76f581f0-3f36-4cc6-a4d2-fd39d1cede14")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.125)
+				(bold yes)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "+"
+		(at 169.97873 46.02192 90)
+		(layer "B.SilkS")
+		(uuid "de1b49c6-c51b-43ba-9893-23e3b892794e")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.125)
+				(bold yes)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-"
+		(at 172.664192 46.022674 90)
+		(layer "B.SilkS")
+		(uuid "38450dc0-4444-485e-ade4-979615089808")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.125)
+				(bold yes)
+			)
+			(justify mirror)
+		)
+	)
 	(gr_text "Check documentation\nbefore connecting USB\npower to RPi and battery\nat the same time!"
 		(at 127.48 82.76 0)
 		(layer "B.SilkS")
@@ -34328,18 +34368,6 @@
 				(size 1 1)
 				(thickness 0.125)
 				(bold yes)
-			)
-			(justify left bottom mirror)
-		)
-	)
-	(gr_text "${CURRENT_DATE}"
-		(at 116.79 99.43 0)
-		(layer "B.SilkS")
-		(uuid "cf698756-d310-4591-912f-5a7a2b34e777")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.25)
 			)
 			(justify left bottom mirror)
 		)

@@ -3498,7 +3498,7 @@
 				)
 			)
 		)
-		(property "Part" "PCA9685PW/Q900,118"
+		(property "Part" "PCA9685PW,118"
 			(at 158.75 92.71 0)
 			(hide yes)
 			(show_name no)

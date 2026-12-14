@@ -2606,7 +2606,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NTMFS5C645NL"
+		(property "Value" "NTMFS5C628NLT1G"
 			(at 114.3 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2628,7 +2628,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/ntmfs5c645nl-d.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/ntmfs5c628nl-d.pdf"
 			(at 116.84 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -2639,7 +2639,7 @@
 				)
 			)
 		)
-		(property "Description" "N-MOSFET 60V, 4.0mOhm@10V / 5.7mOhm@4.5V, 100A, VGS +-20V, SO-8FL (DFN5 5x6)"
+		(property "Description" "MOSFET – Power, Single, N-Channel 60 V, 2.4 mOhm, 150 A, SO-8FL (DFN5 5x6)"
 			(at 116.84 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -2650,7 +2650,7 @@
 				)
 			)
 		)
-		(property "Part" "NTMFS5C645NLT1G"
+		(property "Part" "NTMFS5C628NLT1G"
 			(at 116.84 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3137,7 +3137,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2KΩ ±0.1%"
+		(property "Value" "2KΩ ±1%"
 			(at 68.58 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3181,7 +3181,7 @@
 				)
 			)
 		)
-		(property "Part" "RT0402BRD072KL"
+		(property "Part" "0402WGF2001TCE"
 			(at 71.12 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3674,7 +3674,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "NTMFS5C645NL"
+		(property "Value" "NTMFS5C628NLT1G"
 			(at 97.79 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3696,7 +3696,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/ntmfs5c645nl-d.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/ntmfs5c628nl-d.pdf"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3707,7 +3707,7 @@
 				)
 			)
 		)
-		(property "Description" "N-MOSFET 60V, 4.0mOhm@10V / 5.7mOhm@4.5V, 100A, VGS +-20V, SO-8FL (DFN5 5x6)"
+		(property "Description" "MOSFET – Power, Single, N-Channel 60 V, 2.4 mOhm, 150 A, SO-8FL (DFN5 5x6)"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3718,7 +3718,7 @@
 				)
 			)
 		)
-		(property "Part" "NTMFS5C645NLT1G"
+		(property "Part" "NTMFS5C628NLT1G"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -3867,7 +3867,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100KΩ ±0.1%"
+		(property "Value" "100KΩ ±1%"
 			(at 68.58 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3911,7 +3911,7 @@
 				)
 			)
 		)
-		(property "Part" "RT0402BRD07100KL"
+		(property "Part" "0402WGF1003TCE"
 			(at 71.12 92.71 0)
 			(hide yes)
 			(show_name no)

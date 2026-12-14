@@ -7641,7 +7641,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 250.19 147.32 0)
 			(hide yes)
 			(show_name no)

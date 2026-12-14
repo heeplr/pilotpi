@@ -1150,7 +1150,7 @@
 				)
 			)
 		)
-		(property "Part" "FH 0402CG150J500NT"
+		(property "Part" "0402CG150J500NT"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7104,7 +7104,7 @@
 				)
 			)
 		)
-		(property "Part" "CL10B225KO8NNNC"
+		(property "Part" "CL10A225KO8NNNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9212,7 +9212,7 @@
 				)
 			)
 		)
-		(property "Value" "390Ω ±1%"
+		(property "Value" "470Ω ±1%"
 			(at 0 -0.835 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9246,7 +9246,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3900TCE"
+		(property "Part" "0402WGF4700TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9373,7 +9373,7 @@
 				)
 			)
 		)
-		(property "Value" "390Ω ±1%"
+		(property "Value" "470Ω ±1%"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "fa72fa23-f518-4b22-b5b1-50601ebb1e4f")
@@ -9406,7 +9406,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3900TCE"
+		(property "Part" "0402WGF4700TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12893,7 +12893,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18313,7 +18313,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18761,7 +18761,7 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
-		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/b1562662-d66e-4ff0-91f7-c5384714566f")
+		(path "/243469ce-cfff-4f38-a791-94cacfa4b28b/951a0050-faeb-48de-88c7-15504536e5e8")
 		(sheetname "/UART/")
 		(sheetfile "_uart.kicad_sch")
 		(units
@@ -19298,7 +19298,7 @@
 				)
 			)
 		)
-		(property "Part" "FH 0402CG150J500NT"
+		(property "Part" "0402CG150J500NT"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19470,7 +19470,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20797,7 +20797,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22333,7 +22333,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23390,7 +23390,7 @@
 				)
 			)
 		)
-		(property "Part" "A-3524-A1"
+		(property "Part" "TA-3524-A1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28359,7 +28359,7 @@
 				)
 			)
 		)
-		(property "Part" "PCA9685PW/Q900,118"
+		(property "Part" "PCA9685PW,118"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32953,7 +32953,7 @@
 				)
 			)
 		)
-		(property "Value" "390Ω ±1%"
+		(property "Value" "470Ω ±1%"
 			(at 0 -0.835 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32987,7 +32987,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3900TCE"
+		(property "Part" "0402WGF4700TCE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -34796,7 +34796,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -35143,7 +35143,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

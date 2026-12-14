@@ -9959,7 +9959,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 171.45 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10138,7 +10138,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 156.21 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10381,7 +10381,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 163.83 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -12670,7 +12670,7 @@
 				)
 			)
 		)
-		(property "Part" "PTFR0402B15K0P9"
+		(property "Part" "TNPW040215K0BEED"
 			(at 148.59 138.43 0)
 			(hide yes)
 			(show_name no)

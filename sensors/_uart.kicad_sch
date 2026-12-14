@@ -3937,7 +3937,7 @@
 				)
 			)
 		)
-		(property "Part" "FH 0402CG150J500NT"
+		(property "Part" "0402CG150J500NT"
 			(at 123.19 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -4777,7 +4777,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 327.66 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6540,7 +6540,7 @@
 				)
 			)
 		)
-		(property "Part" "NCD0805R1"
+		(property "Part" "NCD0805R1 C84256"
 			(at 271.78 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -7633,7 +7633,7 @@
 				)
 			)
 		)
-		(property "Part" "FH 0402CG150J500NT"
+		(property "Part" "0402CG150J500NT"
 			(at 135.89 140.97 0)
 			(hide yes)
 			(show_name no)

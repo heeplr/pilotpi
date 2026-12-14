@@ -1840,7 +1840,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "390Ω ±1%"
+		(property "Value" "470Ω ±1%"
 			(at 159.512 84.836 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1884,7 +1884,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF3900TCE"
+		(property "Part" "0402WGF4700TCE"
 			(at 162.56 76.2 0)
 			(hide yes)
 			(show_name no)

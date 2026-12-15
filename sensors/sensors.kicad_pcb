@@ -1766,7 +1766,7 @@
 				)
 			)
 		)
-		(property "Value" "ICM-42605"
+		(property "Value" "ICM-42670-P"
 			(at 0 2.2 0)
 			(layer "F.Fab")
 			(uuid "c23c173b-ee9c-4f83-9367-3901161454fb")
@@ -1777,7 +1777,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000292-icm-42605-v1.6.pdf"
+		(property "Datasheet" "https://www.invensense.tdk.com/en-us/products/6-axis/icm-42670-p"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1788,7 +1788,7 @@
 				)
 			)
 		)
-		(property "Description" "Accelerometer, Gyroscope, 6 Axis Sensor IÂ²C, I3Câ„ , SPI Output"
+		(property "Description" "6-axis IMU (3-axis accelerometer + 3-axis gyroscope), I2C/I3C/SPI, LGA-14 2.5x3mm"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1811,7 +1811,7 @@
 				)
 			)
 		)
-		(property "MP" "ICM-42605"
+		(property "MP" "ICM-42670-P"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1837,32 +1837,6 @@
 				)
 			)
 		)
-		(property "SNAPEDA_LINK" "https://www.snapeda.com/parts/ICM-42605/TDK%20InvenSense/view-part/3226540/?ref=snap"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3b696253-4788-4c66-8baf-e0947eb611d3")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.125)
-				)
-			)
-		)
-		(property "DIGI-KEY_PART_NUMBER" "1428-1152-1-ND"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "37200d5e-9552-4d3d-bdc6-50fbd9da5b40")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.125)
-				)
-			)
-		)
 		(property "MF" "TDK InvenSense"
 			(at 0 0 0)
 			(unlocked yes)
@@ -1876,20 +1850,7 @@
 				)
 			)
 		)
-		(property "DIGI-KEY_PURCHASE_URL" "https://www.digikey.com.cn/product-detail/zh/tdk-invensense/ICM-42605/1428-1152-1-ND/9953675?utm_source=snapeda&utm_medium=aggregator&utm_campaign=symbol"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e12ee309-dc9f-4460-bc23-231173cdcc46")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.125)
-				)
-			)
-		)
-		(property "Part" "ICM-42605-HXY"
+		(property "Part" "ICM-42670-P"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1902,20 +1863,7 @@
 				)
 			)
 		)
-		(property "ALTIUM_VALUE" "*"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "18eca548-f755-4704-887a-f6d37bda068d")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.125)
-				)
-			)
-		)
-		(property ki_fp_filters "*PQFN50P300X250X97-14N*")
+		(property ki_fp_filters "LGA*3x2.5mm*P0.5mm*")
 		(path "/ea3a0320-ec24-4764-ac1b-6ef5bba4948a/e8a29574-6f66-4412-ba81-2d31e89d6fd8")
 		(sheetname "/IMU/")
 		(sheetfile "_imu.kicad_sch")
@@ -2059,7 +2007,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/GPIO9{slash}SPI0.MISO")
-			(pinfunction "AP_SDO/AP_ADO_1")
+			(pinfunction "AP_SDO/AP_AD0_1")
 			(pintype "output")
 			(uuid "4d12e06b-6f41-4daf-9d10-22870fbf8950")
 		)
@@ -2068,8 +2016,8 @@
 			(size 0.625 0.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U3-RESV_1-Pad2)")
-			(pinfunction "RESV_1_2")
+			(net "unconnected-(U3-RESV-Pad2)")
+			(pinfunction "RESV_2")
 			(pintype "bidirectional+no_connect")
 			(uuid "f6f79017-96be-46f0-95d1-6d81e5fec8e4")
 		)
@@ -2078,8 +2026,8 @@
 			(size 0.625 0.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U3-RESV_2-Pad3)")
-			(pinfunction "RESV_2_3")
+			(net "unconnected-(U3-RESV-Pad3)")
+			(pinfunction "RESV_3")
 			(pintype "bidirectional+no_connect")
 			(uuid "036c0390-eaf2-464b-b2dc-f3549200f365")
 		)
@@ -2119,8 +2067,8 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
-			(pinfunction "RESV_3_7")
-			(pintype "bidirectional")
+			(pinfunction "FSYNC_7")
+			(pintype "input")
 			(uuid "fc38eebd-a8c7-4e81-8685-3fb4138152b3")
 		)
 		(pad "8" smd roundrect
@@ -2139,7 +2087,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
-			(pinfunction "INT2/FSYNC_9")
+			(pinfunction "INT2_9")
 			(pintype "bidirectional")
 			(uuid "8426cf1b-1c1c-43dd-959d-8d75f2a1639e")
 		)
@@ -2148,8 +2096,8 @@
 			(size 0.625 0.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U3-RESV_4-Pad10)")
-			(pinfunction "RESV_4_10")
+			(net "unconnected-(U3-RESV-Pad10)")
+			(pinfunction "RESV_10")
 			(pintype "bidirectional+no_connect")
 			(uuid "409d124f-8d8c-42f2-844e-e8809da7efd1")
 		)
@@ -2158,8 +2106,8 @@
 			(size 0.625 0.35)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U3-RESV_5-Pad11)")
-			(pinfunction "RESV_5_11")
+			(net "unconnected-(U3-RESV-Pad11)")
+			(pinfunction "RESV_11")
 			(pintype "bidirectional+no_connect")
 			(uuid "66f6ab42-ff30-4c5c-b5cc-cac713e07988")
 		)

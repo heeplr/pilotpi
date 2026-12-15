@@ -29,7 +29,7 @@ a RaspberryPi HAT for vehicle control using ardupilot based on [@SalimTerryLi/Pi
     * Servo rail can be powered from the internal 5V (current limited to ~5.75A)
 
 * **Sensors:**
-    * 2 IMUs (accelerometer + gyro): ICM-42605 and BMI270
+    * 2 IMUs (accelerometer + gyro): ICM-42670-P and BMI270
     * Magnetometer: MMC5983MA
     * Barometer: SPA06-003
 

@@ -283,13 +283,13 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "IMU_0_ICM-42605"
+	(symbol "ICM-42670-P"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
-		(property "Reference" "U3"
+		(property "Reference" "U"
 			(at -17.526 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -299,7 +299,7 @@
 				)
 			)
 		)
-		(property "Value" "ICM-42605"
+		(property "Value" "ICM-42670-P"
 			(at -13.208 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -320,7 +320,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.invensense.tdk.com/en-us/products/6-axis/icm-42670-p"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -331,7 +331,7 @@
 				)
 			)
 		)
-		(property "Description" "Accelerometer, Gyroscope, 6 Axis Sensor IÂ²C, I3Câ„ , SPI Output"
+		(property "Description" "6-axis IMU (3-axis accelerometer + 3-axis gyroscope), I2C/I3C/SPI, LGA-14 2.5x3mm"
 			(at -8.89 -30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -342,19 +342,7 @@
 				)
 			)
 		)
-		(property "ALTIUM_VALUE" "*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "MP" "ICM-42605"
+		(property "MP" "ICM-42670-P"
 			(at -18.034 -24.384 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -378,44 +366,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "SNAPEDA_LINK" "https://www.snapeda.com/parts/ICM-42605/TDK%20InvenSense/view-part/3226540/?ref=snap"
-			(at 5.334 -21.844 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "DIGI-KEY_PART_NUMBER" "1428-1152-1-ND"
-			(at -9.144 -9.906 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
 		(property "MF" "TDK InvenSense"
 			(at -18.796 -28.702 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "DIGI-KEY_PURCHASE_URL" "https://www.digikey.com.cn/product-detail/zh/tdk-invensense/ICM-42605/1428-1152-1-ND/9953675?utm_source=snapeda&utm_medium=aggregator&utm_campaign=symbol"
-			(at 5.334 -19.304 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -437,7 +389,7 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "*PQFN50P300X250X97-14N*"
+		(property "ki_fp_filters" "LGA*3x2.5mm*P0.5mm*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -448,7 +400,7 @@
 				)
 			)
 		)
-		(symbol "IMU_0_ICM-42605_1_0"
+		(symbol "ICM-42670-P_1_0"
 			(rectangle
 				(start -20.32 15.24)
 				(end 20.32 -15.24)
@@ -464,7 +416,7 @@
 			(pin output line
 				(at -25.4 -5.08 0)
 				(length 5.08)
-				(name "AP_SDO/AP_ADO"
+				(name "AP_SDO/AP_AD0"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -482,7 +434,7 @@
 			(pin bidirectional line
 				(at 25.4 0 180)
 				(length 5.08)
-				(name "RESV_1"
+				(name "RESV"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -500,7 +452,7 @@
 			(pin bidirectional line
 				(at 25.4 -2.54 180)
 				(length 5.08)
-				(name "RESV_2"
+				(name "RESV"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -569,10 +521,10 @@
 					)
 				)
 			)
-			(pin bidirectional line
+			(pin input line
 				(at 25.4 -5.08 180)
 				(length 5.08)
-				(name "RESV_3"
+				(name "FSYNC"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -608,7 +560,7 @@
 			(pin bidirectional line
 				(at -25.4 10.16 0)
 				(length 5.08)
-				(name "INT2/FSYNC"
+				(name "INT2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -626,7 +578,7 @@
 			(pin bidirectional line
 				(at 25.4 -7.62 180)
 				(length 5.08)
-				(name "RESV_4"
+				(name "RESV"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -644,7 +596,7 @@
 			(pin bidirectional line
 				(at 25.4 -10.16 180)
 				(length 5.08)
-				(name "RESV_5"
+				(name "RESV"
 					(effects
 						(font
 							(size 1.27 1.27)

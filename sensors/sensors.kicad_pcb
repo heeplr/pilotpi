@@ -9160,7 +9160,7 @@
 				)
 			)
 		)
-		(property "Value" "470Ω ±1%"
+		(property "Value" "330Ω ±1%"
 			(at 0 -0.835 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9194,7 +9194,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF4700TCE"
+		(property "Part" "0402WGF3300TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32901,7 +32901,7 @@
 				)
 			)
 		)
-		(property "Value" "470Ω ±1%"
+		(property "Value" "330Ω ±1%"
 			(at 0 -0.835 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -32935,7 +32935,7 @@
 				)
 			)
 		)
-		(property "Part" "0402WGF4700TCE"
+		(property "Part" "0402WGF3300TCE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")

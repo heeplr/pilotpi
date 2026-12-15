@@ -910,7 +910,6 @@
 			)
 			(embedded_fonts no)
 		)
-
 		(symbol "Jumper:Jumper_2_Open"
 			(pin_numbers
 				(hide yes)

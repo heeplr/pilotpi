@@ -6948,7 +6948,7 @@
 				(pins "1" "2" "3" "4" "MP")
 			)
 		)
-		(attr smd dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.965 2.56)
@@ -22402,7 +22402,7 @@
 				(pins "1" "2" "3" "4" "MP")
 			)
 		)
-		(attr smd dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -2.965 2.56)

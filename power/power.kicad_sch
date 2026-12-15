@@ -4457,7 +4457,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Linear:TPS7A20xxxDQN"
+		(symbol "Regulator_Linear:TPS7A20xxxDBV"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4473,7 +4473,7 @@
 					)
 				)
 			)
-			(property "Value" "TPS7A20xxxDQN"
+			(property "Value" "TPS7A20xxxDBV"
 				(at 6.35 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4483,7 +4483,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4505,7 +4505,7 @@
 					)
 				)
 			)
-			(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, X2SON-5"
+			(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, SOT-23"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4516,7 +4516,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Single Output LDO Texas-Instruments"
+			(property "ki_keywords" "Single Output LDO Low-Iq Texas-Instruments"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4527,7 +4527,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "*X2SON*1x1mm*P0.65mm*"
+			(property "ki_fp_filters" "*SOT?23*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4538,10 +4538,10 @@
 					)
 				)
 			)
-			(symbol "TPS7A20xxxDQN_0_1"
+			(symbol "TPS7A20xxxDBV_0_1"
 				(rectangle
-					(start -5.08 5.08)
-					(end 5.08 -5.08)
+					(start -5.08 -5.08)
+					(end 5.08 5.08)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -4550,10 +4550,10 @@
 						(type background)
 					)
 				)
-				(pin power_out line
-					(at 7.62 2.54 180)
+				(pin power_in line
+					(at -7.62 2.54 0)
 					(length 2.54)
-					(name "OUT"
+					(name "IN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4604,10 +4604,11 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -7.62 2.54 0)
+				(pin no_connect line
+					(at 5.08 0 180)
 					(length 2.54)
-					(name "IN"
+					(hide yes)
+					(name "NC"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4622,12 +4623,10 @@
 						)
 					)
 				)
-			)
-			(symbol "TPS7A20xxxDQN_1_1"
-				(pin passive line
-					(at 2.54 -7.62 90)
+				(pin power_out line
+					(at 7.62 2.54 180)
 					(length 2.54)
-					(name "Pad"
+					(name "OUT"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4645,6 +4644,7 @@
 			)
 			(embedded_fonts no)
 		)
+
 		(symbol "pilotpi:SQM40031EL"
 			(pin_names
 				(hide yes)
@@ -5827,12 +5827,6 @@
 		(uuid "f9d8e10a-0440-4edd-8cd9-f242a0632ded")
 	)
 	(junction
-		(at 106.68 248.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fa072cf2-4be7-417e-875d-5c907a8a53fd")
-	)
-	(junction
 		(at 386.08 77.47)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6548,16 +6542,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 248.92) (xy 106.68 250.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23b53439-41d6-41b1-b42e-83b3d5331696")
-	)
-	(wire
-		(pts
 			(xy 386.08 87.63) (xy 386.08 90.17)
 		)
 		(stroke
@@ -6796,16 +6780,6 @@
 		)
 		(uuid "3f2539a4-afe6-4416-85d8-3815cc507bb8")
 	)
-	(wire
-		(pts
-			(xy 109.22 246.38) (xy 109.22 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "420c6979-1bd0-4787-8a9c-454b7cc4a67e")
-	)
 	(bus
 		(pts
 			(xy 378.46 31.75) (xy 378.46 69.85)
@@ -6815,16 +6789,6 @@
 			(type default)
 		)
 		(uuid "421c1890-6a30-42c3-81e5-59fb67051baa")
-	)
-	(wire
-		(pts
-			(xy 109.22 248.92) (xy 106.68 248.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "42f12021-adda-4873-add3-739ab97673bb")
 	)
 	(wire
 		(pts
@@ -7258,7 +7222,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 246.38) (xy 106.68 248.92)
+			(xy 106.68 246.38) (xy 106.68 250.19)
 		)
 		(stroke
 			(width 0)
@@ -13505,7 +13469,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:TPS7A20xxxDQN")
+		(lib_id "Regulator_Linear:TPS7A20xxxDBV")
 		(at 106.68 238.76 0)
 		(unit 1)
 		(body_style 1)
@@ -13526,7 +13490,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A2033DQN"
+		(property "Value" "TPS7A2033DBV"
 			(at 106.68 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13536,7 +13500,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 106.68 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13558,7 +13522,7 @@
 				)
 			)
 		)
-		(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, X2SON-5"
+		(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, SOT-23"
 			(at 106.68 238.76 0)
 			(hide yes)
 			(show_name no)
@@ -13569,7 +13533,7 @@
 				)
 			)
 		)
-		(property "Part" "TPS7A2033PDQNR"
+		(property "Part" "TPS7A2033PDBVR"
 			(at 106.68 238.76 0)
 			(hide yes)
 			(show_name no)

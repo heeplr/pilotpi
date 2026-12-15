@@ -38341,6 +38341,19 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "GPIO"
+		(at 129.486776 63.18237 0)
+		(layer "F.SilkS")
+		(uuid "96301106-addc-4a9e-adc5-4043ac50dfc2")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.125)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+	)
 	(gr_text "1"
 		(at 130.534405 64.3 0)
 		(layer "F.SilkS")
